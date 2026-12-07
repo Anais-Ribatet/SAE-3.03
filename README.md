@@ -36,8 +36,7 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 
 | N° | Thèse | Statut | Verdict | Journal |
 | -- | ----- | ------ | ------- | ------- |
-| 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies
-renouvelables. | `<à faire / en cours / terminée / écartée>` | `<confirmée / réfutée / nuancée>` | [`decisions/these-1.md`](decisions/these-1.md) |
+| 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables. | `<à faire / en cours / terminée / écartée>` | `<confirmée / réfutée / nuancée>` | [`decisions/these-1.md`](decisions/these-1.md) |
 | 2 | Plus il fait chaud, plus l'air de Limoges est pollué. | | | [`decisions/these-2.md`](decisions/these-2.md) |
 | 3 | La Vienne coule beaucoup plus fort en hiver qu'en été à Limoges. | | | [`decisions/these-3.md`](decisions/these-3.md) |
 | 4 | Les crues de la Vienne à Limoges sont de plus en plus fréquentes. | | | [`decisions/these-4.md`](decisions/these-4.md) |
