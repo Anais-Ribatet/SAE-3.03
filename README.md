@@ -40,8 +40,7 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 | 2 | Plus il fait chaud, plus l'air de Limoges est pollué. | | | [`decisions/these-2.md`](decisions/these-2.md) |
 | 3 | La Vienne coule beaucoup plus fort en hiver qu'en été à Limoges. | | | [`decisions/these-3.md`](decisions/these-3.md) |
 | 4 | Les crues de la Vienne à Limoges sont de plus en plus fréquentes. | | | [`decisions/these-4.md`](decisions/these-4.md) |
-| 5 | Après une forte pluie à Limoges, la Vienne atteint son plus haut niveau dès
-le lendemain | | | [`decisions/these-5.md`](decisions/these-5.md) |
+| 5 | Après une forte pluie à Limoges, la Vienne atteint son plus haut niveau dès le lendemain | | | [`decisions/these-5.md`](decisions/these-5.md) |
 
 ## 4. Structure du dépôt
 
