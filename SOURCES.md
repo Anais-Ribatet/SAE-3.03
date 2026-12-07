@@ -1,57 +1,75 @@
 ## Sources
 
+## Crédits
+AIA - Recherche de multiples sources
+
+Google. (2023). Google Gemini (Version 4) [Modèle Auto - Deep Research]. https://gemini.google.com
+> **Prompt :** "Recherche toutes les données concernant les thèses sur le paquet énergie uniquement en région Nouvelle-Aquitaine" + [Fichier pdf](SAE3.03 2026.pdf)
+
+Anthropic. (2023). Claude () []. https://claude.ai
+> **Prompt :**
+
+
 ### Principales
 
 
-
-| Rubrique                 | ce qu'on attend   |
+| Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    | 1 - 2 - 3 - 4 - 5 |
-| Producteur et lien       | éCO2mix   https://odre.opendatasoft.com/explore/dataset/eco2mix-regional-cons-def/table/  |
+| Producteur et lien       | éCO2mix, https://odre.opendatasoft.com/explore/dataset/eco2mix-regional-cons-def/table/  |
 | Couverture               | Depuis 2012, Données Régionale |
 | Granularité              | demi-heure        |
 | Format et accès          | Par le lien, possiblité de télécharger les données en csv et d'avoir une API  |
 | Licence                  | licence ouverte   |
-| Limites repérées         | Si API utilisé, quota a respecter           |
-| Pourquoi celle-ci        | Fournit la consommation réalisée, la production par filière, la consommation des pompes des STEP et le solde des échanges avec les régions limitrophes, la saisonnalité et les exports. Interface avec filtres et export directs.        |
+| Limites repérées         | Si API utilisée, quota à respecter |
+| Pourquoi celle-ci        | Fournit la consommation réalisée, la production par filière, la consommation des pompes des STEP et le solde des échanges avec les régions limitrophes, la saisonnalité et les exports. Interface avec filtres et export directs. |
 
-
-| Rubrique                 | ce qu'on attend   |
+| Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
-| Thèse(s) concernée(s)    |  4 - 1            |
-| Producteur et lien       | RTE https://www.rte-france.com/actualites/bilan-electrique-2022-nouvelle-aquitaine |
-| Couverture               | Région nouvelles aquitaine 2022 |
-| Granularité              | Bilan annuel      |
-| Format et accès          | Page web libre avec communiqué de presse en pdf   |
-| Licence                  | Aucune licence                  |
-| Limites repérées         | Seulement des données principalement en %, peu en Twh voir pas du tout       |
-| Pourquoi celle-ci        | Source officiel et régional qui démontre directement une thèse avec des comparaison et explique les causes  |
+| Thèse(s) concernée(s)    | 2 - 3 |
+| Producteur et lien       | SDES, https://www.statistiques.developpement-durable.gouv.fr/des-consommations-denergie-dependantes-des-conditions-meteorologiques |
+| Couverture               | Région Nouvelle-Aquitaine 2012 - 2022 |
+| Granularité              | Sémestrielle + annuelle |
+| Format et accès          | Page web + graphiques + tableaux |
+| Licence                  | Open source |
+| Limites repérées         | Analyse ancienne (2022) |
+| Pourquoi celle-ci        | Analyse officielle de l'État concernant la consommation d'énergie selon les températures, complète et vérifiable + sources + base de données |
 
 
-
-| Rubrique                 | ce qu'on attend   |
+| Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
-| Thèse(s) concernée(s)    |  5            |
-| Producteur et lien       |  SDES https://www.statistiques.developpement-durable.gouv.fr/tableau-de-bord-solaire-photovoltaique-troisieme-trimestre-2025|
-| Couverture               |  Depuis 2017 en national et également tableau a télécharger pour régional depuis 2005|
-| Granularité              |  Trimestrielle  |
-| Format et accès          |  Page web + tableau exel  |
-| Licence                  |  Aucune licence, renvoie mention légales générales               |
-| Limites repérées         |  Aucune repéré  |
-| Pourquoi celle-ci        |  Sources officiel publique qui permet de voir l'évolution du solaire au fil des années |
+| Thèse(s) concernée(s)    | 4 - 1            |
+| Producteur et lien       | RTE, https://www.rte-france.com/actualites/bilan-electrique-2022-nouvelle-aquitaine |
+| Couverture               | Région Nouvelle-Aquitaine 2022 |
+| Granularité              | Bilan annuel |
+| Format et accès          | Page web libre avec communiqué de presse en pdf |
+| Licence                  | Aucune licence |
+| Limites repérées         | Seulement des données principalement en %, peu en Twh voir pas du tout |
+| Pourquoi celle-ci        | Source officielle et régionale qui démontre directement une thèse avec des comparaison et explique les causes |
+
+
+
+| Rubrique                 | Ce qu'on attend   |
+| ------------------------ | ----------------- |
+| Thèse(s) concernée(s)    | 5            |
+| Producteur et lien       | SDES, https://www.statistiques.developpement-durable.gouv.fr/tableau-de-bord-solaire-photovoltaique-troisieme-trimestre-2025|
+| Couverture               | Depuis 2017 en national et également tableau a télécharger pour régional depuis 2005|
+| Granularité              | Trimestrielle  |
+| Format et accès          | Page web + tableau excel  |
+| Licence                  | Open source |
+| Limites repérées         | Aucune repéré  |
+| Pourquoi celle-ci        | Sources officielle publique qui permet de voir l'évolution du solaire au fil des années |
 
 
 ### Complément
 
-
-
-| Rubrique                 | ce qu'on attend   |
+| Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    |  4 - 1            |
-| Producteur et lien       | RTE https://www.rte-france.com/actualites/bilan-electrique-2021-nouvelle-aquitaine|
+| Producteur et lien       | RTE, https://www.rte-france.com/actualites/bilan-electrique-2021-nouvelle-aquitaine|
 | Granularité              | Région nouvelles aquitaine 2021   |
 | Format et accès          | Bilan annuel  |
 | Licence                  | aucune licence                    |
-| Limites repérées         | seulement des données principalement en %, peu en Twh voir pas du tout      |
-| Pourquoi celle-ci        | sources officiel et régional qui vient appuyer les données des ans passer |
+| Limites repérées         | seulement des données principalement en %, peu en Twh voir pas du tout |
+| Pourquoi celle-ci        | sources officielle et régional qui vient appuyer les données des ans passer |
 

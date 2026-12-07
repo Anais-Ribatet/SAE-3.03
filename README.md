@@ -3,7 +3,7 @@
 > BUT2 MMI · parcours Développement Web et Dispositifs Interactifs (DWDI) · 2026-2027
 > Durée : 10 jours ouvrés · Équipe de 2
 
-**Récit de données en ligne :** https://github.com/Anais-Ribatet/SAE-3.03
+**Récit de données en ligne :**
 
 ---
 
@@ -47,7 +47,7 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 ```text
 .
 ├── README.md              Ce fichier
-├── SOURCES.md             Une fiche par source de données retenue
+├── SOURCES.md             Une fiche pour les sources de données retenues
 ├── BILAN.md               Bilan de prédiction (une page)
 ├── decisions/
 │   ├── DECISIONS.md       Index + décisions communes (classement, choix transverses)
@@ -99,7 +99,7 @@ Aucune thèse n'est exécutée sans le **feu vert de l'enseignant** après une r
 
 L'entrée du journal de décisions **précède** le commit qui l'applique.
 
-`<à compléter : format des messages de commit, branches, etc.>`
+`"Thèse <numero> : <modification apportée>"`
 
 ### Déroulé
 
@@ -131,8 +131,8 @@ Pictogrammes utilisés pour signaler le degré d'intervention de l'IA :
 
 ```bash
 # 1. Cloner le dépôt
-git clone <url-du-depot>
-cd <nom-du-depot>
+git clone https://github.com/Anais-Ribatet/SAE-3.03.git
+cd SAE-3.03
 
 # 2. Installer les dépendances
 # ...
@@ -162,7 +162,3 @@ Le détail de chaque source (producteur, date de téléchargement, licence, limi
 - Tufte, E. R. (1983). *The Visual Display of Quantitative Information*. Cheshire : Graphics Press.
 
 Pour choisir une visualisation : *Visual Vocabulary* (Financial Times), *From Data to Viz*, *The Data Visualisation Catalogue*.
-
-## 13. Licence
-
-`<à compléter : licence du code et des contenus>`
