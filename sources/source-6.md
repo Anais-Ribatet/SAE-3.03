@@ -5,15 +5,15 @@
 
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
-| Thèse(s) concernée(s)    | 1 - 2 - 3 - 4 - 5 |
-| Producteur et lien       | RTE, https://analysesetdonnees.rte-france.com |
-| Couverture               | Régionalle et nationalle 2026-2014 |
-| Granularité              | Annuelle mais plus de précision mensuelles avec les csv |
-| Format et accès          | Page web + tableau csv |
+| Thèse(s) concernée(s)    | 4 |
+| Producteur et lien       | RTE, https://analysesetdonnees.rte-france.com/regions/synthese-region |
+| Couverture               | Régionale et nationale 2014-2026 |
+| Granularité              | Annuelle |
+| Format et accès          | Carte visuelle "Production en région" + tableau csv |
 | Licence                  | Réutilisation permise sous réserve de mentionner la source |
-| Limites repérées         | aucune limite repérer|
-| Unité(s) | Twh + GW + MW |
-| Nombre de données | 9 catégories avec plusieurs données qui contiennent tous un tableau csv |
+| Limites repérées         | Données peu précises |
+| Unité(s) | Twh |
+| Nombre de données | 170 globales, 13 Nouvelle-Aquitaine |
 
 
 **Pourquoi celle-ci ? :**  RTE est une sources officielle, régional et national qui montre tout plein de données avec des graphique et a l'appuie des tableaux
