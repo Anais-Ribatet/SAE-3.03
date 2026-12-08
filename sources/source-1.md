@@ -1,6 +1,8 @@
 ### Source 1
 
-| Rubrique                 | Ce qu'on attend   |
+> **Type :** Principale
+
+| Rubrique                 | Ce qu'on attend |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    | 2 - 3 |
 | Producteur et lien       | SDES, https://www.statistiques.developpement-durable.gouv.fr/des-consommations-denergie-dependantes-des-conditions-meteorologiques |
@@ -9,4 +11,7 @@
 | Format et accès          | Page web + graphiques + tableaux |
 | Licence                  | Open source |
 | Limites repérées         | Trous à partir de 2022 |
-| Pourquoi celle-ci        | Analyse officielle de l'État concernant la consommation d'énergie selon les températures, complète et vérifiable + sources + base de données |
+| Unité(s) | TWh + °C + % |
+| Nombre de données | 264 = 132 données de consommation + 132 données de températures |
+
+**Pourquoi celle-ci ? :** Analyse officielle de l'État concernant la consommation d'énergie selon les températures, complète et vérifiable + sources + base de données

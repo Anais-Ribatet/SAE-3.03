@@ -1,5 +1,7 @@
 ### Source 5
 
+> **Type :** Complémentaire
+
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    | 1 - 2 - 3 - 4 - 5 |
@@ -9,4 +11,7 @@
 | Format et accès          | Par le lien, possiblité de télécharger les données en csv et d'avoir une API  |
 | Licence                  | licence ouverte |
 | Limites repérées         | Si API utilisée, quota à respecter |
-| Pourquoi celle-ci        | Fournit toutes les données de région Nouvelle-Aquitaine. Interface avec filtres et export directs. |
+| Unité(s) |  |
+| Nombre de données |  |
+
+**Pourquoi celle-ci ? :** Fournit toutes les données de région Nouvelle-Aquitaine. Interface avec filtres et export directs. 
