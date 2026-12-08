@@ -1,5 +1,7 @@
 ### Source 3
 
+> **Type :** Complémentaire
+
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    |  4 |
@@ -9,4 +11,7 @@
 | Format et accès          | Page web libre avec communiqué de presse en pdf|
 | Licence                  | Réutilisation permise sous réserve de mentionner la source |
 | Limites repérées         | seulement des données principalement en %, peu en Twh voir pas du tout |
-| Pourquoi celle-ci        | source officielle et régionale qui vient appuyer les données des ans passés |
+| Unité(s) | Twh + % |
+
+
+**Pourquoi celle-ci ? :**  RTE est une sources officielle et régionale qui démontre directement une thèse avec des comparaisons et en explique les causes 

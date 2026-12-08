@@ -13,6 +13,7 @@
 | Licence                  | Réutilisation permise sous réserve de mentionner la source |
 | Limites repérées         | aucune limite repérer|
 | Unité(s) | Twh + GW + MW |
+| Nombre de données | 9 catégories avec plusieurs données qui contiennent tous un tableau csv |
 
 
 **Pourquoi celle-ci ? :**  RTE est une sources officielle, régional et national qui montre tout plein de données avec des graphique et a l'appuie des tableaux
