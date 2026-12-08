@@ -31,7 +31,7 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    | 4 - 1            |
-| Producteur et lien       | RTE, https://www.rte-france.com/actualites/bilan-electrique-2022-nouvelle-aquitaine |
+| Producteur et lien       | RTE, https://www.rte-france.com/actualites/bilan-electrique-2022-nouvelle-aquitaine , https://assets.rte-france.com/prod/public/2023-02/Bilan-electrique-2022-synthese.pdf|
 | Couverture               | Région Nouvelle-Aquitaine 2022 |
 | Granularité              | Bilan annuel |
 | Format et accès          | Page web libre avec communiqué de presse en pdf |
@@ -73,9 +73,10 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    |  4 - 1            |
-| Producteur et lien       | RTE, https://www.rte-france.com/actualites/bilan-electrique-2021-nouvelle-aquitaine|
-| Granularité              | Région nouvelles aquitaine 2021   |
-| Format et accès          | Bilan annuel  |
+| Producteur et lien       | RTE, https://www.rte-france.com/actualites/bilan-electrique-2021-nouvelle-aquitaine , https://assets.rte-france.com/prod/public/2023-06/2023-06-06-fiche-presse-bilan-electrique-2021-na_0.pdf |
+| Couverture               | Région nouvelles aquitaine 2021     |
+| Granularité              | Bilan annuel  |
+| Format et accès          | Page web libre avec communiqué de presse en pdf|
 | Licence                  | aucune licence                    |
 | Limites repérées         | seulement des données principalement en %, peu en Twh voir pas du tout |
 | Pourquoi celle-ci        | source officielle et régionale qui vient appuyer les données des ans passés |
