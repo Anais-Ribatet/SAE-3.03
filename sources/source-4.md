@@ -4,7 +4,7 @@
 
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
-| Thèse(s) concernée(s)    | 2 - 3 - 4 |
+| Thèse(s) concernée(s)    | 1 - 2 - 3 - 4 |
 | Producteur et lien       | éCO2mix, https://odre.opendatasoft.com/explore/dataset/eco2mix-regional-cons-def/information/?disjunctive.nature&disjunctive.libelle_region |
 | Couverture               | Depuis 2012, Données Régionale |
 | Granularité              | Toutes les demi-heures |
