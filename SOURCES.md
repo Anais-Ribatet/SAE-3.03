@@ -1,4 +1,4 @@
-## Sources
+# Sources
 
 ## Crédits
 AIA - Recherche de multiples sources
@@ -10,19 +10,9 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 > **Prompt :** "Donne moi des sources en rapport avec ces thèses, mais attention elle doivent être tous en rapport avec la nouvelle-aquitaine et correspondre à la période cité dans la thèse +  [thèses] "
 
 
-### Principales
+## Principales
 
-
-| Rubrique                 | Ce qu'on attend   |
-| ------------------------ | ----------------- |
-| Thèse(s) concernée(s)    | 1 - 2 - 3 - 4 - 5 |
-| Producteur et lien       | éCO2mix, https://odre.opendatasoft.com/explore/dataset/eco2mix-regional-cons-def/table/  |
-| Couverture               | Depuis 2012, Données Régionale |
-| Granularité              | demi-heure        |
-| Format et accès          | Par le lien, possiblité de télécharger les données en csv et d'avoir une API  |
-| Licence                  | licence ouverte   |
-| Limites repérées         | Si API utilisée, quota à respecter |
-| Pourquoi celle-ci        | Fournit la consommation réalisée, la production par filière, la consommation des pompes des STEP et le solde des échanges avec les régions limitrophes, la saisonnalité et les exports. Interface avec filtres et export directs. |
+### Source 1
 
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
@@ -36,6 +26,8 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Pourquoi celle-ci        | Analyse officielle de l'État concernant la consommation d'énergie selon les températures, complète et vérifiable + sources + base de données |
 
 
+### Source 2
+
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    | 4 - 1            |
@@ -47,7 +39,7 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Limites repérées         | Seulement des données principalement en %, peu en Twh voir pas du tout |
 | Pourquoi celle-ci        | Source officielle et régionale qui démontre directement une thèse avec des comparaison et explique les causes |
 
-
+### Source 3
 
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
@@ -61,7 +53,22 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Pourquoi celle-ci        | Sources officielle publique qui permet de voir l'évolution du solaire au fil des années |
 
 
-### Complément
+### Complémentaires
+
+### Source 4
+
+| Rubrique                 | Ce qu'on attend   |
+| ------------------------ | ----------------- |
+| Thèse(s) concernée(s)    | 1 - 2 - 3 - 4 - 5 |
+| Producteur et lien       | éCO2mix, https://odre.opendatasoft.com/explore/dataset/eco2mix-regional-cons-def/table/  |
+| Couverture               | Depuis 2012, Données Régionale |
+| Granularité              | demi-heure        |
+| Format et accès          | Par le lien, possiblité de télécharger les données en csv et d'avoir une API  |
+| Licence                  | licence ouverte   |
+| Limites repérées         | Si API utilisée, quota à respecter |
+| Pourquoi celle-ci        | Fournit la consommation réalisée, la production par filière, la consommation des pompes des STEP et le solde des échanges avec les régions limitrophes, la saisonnalité et les exports. Interface avec filtres et export directs. |
+
+### Source 5
 
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
@@ -72,4 +79,3 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Licence                  | aucune licence                    |
 | Limites repérées         | seulement des données principalement en %, peu en Twh voir pas du tout |
 | Pourquoi celle-ci        | sources officielle et régional qui vient appuyer les données des ans passer |
-
