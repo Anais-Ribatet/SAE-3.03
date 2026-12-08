@@ -1,18 +1,20 @@
 ### Source 2
 
-> **Type :** Complémentaire
-
+> **Type :** Principale
 
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    | 4 |
-| Producteur et lien       | RTE, https://www.rte-france.com/actualites/bilan-electrique-2022-nouvelle-aquitaine , https://assets.rte-france.com/prod/public/2023-02/Bilan-electrique-2022-synthese.pdf |
-| Couverture               | Région Nouvelle-Aquitaine 2022 |
-| Granularité              | Bilan annuel |
-| Format et accès          | Page web libre avec communiqué de presse en pdf |
+| Producteur et lien       | RTE, https://analysesetdonnees.rte-france.com/regions/synthese-region |
+| Couverture               | Régionale et nationale 2014-2026 |
+| Granularité              | Annuelle |
+| Format et accès          | Carte visuelle "Production en région" + tableau csv |
 | Licence                  | Réutilisation permise sous réserve de mentionner la source |
-| Limites repérées         | Seulement des données principalement en %, peu en Twh voir pas du tout |
-| Unité(s) | Twh + % |
+| Limites repérées         | Données peu précises |
+| Unité(s) | Twh |
+| Nombre de données | 170 globales, 13 Nouvelle-Aquitaine |
 
 
-**Pourquoi celle-ci ? :**  RTE est une sources officielle et régionale qui démontre directement une thèse avec des comparaisons et en explique les causes 
+**Pourquoi celle-ci ? :**  RTE est une sources officielle, régional et national qui montre tout plein de données avec des graphique et a l'appuie des tableaux
+
+Lien : [Base de données](./donnees/source-2-donnees.csv)

@@ -1,0 +1,170 @@
+﻿Date; Region; Filère; Valeur (TWh)
+2014;"Île-de-France";"Production";3,319117962835
+2015;"Île-de-France";"Production";3,597336272027
+2016;"Île-de-France";"Production";3,724304097343
+2017;"Île-de-France";"Production";3,940137623889
+2018;"Île-de-France";"Production";3,28451173154
+2019;"Île-de-France";"Production";3,143954677282
+2020;"Île-de-France";"Production";3,30876188696
+2021;"Île-de-France";"Production";3,706209201987
+2022;"Île-de-France";"Production";3,978652261406
+2023;"Île-de-France";"Production";3,565714708595
+2024;"Île-de-France";"Production";3,186441965289
+2025;"Île-de-France";"Production";2,911071616992
+2026;"Île-de-France";"Production";2,48535051189
+2014;"Centre-Val de Loire";"Production";80,51767840383
+2015;"Centre-Val de Loire";"Production";82,257642156666
+2016;"Centre-Val de Loire";"Production";78,660575714679
+2017;"Centre-Val de Loire";"Production";77,975763100668
+2018;"Centre-Val de Loire";"Production";77,933600079995
+2019;"Centre-Val de Loire";"Production";75,590723991993
+2020;"Centre-Val de Loire";"Production";70,348336786877
+2021;"Centre-Val de Loire";"Production";73,247813417017
+2022;"Centre-Val de Loire";"Production";67,775655443367
+2023;"Centre-Val de Loire";"Production";62,548713834589
+2024;"Centre-Val de Loire";"Production";75,882291635237
+2025;"Centre-Val de Loire";"Production";75,465516645205
+2026;"Centre-Val de Loire";"Production";64,019651700375
+2014;"Bourgogne-Franche-Comté";"Production";2,043132189335
+2015;"Bourgogne-Franche-Comté";"Production";2,433156586669
+2016;"Bourgogne-Franche-Comté";"Production";2,761593707993
+2017;"Bourgogne-Franche-Comté";"Production";2,856152403002
+2018;"Bourgogne-Franche-Comté";"Production";3,425054366007
+2019;"Bourgogne-Franche-Comté";"Production";4,050443100992
+2020;"Bourgogne-Franche-Comté";"Production";4,164421845163
+2021;"Bourgogne-Franche-Comté";"Production";4,462371774668
+2022;"Bourgogne-Franche-Comté";"Production";4,538092146194
+2023;"Bourgogne-Franche-Comté";"Production";5,415849803415
+2024;"Bourgogne-Franche-Comté";"Production";5,316053519144
+2025;"Bourgogne-Franche-Comté";"Production";5,468697491952
+2026;"Bourgogne-Franche-Comté";"Production";4,822638771833
+2014;"Normandie";"Production";76,767781125026
+2015;"Normandie";"Production";70,116425498691
+2016;"Normandie";"Production";64,23099169424
+2017;"Normandie";"Production";60,015259901768
+2018;"Normandie";"Production";66,042216796741
+2019;"Normandie";"Production";54,876281743077
+2020;"Normandie";"Production";47,836244350459
+2021;"Normandie";"Production";70,702836548412
+2022;"Normandie";"Production";48,892251312239
+2023;"Normandie";"Production";60,498535191111
+2024;"Normandie";"Production";67,319988803669
+2025;"Normandie";"Production";76,049562225521
+2026;"Normandie";"Production";63,634538715911
+2014;"Hauts-de-France";"Production";43,031834814622
+2015;"Hauts-de-France";"Production";48,78916896908
+2016;"Hauts-de-France";"Production";45,546323170856
+2017;"Hauts-de-France";"Production";49,185367157644
+2018;"Hauts-de-France";"Production";51,799985385702
+2019;"Hauts-de-France";"Production";52,157616199958
+2020;"Hauts-de-France";"Production";54,996405452407
+2021;"Hauts-de-France";"Production";50,641078928427
+2022;"Hauts-de-France";"Production";51,624969570841
+2023;"Hauts-de-France";"Production";51,56019885902
+2024;"Hauts-de-France";"Production";50,308487428452
+2025;"Hauts-de-France";"Production";50,288081228872
+2026;"Hauts-de-France";"Production";44,181560949801
+2014;"Grand Est";"Production";105,64650401653
+2015;"Grand Est";"Production";107,14486642138
+2016;"Grand Est";"Production";108,11598582117
+2017;"Grand Est";"Production";103,98113593001
+2018;"Grand Est";"Production";104,40149179575
+2019;"Grand Est";"Production";103,96258873239
+2020;"Grand Est";"Production";88,307606266725
+2021;"Grand Est";"Production";87,011506772048
+2022;"Grand Est";"Production";66,71305797913
+2023;"Grand Est";"Production";85,265287596438
+2024;"Grand Est";"Production";87,649899588498
+2025;"Grand Est";"Production";90,520171942245
+2026;"Grand Est";"Production";61,611259826029
+2014;"Pays de la Loire";"Production";5,411065659326
+2015;"Pays de la Loire";"Production";5,853365274017
+2016;"Pays de la Loire";"Production";6,075726616502
+2017;"Pays de la Loire";"Production";8,965401782485
+2018;"Pays de la Loire";"Production";7,11172593817
+2019;"Pays de la Loire";"Production";6,462837045519
+2020;"Pays de la Loire";"Production";6,552322006
+2021;"Pays de la Loire";"Production";8,218003381166
+2022;"Pays de la Loire";"Production";7,696107555961
+2023;"Pays de la Loire";"Production";7,632039221769
+2024;"Pays de la Loire";"Production";7,229338165384
+2025;"Pays de la Loire";"Production";8,970500995464
+2026;"Pays de la Loire";"Production";8,529367089948
+2014;"Bretagne";"Production";2,761707814496
+2015;"Bretagne";"Production";3,134674838
+2016;"Bretagne";"Production";3,148723225659
+2017;"Bretagne";"Production";3,443842116338
+2018;"Bretagne";"Production";3,814150078841
+2019;"Bretagne";"Production";4,079918278835
+2020;"Bretagne";"Production";4,492225638834
+2021;"Bretagne";"Production";4,332661063326
+2022;"Bretagne";"Production";7,289966723427
+2023;"Bretagne";"Production";6,853349731953
+2024;"Bretagne";"Production";6,773442071167
+2025;"Bretagne";"Production";7,972417023549
+2026;"Bretagne";"Production";6,919066076074
+2014;"Nouvelle-Aquitaine";"Production";50,749689794926
+2015;"Nouvelle-Aquitaine";"Production";48,688262289414
+2016;"Nouvelle-Aquitaine";"Production";52,340969913007
+2017;"Nouvelle-Aquitaine";"Production";54,743645382742
+2018;"Nouvelle-Aquitaine";"Production";57,348095539568
+2019;"Nouvelle-Aquitaine";"Production";58,774097620097
+2020;"Nouvelle-Aquitaine";"Production";50,772385070652
+2021;"Nouvelle-Aquitaine";"Production";50,396929743095
+2022;"Nouvelle-Aquitaine";"Production";35,273645178343
+2023;"Nouvelle-Aquitaine";"Production";52,883861344568
+2024;"Nouvelle-Aquitaine";"Production";55,646684541781
+2025;"Nouvelle-Aquitaine";"Production";58,986785083479
+2026;"Nouvelle-Aquitaine";"Production";49,919163800284
+2014;"Occitanie";"Production";32,148393481119
+2015;"Occitanie";"Production";34,217814366132
+2016;"Occitanie";"Production";36,402276458682
+2017;"Occitanie";"Production";33,33455018352
+2018;"Occitanie";"Production";37,553425384606
+2019;"Occitanie";"Production";34,298645768143
+2020;"Occitanie";"Production";34,965767487913
+2021;"Occitanie";"Production";32,587637869982
+2022;"Occitanie";"Production";29,356630482536
+2023;"Occitanie";"Production";22,862049586767
+2024;"Occitanie";"Production";39,312289713322
+2025;"Occitanie";"Production";32,68324849283
+2026;"Occitanie";"Production";29,507173542579
+2014;"Auvergne-Rhône-Alpes";"Production";119,35936934395
+2015;"Auvergne-Rhône-Alpes";"Production";121,10193166868
+2016;"Auvergne-Rhône-Alpes";"Production";107,77876686546
+2017;"Auvergne-Rhône-Alpes";"Production";107,94862590241
+2018;"Auvergne-Rhône-Alpes";"Production";114,00992176129
+2019;"Auvergne-Rhône-Alpes";"Production";118,12502272724
+2020;"Auvergne-Rhône-Alpes";"Production";111,79546978608
+2021;"Auvergne-Rhône-Alpes";"Production";117,90791193939
+2022;"Auvergne-Rhône-Alpes";"Production";103,11227259875
+2023;"Auvergne-Rhône-Alpes";"Production";116,76527616833
+2024;"Auvergne-Rhône-Alpes";"Production";119,31642897563
+2025;"Auvergne-Rhône-Alpes";"Production";119,2358678331
+2026;"Auvergne-Rhône-Alpes";"Production";96,850878790845
+2014;"Provence-Alpes-Côte d'Azur";"Production";14,641192087055
+2015;"Provence-Alpes-Côte d'Azur";"Production";15,890408280474
+2016;"Provence-Alpes-Côte d'Azur";"Production";20,194618355752
+2017;"Provence-Alpes-Côte d'Azur";"Production";20,004302980424
+2018;"Provence-Alpes-Côte d'Azur";"Production";19,111346594026
+2019;"Provence-Alpes-Côte d'Azur";"Production";18,896932512591
+2020;"Provence-Alpes-Côte d'Azur";"Production";20,608832656844
+2021;"Provence-Alpes-Côte d'Azur";"Production";17,34571664997
+2022;"Provence-Alpes-Côte d'Azur";"Production";18,383391942735
+2023;"Provence-Alpes-Côte d'Azur";"Production";17,507222252757
+2024;"Provence-Alpes-Côte d'Azur";"Production";19,116483343777
+2025;"Provence-Alpes-Côte d'Azur";"Production";17,313595395086
+2026;"Provence-Alpes-Côte d'Azur";"Production";14,429689930305
+2014;"Corse";"Production";1,479555933
+2015;"Corse";"Production";1,535164428
+2016;"Corse";"Production";1,533000806
+2017;"Corse";"Production";1,602747978
+2018;"Corse";"Production";1,665849449
+2019;"Corse";"Production";1,612558287
+2020;"Corse";"Production";1,55146809
+2021;"Corse";"Production";1,740016597
+2022;"Corse";"Production";1,741777381335
+2023;"Corse";"Production";1,652398404658
+2024;"Corse";"Production";1,636609892494
+2025;"Corse";"Production";1,590919638694
+2026;"Corse";"Production";1,514360720656
