@@ -10,9 +10,12 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 > **Prompt :** "Donne moi des sources en rapport avec ces thèses, mais attention elle doivent être tous en rapport avec la nouvelle-aquitaine et correspondre à la période cité dans la thèse +  [thèses] "
 
 
-## Principales
-
-
+| Sources                 | Producteur | Thèses    |
+| ----------------------- | ---------- |  -------- |
+[source-1](./source-1.md) | SDES       | 2 - 3     |
+[source-2](./source-2.md) | RTE        | 1 - 4 |
+[source-3](./source-3.md) | SDES       | 5 |
+[source-4](./source-4.md) | éco2mix    | 1 - 2 - 3 - 4 |
 
 
 
