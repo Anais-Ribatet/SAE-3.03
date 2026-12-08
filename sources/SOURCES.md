@@ -9,6 +9,7 @@ Google. (2023). Google Gemini (Version 4) [Modèle Auto - Deep Research]. https:
 Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 > **Prompt :** "Donne moi des sources en rapport avec ces thèses, mais attention elle doivent être tous en rapport avec la nouvelle-aquitaine et correspondre à la période cité dans la thèse +  [thèses] "
 
+## Liens
 
 | Sources                 | Producteur | Thèses    |
 | ----------------------- | ---------- |  -------- |

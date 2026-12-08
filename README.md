@@ -37,17 +37,22 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 | N° | Thèse | Statut | Verdict | Journal |
 | -- | ----- | ------ | ------- | ------- |
 | 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables. | `<à faire / en cours / terminée / écartée>` | `<confirmée / réfutée / nuancée>` | [`decisions/these-1.md`](decisions/these-1.md) |
-| 2 | Plus il fait chaud, plus l'air de Limoges est pollué. | | | [`decisions/these-2.md`](decisions/these-2.md) |
-| 3 | La Vienne coule beaucoup plus fort en hiver qu'en été à Limoges. | | | [`decisions/these-3.md`](decisions/these-3.md) |
-| 4 | Les crues de la Vienne à Limoges sont de plus en plus fréquentes. | | | [`decisions/these-4.md`](decisions/these-4.md) |
-| 5 | Après une forte pluie à Limoges, la Vienne atteint son plus haut niveau dès le lendemain | | | [`decisions/these-5.md`](decisions/these-5.md) |
+| 2 | En Nouvelle-Aquitaine, on consomme plus d'électricité en hiver qu'en été. | | | [`decisions/these-2.md`](decisions/these-2.md) |
+| 3 | Plus il fait froid, plus la consommation d'électricité de la région augmente. | | | [`decisions/these-3.md`](decisions/these-3.md) |
+| 4 | La production d'électricité de la Nouvelle-Aquitaine s'est effondrée en
+2022. | | | [`decisions/these-4.md`](decisions/these-4.md) |
+| 5 | La production solaire a explosé en Nouvelle-Aquitaine depuis dix ans. | | | [`decisions/these-5.md`](decisions/these-5.md) |
 
 ## 4. Structure du dépôt
 
 ```text
 .
-├── README.md              Ce fichier
-├── SOURCES.md             Une fiche pour les sources de données retenues
+├── README.md              Fichier résumé du projet
+├── sources                Une fiche pour les sources de données retenues
+│   ├── SOURCES.md         Crédits utilisation IA + liens vers fichiers sources locaux
+│   ├── source-1.md        Fichier source + lien vers la base de données
+│   ├── ...
+│   └── donnees            Dossier des bases de données de chaque source
 ├── BILAN.md               Bilan de prédiction (une page)
 ├── decisions/
 │   ├── DECISIONS.md       Index + décisions communes (classement, choix transverses)
@@ -82,7 +87,7 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 
 ### Fiche source et journal de décisions
 
-- Chaque source retenue a une fiche dans [`SOURCES.md`](SOURCES.md) : thèse(s) concernée(s), producteur et lien, couverture, granularité, format et accès, licence, limites repérées, raison du choix.
+- Chaque source retenue a une fiche dans [`SOURCES.md`](SOURCES.md) : thèse(s) concernée(s), producteur et lien, couverture, granularité, format et accès, licence, limites repérées, raison du choix et lien vers sa base de données.
 - Chaque thèse a son journal dans [`decisions/`](decisions/). Chaque entrée est **numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre**. Le journal suit six étapes :
   1. Cadrer la thèse (espace, temps) et identifier des critères pour la trancher.
   2. Sélectionner et justifier les données.
