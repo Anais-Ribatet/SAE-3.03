@@ -22,7 +22,7 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Granularité              | Sémestrielle + annuelle |
 | Format et accès          | Page web + graphiques + tableaux |
 | Licence                  | Open source |
-| Limites repérées         | Analyse ancienne (2022) |
+| Limites repérées         | Trous à partir de 2022 |
 | Pourquoi celle-ci        | Analyse officielle de l'État concernant la consommation d'énergie selon les températures, complète et vérifiable + sources + base de données |
 
 
@@ -35,7 +35,7 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Couverture               | Région Nouvelle-Aquitaine 2022 |
 | Granularité              | Bilan annuel |
 | Format et accès          | Page web libre avec communiqué de presse en pdf |
-| Licence                  | Aucune licence |
+| Licence                  | Réutilisation permise sous réserve de mentionner la source |
 | Limites repérées         | Seulement des données principalement en %, peu en Twh voir pas du tout |
 | Pourquoi celle-ci        | Source officielle et régionale qui démontre directement une thèse avec des comparaison et explique les causes |
 
@@ -48,7 +48,7 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Couverture               | Région nouvelles aquitaine 2021     |
 | Granularité              | Bilan annuel  |
 | Format et accès          | Page web libre avec communiqué de presse en pdf|
-| Licence                  | aucune licence                    |
+| Licence                  | Réutilisation permise sous réserve de mentionner la source |
 | Limites repérées         | seulement des données principalement en %, peu en Twh voir pas du tout |
 | Pourquoi celle-ci        | source officielle et régionale qui vient appuyer les données des ans passés |
 
@@ -62,7 +62,7 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Granularité              | Trimestrielle  |
 | Format et accès          | Page web + tableau excel  |
 | Licence                  | Open source |
-| Limites repérées         | Aucune repéré  |
+| Limites repérées         | Aucune repérée |
 | Pourquoi celle-ci        | Sources officielle publique qui permet de voir l'évolution du solaire au fil des années |
 
 
@@ -77,6 +77,6 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Couverture               | Depuis 2012, Données Régionale |
 | Granularité              | demi-heure        |
 | Format et accès          | Par le lien, possiblité de télécharger les données en csv et d'avoir une API  |
-| Licence                  | licence ouverte   |
+| Licence                  | licence ouverte |
 | Limites repérées         | Si API utilisée, quota à respecter |
 | Pourquoi celle-ci        | Fournit toutes les données de région Nouvelle-Aquitaine. Interface avec filtres et export directs. |
