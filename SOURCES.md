@@ -60,13 +60,13 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    | 1 - 2 - 3 - 4 - 5 |
-| Producteur et lien       | éCO2mix, https://odre.opendatasoft.com/explore/dataset/eco2mix-regional-cons-def/table/  |
+| Producteur et lien       | éCO2mix, https://odre.opendatasoft.com |
 | Couverture               | Depuis 2012, Données Régionale |
 | Granularité              | demi-heure        |
 | Format et accès          | Par le lien, possiblité de télécharger les données en csv et d'avoir une API  |
 | Licence                  | licence ouverte   |
 | Limites repérées         | Si API utilisée, quota à respecter |
-| Pourquoi celle-ci        | Fournit la consommation réalisée, la production par filière, la consommation des pompes des STEP et le solde des échanges avec les régions limitrophes, la saisonnalité et les exports. Interface avec filtres et export directs. |
+| Pourquoi celle-ci        | Fournit toutes les données de région Nouvelle-Aquitaine. Interface avec filtres et export directs. |
 
 ### Source 5
 
@@ -78,4 +78,4 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Format et accès          | Bilan annuel  |
 | Licence                  | aucune licence                    |
 | Limites repérées         | seulement des données principalement en %, peu en Twh voir pas du tout |
-| Pourquoi celle-ci        | sources officielle et régional qui vient appuyer les données des ans passer |
+| Pourquoi celle-ci        | source officielle et régionale qui vient appuyer les données des ans passés |
