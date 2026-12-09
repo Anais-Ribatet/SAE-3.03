@@ -12,6 +12,6 @@
 
 > 2026-12-08 15:16
 
-Thèse écartée : Thèse 1 = Calculs longs et à nuancer
+Thèse écartée : Thèse 1 = Calculs longs et peu d'informations à nuancer
 
 # Choix techniques
