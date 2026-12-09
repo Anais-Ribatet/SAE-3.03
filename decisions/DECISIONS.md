@@ -20,8 +20,10 @@ Thèse écartée : Thèse 1 = Peu de données sur l'exportation d'électricité.
 
 **Thèse 4 :** Nous partirons sur un Barplot pour avoir une visualisation claire et précise des données car cela semble être la meilleure solution avec des deux couleurs différentes pour les années, en abscisse apparaitrons les mois et en ordonnées les taux de productions en TWh.
 
-**Thèse 5 :** Nous partirons sur un Stacked Area Graph pour avoir une visualisation de la production et le nombre de panneau solaire en MW avec également deux différentes couleurs, une plus foncé que l'autre et derrière celle-ci également, avec en abscisse les années (les données fourni étant par trimestre il faudra faire une addition des trimestre pour l'avoir en années) et en ordonnées les valeurs par sur une échelle de dont l'unité varira selon la parti sélectionner (production ou nombres de panneaux).
+**Thèse 5 :** Nous partirons sur un Stacked Area Graph pour avoir une visualisation de la production d'énergie solaire en MW et le nombre de panneaux solaires installés avec deux différentes couleurs. En abscisse on placera les années, et en ordonnées, les valeurs par sur une échelle de 10 000 dont l'unité varira selon la partie sélectionnée (MW ou nombre de panneaux).
 
 **Thèse 2 :** Nous partirons sur un Line Chart. On sélectionnera la moyenne des données de consommation d'électricité des hivers (décembre, janvier, février) et étés (juin, juillet, août) chaque année. En abscisse on placera la période de consommation, et en ordonnée, le nombre de Watts consommés en TWh.
 
-**Thèse 3 :** Nous partirons sur un   
+**Thèse 3 :** Nous partirons sur un Scatter plot pour montrer le lien de causalité entre la température et la consommation d'électricité. En abscisse on met les températures en °C, en ordonnée, la consommation en TWh, sur l'année 2025.
+
+**Thèse 1 :** Nous partirons sur un Pie Chart divisé en 3 part : 1 production totale + 1 consommation totale + 1 exportation.
