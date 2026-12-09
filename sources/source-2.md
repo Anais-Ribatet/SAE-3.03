@@ -4,9 +4,9 @@
 
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
-| Thèse(s) concernée(s)    | 1 - 4 |
+| Thèse(s) concernée(s)    | 1 - 4 - 5 |
 | Producteur et lien       | RTE, https://analysesetdonnees.rte-france.com/regions/donnees-regionales?region=75 |
-| Couverture               | Régionale et nationale 2014-2026 |
+| Couverture               | Régionale 2014-2026 |
 | Granularité              | Mensuelle |
 | Format et accès          | Tableaux csv |
 | Licence                  | Réutilisation permise sous réserve de mentionner la source |
@@ -14,7 +14,7 @@
 | Unité(s) | Twh |
 | Nombre de données | 1233 production, 155 consommation |
 
-**Pourquoi celle-ci ? :**  RTE est une source officielle, régionale et nationale qui montre tout plein de données avec des graphiques et à l'appuie des tableaux
+**Pourquoi celle-ci ? :**  RTE est une source officielle vérifiable et complète.
 
 Lien : 
 - [Énergie Produite](./donnees/source-2-donnees-prod.csv)

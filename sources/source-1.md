@@ -8,9 +8,9 @@
 | Producteur et lien       | SDES, https://www.statistiques.developpement-durable.gouv.fr/des-consommations-denergie-dependantes-des-conditions-meteorologiques |
 | Couverture               | Région Nouvelle-Aquitaine 2012 - 2022 |
 | Granularité              | Mensuelle |
-| Format et accès          | Graphiques + tableaux |
+| Format et accès          | Tableaux csv |
 | Licence                  | Open licence |
-| Limites repérées         | Trous à partir de 2022 |
+| Limites repérées         | Trous à partir de 2022, à completer avec [Odré](./source-4.md) |
 | Unité(s) | TWh + °C  |
 | Nombre de données | 264 = 132 données de consommation + 132 données de températures |
 
