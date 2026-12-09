@@ -8,7 +8,7 @@
 | Producteur et lien       | RTE, https://analysesetdonnees.rte-france.com/regions/donnees-regionales?region=75 |
 | Couverture               | Régionale et nationale 2014-2026 |
 | Granularité              | Mensuelle |
-| Format et accès          | Graphique visuel + tableaux csv |
+| Format et accès          | Tableaux csv |
 | Licence                  | Réutilisation permise sous réserve de mentionner la source |
 | Limites repérées         | Aucune repérée |
 | Unité(s) | Twh |
