@@ -14,9 +14,11 @@ Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai
 | Sources                 | Producteur | Thèses    |
 | ----------------------- | ---------- |  -------- |
 [source-1](./source-1.md) | SDES       | 2 - 3     |
-[source-2](./source-2.md) | RTE        | 1 - 4 |
-[source-3](./source-3.md) | SDES       | 5 |
-[source-4](./source-4.md) | éco2mix    | 1 - 2 - 3 - 4 |
+[source-2](./source-2.md) | RTE        | 1 - 4 - 5 |
+[source-3](./source-3.md) | enedis       | 5 |
+[source-4](./source-4.md) | éco2mix    | 1 - 2 - 3 - 4 - 5 |
+[source-5](./source-5.md) | météo france    | 3|
+[source-6](./source-6.md) | odré    |  5 |
 
 
 
