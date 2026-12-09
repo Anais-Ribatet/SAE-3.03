@@ -10,7 +10,7 @@
 | Granularité              | Mensuelle |
 | Format et accès          | Graphique visuel + tableaux csv |
 | Licence                  | Réutilisation permise sous réserve de mentionner la source |
-| Limites repérées         | Données peu précises |
+| Limites repérées         | Aucune repérée |
 | Unité(s) | Twh |
 | Nombre de données | 1233 production, 155 consommation |
 
