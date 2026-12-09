@@ -19,3 +19,4 @@
 Lien : 
 - [Énergie Produite](./donnees/source-2-donnees-prod.csv)
 - [Consommation](./donnees/source-2-donnees-conso.csv)
+- [Parc installés](./donnees/source-2-donnees-parcs.csv)
