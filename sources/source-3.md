@@ -8,8 +8,8 @@
 | Producteur et lien       | SDES, https://www.statistiques.developpement-durable.gouv.fr/tableau-de-bord-solaire-photovoltaique-troisieme-trimestre-2025|
 | Couverture               | 2005 - 2025 |
 | Granularité              | Trimestrielle |
-| Format et accès          | Page web + tableau excel |
-| Licence                  | Open source |
+| Format et accès          | Page web + tableau excel | 
+| Licence                  | Open licence |
 | Limites repérées         | Aucune repérée |
 | Unité(s) | puissance en MW |
 | Nombre de données | Calculé par départements et régions de France et DROM |

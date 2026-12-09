@@ -9,7 +9,7 @@
 | Couverture               | Région Nouvelle-Aquitaine 2012 - 2022 |
 | Granularité              | Sémestrielle + annuelle |
 | Format et accès          | Page web + graphiques + tableaux |
-| Licence                  | Open source |
+| Licence                  | Open licence |
 | Limites repérées         | Trous à partir de 2022 |
 | Unité(s) | TWh + °C + % |
 | Nombre de données | 264 = 132 données de consommation + 132 données de températures |
