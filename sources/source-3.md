@@ -5,8 +5,8 @@
 | Rubrique                 | Ce qu'on attend   |
 | ------------------------ | ----------------- |
 | Thèse(s) concernée(s)    | 5 |
-| Producteur et lien       | SDES, https://www.statistiques.developpement-durable.gouv.fr/tableau-de-bord-solaire-photovoltaique-troisieme-trimestre-2025|
-| Couverture               | 2005 - 2025 |
+| Producteur et lien       | Enedis, https://data.enedis.fr/pages/production-electrique-par-filiere-contenu/ |
+| Couverture               | Départementale 2011 - 2016 |
 | Granularité              | Trimestrielle |
 | Format et accès          | Tableau excel | 
 | Licence                  | Open licence |
@@ -16,4 +16,9 @@
 
 **Pourquoi celle-ci ? :** Source officielle publique qui permet de voir l'évolution de l'installation de panneau solaire photovoltaïques depuis 2025
 
-Lien : [Base de données](./donnees/source-3-donnees.csv)
+Lien : 
+- [Base de données 2011-2016](./donnees/source-3-donnees-2011-2016.csv)
+
+Liens vers les jeux de données : 
+- https://opendata.enedis.fr/?q=Installations&keywords=Production+%C3%A9lectrique
+- https://opendata.enedis.fr/datasets/production-electrique-par-filiere-a-la-maille-iris/table?nom_region_search=Nouvelle-Aquitaine&sort=annee

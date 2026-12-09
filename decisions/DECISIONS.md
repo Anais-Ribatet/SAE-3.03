@@ -12,7 +12,7 @@
 
 > 2026-12-08 15:16
 
-Thèse écartée : Thèse 1 = Calculs longs et à nuancer
+Thèse écartée : Thèse 1 = Peu de données sur l'exportation d'électricité. Calcul pour supposer l'énergie pouvant être exportée de Nouvelle-Aquitaine mais ça ne sera pas assé fiable car on peut produire de l'énergie pour l'exportation ou alors conserver l'énergie produite en réserve de secours.
 
 > 2026-12-09 09:49
 
