@@ -32,5 +32,5 @@ Thèse écartée : Thèse 1 = Peu de données sur l'exportation d'électricité.
 
 # Choix techniques
 
-Languages des scripts : JavaScript
-Languages des visualisations : D3.js
+Languages des scripts : Python car c'est le langage le plus utilisé pour les scripts
+Languages des visualisations : javascript (D3.js)
