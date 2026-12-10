@@ -39,8 +39,7 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 | 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables. | Écartée |  | [`decisions/these-1.md`](decisions/these-1.md) |
 | 2 | En Nouvelle-Aquitaine, on consomme plus d'électricité en hiver qu'en été. | À faire | | [`decisions/these-2.md`](decisions/these-2.md) |
 | 3 | Plus il fait froid, plus la consommation d'électricité de la région augmente. | À faire | | [`decisions/these-3.md`](decisions/these-3.md) |
-| 4 | La production d'électricité de la Nouvelle-Aquitaine s'est effondrée en
-2022. | En cours | | [`decisions/these-4.md`](decisions/these-4.md) |
+| 4 | La production d'électricité de la Nouvelle-Aquitaine s'est effondrée en 2022. | En cours | | [`decisions/these-4.md`](decisions/these-4.md) |
 | 5 | La production solaire a explosé en Nouvelle-Aquitaine depuis dix ans. | À faire | | [`decisions/these-5.md`](decisions/these-5.md) |
 
 ## 4. Structure du dépôt
@@ -48,6 +47,7 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 ```text
 .
 ├── README.md              Fichier résumé du projet
+├── IAgraphie.md           Fichier utilisation de l'IA dans le projet
 ├── sources                Une fiche pour les sources de données retenues
 │   ├── SOURCES.md         Crédits utilisation IA + liens vers fichiers sources locaux
 │   ├── source-1.md        Fichier source + lien vers la base de données
