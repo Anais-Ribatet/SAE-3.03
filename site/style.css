@@ -3,10 +3,15 @@
   --text: #191919;
   --text-soft: #666666;
   --grid: #e6e6e6;
-  --year-a: #257de0;
-  /* bleu  : première année */
-  --year-b: #f47230;
-  /* orange : seconde année */
+
+  /* Une couleur par filière */
+  --f-nucleaire: #e6b800;     /* jaune */
+  --f-hydraulique: #257de0;   /* bleu */
+  --f-eolien: #2fa36b;        /* vert */
+  --f-solaire: #f47230;       /* orange */
+  --f-fossile: #5c5c5c;       /* gris foncé */
+  --f-renouvelable: #8c5a2b;  /* brun */
+  --f-autre: #9b59b6;         /* violet */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -15,8 +20,14 @@
     --text: #efefef;
     --text-soft: #9c9c9c;
     --grid: #333333;
-    --year-a: #338ced;
-    --year-b: #e76624;
+
+    --f-nucleaire: #f2c919;
+    --f-hydraulique: #338ced;
+    --f-eolien: #3dbb7e;
+    --f-solaire: #e76624;
+    --f-fossile: #9a9a9a;
+    --f-renouvelable: #b07a45;
+    --f-autre: #b57edc;
   }
 }
 
@@ -79,6 +90,8 @@ figure {
 
 .bar {
   cursor: pointer;
+  stroke: var(--surface);
+  stroke-width: .5;
 }
 
 .bar:hover,
@@ -89,6 +102,59 @@ figure {
   stroke-width: 1.5;
 }
 
+/* Hachures des barres 2022 */
+.hachure-ligne {
+  stroke: var(--surface);
+  stroke-width: 2;
+  stroke-opacity: .55;
+}
+
+/* Boutons de filtres */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 2px solid var(--grid);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.filter--filiere::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+.filter[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.filter--filiere[aria-pressed="true"] {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Légende des années */
 .legend {
   display: flex;
   gap: 16px;
@@ -96,14 +162,22 @@ figure {
   font-size: .9rem;
 }
 
-.legend span::before {
+.legend__an::before {
   content: "";
   display: inline-block;
   width: 12px;
   height: 12px;
   border-radius: 2px;
   margin-right: 6px;
-  background: var(--c);
+  vertical-align: -1px;
+}
+
+.legend__an--a::before {
+  background: var(--text-soft);
+}
+
+.legend__an--b::before {
+  background: repeating-linear-gradient(45deg, var(--text-soft) 0 2px, var(--surface) 2px 4px);
 }
 
 .tooltip {

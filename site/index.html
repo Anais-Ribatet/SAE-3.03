@@ -11,11 +11,18 @@
     <h1>Production mensuelle d'électricité en Nouvelle-Aquitaine, 2021 et 2022</h1>
 
     <figure>
+      <!-- Filtres : un bouton par filière + "Toutes Filières" (générés dans main-t4.js) -->
+      <div id="filters" class="filters" role="group" aria-label="Filtrer par filière"></div>
+
+      <!-- Légende des années : plein = 2021, hachuré = 2022 -->
       <div id="legend" class="legend"></div>
+
       <div id="chart" role="img" aria-labelledby="chart-desc"></div>
+      <figcaption id="chart-desc"></figcaption>
     </figure>
   </main>
 
+  <!-- Pop up des barres apparaissant -->
   <div id="tooltip" class="tooltip" hidden></div>
   <script type="module" src="./main-t4.js"></script>
 </body>
