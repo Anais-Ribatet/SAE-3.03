@@ -16,7 +16,7 @@ Thèse écartée : Thèse 1 = Peu de données sur l'exportation d'électricité.
 
 > 2026-12-09 09:49
 
-# Choix techniques
+# Choix visualisations
 
 **Thèse 4 :** Nous partirons sur un Barplot pour avoir une visualisation claire et précise des données car cela semble être la meilleure solution avec des deux couleurs différentes pour les années, en abscisse apparaitrons les mois et en ordonnées les taux de productions en TWh.
 
@@ -27,3 +27,10 @@ Thèse écartée : Thèse 1 = Peu de données sur l'exportation d'électricité.
 **Thèse 3 :** Nous partirons sur un Scatter plot pour montrer le lien de causalité entre la température et la consommation d'électricité. En abscisse on met les températures en °C, en ordonnée, la consommation en TWh, sur l'année 2025.
 
 **Thèse 1 :** Nous partirons sur un Pie Chart divisé en 3 part : 1 production totale + 1 consommation totale + 1 exportation.
+
+> 2026-12-10 14:35
+
+# Choix techniques
+
+Languages des scripts : JavaScript
+Languages des visualisations : D3.js
