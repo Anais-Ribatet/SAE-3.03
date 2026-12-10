@@ -1,0 +1,122 @@
+:root {
+  --surface: #ffffff;
+  --text: #191919;
+  --text-soft: #666666;
+  --grid: #e6e6e6;
+  --year-a: #257de0;
+  /* bleu  : première année */
+  --year-b: #f47230;
+  /* orange : seconde année */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #191919;
+    --text: #efefef;
+    --text-soft: #9c9c9c;
+    --grid: #333333;
+    --year-a: #338ced;
+    --year-b: #e76624;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  font-size: 1.3rem;
+  margin: 0 0 4px;
+}
+
+.subtitle,
+figcaption {
+  color: var(--text-soft);
+  font-size: .9rem;
+}
+
+figure {
+  margin: 16px 0;
+}
+
+#chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.axis text {
+  fill: var(--text-soft);
+  font-size: 12px;
+}
+
+.axis path,
+.axis line {
+  stroke: var(--grid);
+}
+
+.grid line {
+  stroke: var(--grid);
+}
+
+.grid path {
+  display: none;
+}
+
+.axis-title {
+  fill: var(--text-soft);
+  font-size: 12px;
+}
+
+.bar {
+  cursor: pointer;
+}
+
+.bar:hover,
+.bar:focus {
+  opacity: .8;
+  outline: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: .9rem;
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 6px;
+  background: var(--c);
+}
+
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--text);
+  color: var(--surface);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: .85rem;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: .9rem;
+}

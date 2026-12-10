@@ -12,7 +12,7 @@ Les critère exploitable que l'on va utilisé seront la production d'électricit
 
 ## Sélectionner les données appropriées
 
-Pour répondre à cette thèse, la [base de données de production](../datas/data-source-2-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années. En complément, les données de production de la source [éco2mix](../sources/source-4.md) converties en TWh pourraient être utilisées.
+Pour répondre à cette thèse, la [base de données de production](../sources/donnees/source-2-donnees-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années. En complément, les données de production de la source [éco2mix](../sources/source-4.md)  pourraient être utilisées.
 
 Les données sélectionées seront la période de production 2021-2022 sur chaque filière pour effectuer la comparaison avec le plus de précision.
 

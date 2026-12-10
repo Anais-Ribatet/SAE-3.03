@@ -1,0 +1,193 @@
+annee,mois,filiere,production_twh
+2021,1,Nucléaire,4.834662536
+2021,2,Nucléaire,3.352733075
+2021,3,Nucléaire,3.325427236
+2021,4,Nucléaire,3.016659077
+2021,5,Nucléaire,2.906262557
+2021,6,Nucléaire,2.321258393
+2021,7,Nucléaire,2.964968075
+2021,8,Nucléaire,3.091948869
+2021,9,Nucléaire,2.983628562
+2021,10,Nucléaire,3.084549511
+2021,11,Nucléaire,2.624619023
+2021,12,Nucléaire,2.175637807
+2022,1,Nucléaire,2.633296892
+2022,2,Nucléaire,2.21674093
+2022,3,Nucléaire,2.077345459
+2022,4,Nucléaire,1.703727615
+2022,5,Nucléaire,1.890441586
+2022,6,Nucléaire,1.783478925
+2022,7,Nucléaire,1.65153408
+2022,8,Nucléaire,0.76304106
+2022,9,Nucléaire,1.277554878
+2022,10,Nucléaire,1.936884865
+2022,11,Nucléaire,1.964925698
+2022,12,Nucléaire,1.9754764
+2021,1,Hydraulique,0.804576484
+2021,2,Hydraulique,0.730070727
+2021,3,Hydraulique,0.503582122
+2021,4,Hydraulique,0.256566293
+2021,5,Hydraulique,0.340884091
+2021,6,Hydraulique,0.267083801
+2021,7,Hydraulique,0.353330012
+2021,8,Hydraulique,0.133404693
+2021,9,Hydraulique,0.254411395
+2021,10,Hydraulique,0.187411621
+2021,11,Hydraulique,0.307368017
+2021,12,Hydraulique,0.574642943
+2022,1,Hydraulique,0.647248405
+2022,2,Hydraulique,0.35410614
+2022,3,Hydraulique,0.437000672
+2022,4,Hydraulique,0.444830386
+2022,5,Hydraulique,0.27153734
+2022,6,Hydraulique,0.125266801
+2022,7,Hydraulique,0.112513786
+2022,8,Hydraulique,0.058355023
+2022,9,Hydraulique,0.07077365
+2022,10,Hydraulique,0.056977945
+2022,11,Hydraulique,0.154478016
+2022,12,Hydraulique,0.373661034
+2021,1,Éolien,0.307293938
+2021,2,Éolien,0.289900293
+2021,3,Éolien,0.241341881
+2021,4,Éolien,0.237079198
+2021,5,Éolien,0.284976289
+2021,6,Éolien,0.081918211
+2021,7,Éolien,0.187004919
+2021,8,Éolien,0.174726359
+2021,9,Éolien,0.120616817
+2021,10,Éolien,0.254249683
+2021,11,Éolien,0.202009612
+2021,12,Éolien,0.379604383
+2022,1,Éolien,0.217771956
+2022,2,Éolien,0.299725473
+2022,3,Éolien,0.278905733
+2022,4,Éolien,0.245623389
+2022,5,Éolien,0.161959655
+2022,6,Éolien,0.139011104
+2022,7,Éolien,0.18871125
+2022,8,Éolien,0.170593599
+2022,9,Éolien,0.20329801
+2022,10,Éolien,0.292878221
+2022,11,Éolien,0.3180711
+2022,12,Éolien,0.400197828
+2021,1,Solaire,0.121242131
+2021,2,Solaire,0.16481427
+2021,3,Solaire,0.336877171
+2021,4,Solaire,0.447054135
+2021,5,Solaire,0.424212108
+2021,6,Solaire,0.435399595
+2021,7,Solaire,0.432212854
+2021,8,Solaire,0.441366449
+2021,9,Solaire,0.362012841
+2021,10,Solaire,0.317005655
+2021,11,Solaire,0.167500026
+2021,12,Solaire,0.142716137
+2022,1,Solaire,0.207907393
+2022,2,Solaire,0.255262983
+2022,3,Solaire,0.349133925
+2022,4,Solaire,0.437645518
+2022,5,Solaire,0.605012191
+2022,6,Solaire,0.552885994
+2022,7,Solaire,0.684977299
+2022,8,Solaire,0.580777177
+2022,9,Solaire,0.480144891
+2022,10,Solaire,0.308337556
+2022,11,Solaire,0.208534432
+2022,12,Solaire,0.137923499
+2021,1,Thermique fossile,0.152598647
+2021,2,Thermique fossile,0.139859669
+2021,3,Thermique fossile,0.130748798
+2021,4,Thermique fossile,0.013757726
+2021,5,Thermique fossile,0.015233163
+2021,6,Thermique fossile,0.018299896
+2021,7,Thermique fossile,0.017658355
+2021,8,Thermique fossile,0.021415854
+2021,9,Thermique fossile,0.024450853
+2021,10,Thermique fossile,0.045274809
+2021,11,Thermique fossile,0.150777547
+2021,12,Thermique fossile,0.175766904
+2022,1,Thermique fossile,0.179730044
+2022,2,Thermique fossile,0.150930884
+2022,3,Thermique fossile,0.116682501
+2022,4,Thermique fossile,0.058585445
+2022,5,Thermique fossile,0.026245722
+2022,6,Thermique fossile,0.023987359
+2022,7,Thermique fossile,0.028272545
+2022,8,Thermique fossile,0.027129181
+2022,9,Thermique fossile,0.061720356
+2022,10,Thermique fossile,0.05528963
+2022,11,Thermique fossile,0.125024288
+2022,12,Thermique fossile,0.164759779
+2021,1,Thermique renouvelable et déchets,0.135663846
+2021,2,Thermique renouvelable et déchets,0.117576006
+2021,3,Thermique renouvelable et déchets,0.114095545
+2021,4,Thermique renouvelable et déchets,0.117414458
+2021,5,Thermique renouvelable et déchets,0.138256731
+2021,6,Thermique renouvelable et déchets,0.12649902
+2021,7,Thermique renouvelable et déchets,0.139348155
+2021,8,Thermique renouvelable et déchets,0.137120604
+2021,9,Thermique renouvelable et déchets,0.128670539
+2021,10,Thermique renouvelable et déchets,0.118701249
+2021,11,Thermique renouvelable et déchets,0.128859759
+2021,12,Thermique renouvelable et déchets,0.137831669
+2022,1,Thermique renouvelable et déchets,0.133856247
+2022,2,Thermique renouvelable et déchets,0.127530313
+2022,3,Thermique renouvelable et déchets,0.134255179
+2022,4,Thermique renouvelable et déchets,0.12600159
+2022,5,Thermique renouvelable et déchets,0.13098144
+2022,6,Thermique renouvelable et déchets,0.127463177
+2022,7,Thermique renouvelable et déchets,0.124459061
+2022,8,Thermique renouvelable et déchets,0.129441603
+2022,9,Thermique renouvelable et déchets,0.124463673
+2022,10,Thermique renouvelable et déchets,0.134656749
+2022,11,Thermique renouvelable et déchets,0.121597762
+2022,12,Thermique renouvelable et déchets,0.131042113
+2021,1,Autre,0.000443573
+2021,2,Autre,0.000167396
+2021,3,Autre,0.000194847
+2021,4,Autre,0.00017227
+2021,5,Autre,0.000180683
+2021,6,Autre,0.00014311
+2021,7,Autre,0.000157872
+2021,8,Autre,0.000160789
+2021,9,Autre,0.000182387
+2021,10,Autre,0.000219399
+2021,11,Autre,0.000187054
+2021,12,Autre,1.8687000000001E-5
+2022,1,Autre,7.1505659999987E-6
+2022,2,Autre,6.4853680000023E-6
+2022,3,Autre,7.2130449999982E-6
+2022,4,Autre,7.3100010000088E-6
+2022,5,Autre,7.8413289999924E-6
+2022,6,Autre,7.671000999995E-6
+2022,7,Autre,7.6000029999976E-6
+2022,8,Autre,7.5779999999964E-6
+2022,9,Autre,7.4629990000069E-6
+2022,10,Autre,1.3351992999999E-5
+2022,11,Autre,0.001393536
+2022,12,Autre,0.001577574
+2021,1,Énergie produite,6.356481155
+2021,2,Énergie produite,4.795121436
+2021,3,Énergie produite,4.6522676
+2021,4,Énergie produite,4.088703157
+2021,5,Énergie produite,4.110005621
+2021,6,Énergie produite,3.250602027
+2021,7,Énergie produite,4.094680242
+2021,8,Énergie produite,4.000143617
+2021,9,Énergie produite,3.873973394
+2021,10,Énergie produite,4.007411927
+2021,11,Énergie produite,3.581321039
+2021,12,Énergie produite,3.58621853
+2022,1,Énergie produite,4.019818087
+2022,2,Énergie produite,3.404303208
+2022,3,Énergie produite,3.393330683
+2022,4,Énergie produite,3.016421254
+2022,5,Énergie produite,3.086185775
+2022,6,Énergie produite,2.752101032
+2022,7,Énergie produite,2.790475621
+2022,8,Énergie produite,1.729345222
+2022,9,Énergie produite,2.217962921
+2022,10,Énergie produite,2.785038318
+2022,11,Énergie produite,2.894024831
+2022,12,Énergie produite,3.184638228
