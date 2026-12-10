@@ -34,3 +34,9 @@ Thèse écartée : Thèse 1 = Peu de données sur l'exportation d'électricité.
 
 Languages des scripts : Python car c'est le langage le plus utilisé pour les scripts
 Languages des visualisations : javascript (D3.js)
+
+> 2026-12-10 15:55
+
+## Thèse 4
+
+**Filtres :** 8 filtres. À chaque filtre est associée une couleur (ex : bleu = Hydraulique). Les filtres seront des boutons de sélections. Le filtre "Toutes Filières" sélectionne tout. Les filières sélectionnées seront empilées les unes sur les autres.
