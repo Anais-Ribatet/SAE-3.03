@@ -36,12 +36,12 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 
 | N° | Thèse | Statut | Verdict | Journal |
 | -- | ----- | ------ | ------- | ------- |
-| 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables. | `<à faire / en cours / terminée / écartée>` | `<confirmée / réfutée / nuancée>` | [`decisions/these-1.md`](decisions/these-1.md) |
-| 2 | En Nouvelle-Aquitaine, on consomme plus d'électricité en hiver qu'en été. | | | [`decisions/these-2.md`](decisions/these-2.md) |
-| 3 | Plus il fait froid, plus la consommation d'électricité de la région augmente. | | | [`decisions/these-3.md`](decisions/these-3.md) |
+| 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables. | Écartée |  | [`decisions/these-1.md`](decisions/these-1.md) |
+| 2 | En Nouvelle-Aquitaine, on consomme plus d'électricité en hiver qu'en été. | À faire | | [`decisions/these-2.md`](decisions/these-2.md) |
+| 3 | Plus il fait froid, plus la consommation d'électricité de la région augmente. | À faire | | [`decisions/these-3.md`](decisions/these-3.md) |
 | 4 | La production d'électricité de la Nouvelle-Aquitaine s'est effondrée en
-2022. | | | [`decisions/these-4.md`](decisions/these-4.md) |
-| 5 | La production solaire a explosé en Nouvelle-Aquitaine depuis dix ans. | | | [`decisions/these-5.md`](decisions/these-5.md) |
+2022. | En cours | | [`decisions/these-4.md`](decisions/these-4.md) |
+| 5 | La production solaire a explosé en Nouvelle-Aquitaine depuis dix ans. | À faire | | [`decisions/these-5.md`](decisions/these-5.md) |
 
 ## 4. Structure du dépôt
 
@@ -52,7 +52,6 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 │   ├── SOURCES.md         Crédits utilisation IA + liens vers fichiers sources locaux
 │   ├── source-1.md        Fichier source + lien vers la base de données
 │   ├── ...
-│   └── donnees            Dossier des bases de données de chaque source
 ├── BILAN.md               Bilan de prédiction (une page)
 ├── decisions/
 │   ├── DECISIONS.md       Index + décisions communes (classement, choix transverses)
@@ -65,8 +64,6 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 ├── scripts/               Scripts de préparation des données (reproductibles)
 └── site/                  Récit de données interactif (code du site)
 ```
-
-> La structure exacte est à adapter à la stack choisie par l'équipe.
 
 ## 5. Livrables
 

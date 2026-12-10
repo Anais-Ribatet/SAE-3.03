@@ -16,4 +16,4 @@
 
 **Pourquoi celle-ci ? :** Analyse officielle de météo france concernant les températures par villes
 
-Lien : [Base de données](./donnees/source-6-donnees.csv)
+Lien : [Base de données](../datas/data-source-6.csv)
