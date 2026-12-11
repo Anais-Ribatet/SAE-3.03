@@ -16,7 +16,7 @@ Les critère exploitable que l'on va utilisé seront la production d'électricit
 
 > 2026-12-11 11:17 - Modifications
 
-Pour répondre à cette thèse, la [base de données de production](../sources/donnees/source-2-donnees-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années.
+Pour répondre à cette thèse, la [base de données de production](../datas/raw/source-2-donnees-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années.
 
 Pour comparer précisément la période de production 2022, nous utiliseront les données de 2020, 2021 et 2023 sur chaque filière.
 
@@ -37,3 +37,7 @@ Pour réaliser le graphique, la librairie D3.js sera utilisée car elle est la p
 Pour les interactions, un survol de la souris pour voir les détails précis de la production et période sélectionée, ainsi qu'un filtre sur les filières afin de pouvoir comparer la production selon la filière sélectionnée (nucléaire, solaire, etc...).
 
 ## Confronter le pronostic aux résultats
+
+> 2026-12-11 13:05
+
+Après avoir constaté le résultat, nous avons pu remarquer que sur 2021, 2022, 2023, il y a une baisse de janvier 2022 à janvier 2023 dû principalement à l'énergie nucléaire, donc la thèse est bien confirmé.    
