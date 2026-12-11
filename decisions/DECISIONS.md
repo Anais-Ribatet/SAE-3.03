@@ -56,3 +56,7 @@ Finalement, on a les données nécessaires concernant l'exportation de la thèse
 > 2026-12-11 15:00
 
 En rédigeant le fichier de la [thèse 5](./these-5.md), on a décidé de supprimer les sources et bases de données d'Enedis et Odré car elles étaient moins complètes que celles de [RTE](../sources/source-2.md)
+
+> 2026-12-11 16:12
+
+On change la mise en forme du graphique car comparer chaque mois sur 3 années rendait la lecture compliquée et illisible. On a décidé de mettre l'échelle sur l'abscisse en année de 2018 à 2025.

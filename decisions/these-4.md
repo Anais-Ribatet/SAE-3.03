@@ -4,11 +4,12 @@
 
 ## Cadrage de la thèse
 
-> 2026-12-11 10:55 - Modifications
+> 2026-12-11 15:09 - Modifications
 
 Cette thèse est consacrée à la baisse de production d'électricité de l'année 2022 en région Nouvelle-Aquitaine.
 
-Cette baisse de production est dû à une chute de la production nucléaire et hydraulique, passées respectivement de 4.7 TWh et 36.7 Twh en 2021, à 3.1 TWh et 21.9 TWh en 2022, bien que la production solaire, elle, est augmentée de 3.8 à 4.8 TWh en 2022.
+Cette baisse de production est dû à une chute de la production hydraulique et nucléaire, passées respectivement de 4.7 TWh et 36.7 Twh en 2021, à 3.1 TWh et 21.9 TWh en 2022, puis 4.4 TWh et 37.2 TWh en 2023, bien que la production solaire, elle, est augmentée de 3.8 à 4.8 puis 5.5 TWh en 2023. La baisse de production nucléaire est ce qui impacte le plus la chute de 2022.
+L'énergie produite au total passe de 50.4 TWh en 2021, à 35.3 TWh en 2022 avant de remonter à 52.9 TWh en 2023, soit une chute de 15.1 TWh, soit une diminution d'environ 30% de la production habituelle.
 
 Les critère exploitable que l'on va utilisé seront la production d'électricité (toutes les filières), les dates et la région.
 
@@ -16,7 +17,7 @@ Les critère exploitable que l'on va utilisé seront la production d'électricit
 
 > 2026-12-11 11:17 - Modifications
 
-Pour répondre à cette thèse, la [base de données de production](../datas/raw/source-2-donnees-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années.
+Pour répondre à cette thèse, la [base de données de production](../datas/raw/data-source-2-donnees-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années.
 
 Pour comparer précisément la période de production 2022, nous utiliseront les données de 2020, 2021 et 2023 sur chaque filière.
 
@@ -28,7 +29,7 @@ Nous avons choisi le barplot plutôt que l'histogramme car ce dernier couvre gé
 
 ## Pronostiquer le verdict
 
-Cette thèse est confirmée avec un degré de confiance à 95%.
+Cette thèse est confirmée avec un degré de confiance à 95%. Le taux de production d'énergie en 2022 a chuté de
 
 ## Décider des choix techniques
 
