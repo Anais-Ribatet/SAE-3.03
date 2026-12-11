@@ -7,7 +7,7 @@ const MOIS = ["Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin",
   "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."];
 
 const TOTAL = "Énergie produite";   // total : sert uniquement au bouton "Toutes Filières", jamais empilé
-const ANNEES = [2021, 2022];        // 2021 = barre pleine, 2022 = barre hachurée
+const ANNEES = [2021, 2022, 2023];        // 2021 = barre pleine, 2022 = barre hachurée
 
 // Ordre = ordre d'empilement (de bas en haut). Les couleurs sont définies dans style.css.
 const FILIERES = [
@@ -83,6 +83,14 @@ function dessinerBarplot(selecteur, barres, actives) {
     .attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)")
     .append("line").attr("class", "hachure-ligne").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6);
 
+// Motif de points (superposé aux barres de 2023)
+svg.append("defs").append("pattern")
+  .attr("id", "points").attr("width", 6).attr("height", 6)
+  .attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)")
+  .append("circle").attr("class", "point")
+  .attr("cx", 3).attr("cy", 3).attr("r", 1);
+
+
   // Grille + axes
   svg.append("g").attr("class", "grid").attr("transform", `translate(${marge.gauche},0)`)
     .call(d3.axisLeft(y).tickSize(-(L - marge.gauche - marge.droite)).tickFormat(""));
@@ -133,6 +141,16 @@ function dessinerBarplot(selecteur, barres, actives) {
     .attr("width", x1.bandwidth())
     .attr("height", hauteur)
     .attr("fill", "url(#hachures)");
+
+  // Points par-dessus les segments de 2023
+  svg.append("g").attr("pointer-events", "none")
+    .selectAll("rect").data(segments.filter(d => d.annee === ANNEES[2])).join("rect")
+    .attr("x", posX)
+    .attr("y", posY)
+    .attr("width", x1.bandwidth())
+    .attr("height", hauteur)
+    .attr("fill", "url(#points)");
+
 }
 
 
@@ -176,6 +194,7 @@ function rafraichir() {
 // Légende des années (la couleur désigne maintenant la filière)
 document.getElementById("legend").innerHTML =
   `<span class="legend__an legend__an--a">${ANNEES[0]} (plein)</span>` +
-  `<span class="legend__an legend__an--b">${ANNEES[1]} (hachuré)</span>`;
+  `<span class="legend__an legend__an--b">${ANNEES[1]} (hachuré)</span>` +
+  `<span class="legend__an legend__an--c">${ANNEES[2]} (pointillé)</span>`;
 
 rafraichir();

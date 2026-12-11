@@ -3,7 +3,7 @@
 # Ce script isole les années choisies et garde TOUTES les filières (le filtre se fait dans le graphique).
 from pathlib import Path
 
-ANNEES = [2021, 2022]  # années à isoler pour la thèse 4
+ANNEES = [2021, 2022, 2023]  # années à isoler pour la thèse 4
 
 # Chemins calculés depuis l'emplacement du script : on peut le lancer depuis n'importe quel dossier.
 racine = Path(__file__).resolve().parent
