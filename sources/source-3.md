@@ -1,20 +1,19 @@
-### Source 3
+### Source 5
 
 > **Type :** Principale
 
-| Rubrique                 | Ce qu'on attend   |
+| Rubrique                 | Ce qu'on attend |
 | ------------------------ | ----------------- |
-| Thèse(s) concernée(s)    | 5 |
-| Producteur et lien       | Enedis, https://opendata.enedis.fr/datasets/production-electrique-par-filiere-a-la-maille-iris/table?nom_region_search=Nouvelle-Aquitaine&sort=annee&cols=annee,nom_commune,code_commune,nom_region,code_region,nom_departement,code_departement,energie_produite_annuelle_photovoltaique_enedis_mwh,nb_sites_photovoltaique_enedis |
-| Couverture               | Communale 2011 - 2016 |
-| Granularité              | Anuelle |
-| Format et accès          | Tableau csv | 
-| Licence                  | Open licence |
-| Limites repérées         | Aucune donnée après 2016, à compléter avec [Odré](./source-6.md)|
-| Unité(s) | MWh |
-| Nombre de données | + 35 000 |
+| Thèse(s) concernée(s)    | 3 |
+| Producteur et lien       | Météo France, https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes|
+| Couverture               | Départementale, communale |
+| Granularité              | Quotidienne |
+| Format et accès          | fichier csv|
+| Licence                  | licence ouverte |
+| Limites repérées         | Données dépedandantes des stations météorologiques disponibles |
+| Unité(s) | °C |
+| Nombre de données | Plusieurs milliers |
 
-**Pourquoi celle-ci ? :** Source officielle publique qui permet de voir l'évolution de l'installation de panneau solaire photovoltaïques depuis 2025
+**Pourquoi celle-ci ? :** Analyse officielle de météo france concernant les températures à l'échelle des villes
 
-Lien : 
-- [Base de données 2011-2016](../datas/data-source-3.csv)
+Lien : [Base de données](../datas/raw/data-source-3.csv)

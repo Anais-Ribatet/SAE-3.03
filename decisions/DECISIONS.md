@@ -52,3 +52,7 @@ Finalement, on a les données nécessaires concernant l'exportation de la thèse
 3. Thèse 2 : Informations + tableau et graphe clair et explicite
 4. Thèse 1 : Données d'exportations et importations
 5. Thèse 3 : Informations sur les températures
+
+> 2026-12-11 15:00
+
+En rédigeant le fichier de la [thèse 5](./these-5.md), on a décidé de supprimer les sources et bases de données d'Enedis et Odré car elles étaient moins complètes que celles de [RTE](../sources/source-2.md)
