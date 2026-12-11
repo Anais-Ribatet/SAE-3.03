@@ -11,12 +11,9 @@
   --f-solaire: #f47230;       /* orange */
   --f-fossile: #5c5c5c;       /* gris foncé */
   --f-renouvelable: #8c5a2b;  /* brun */
-  --f-autre: #9b59b6;         /* violet */
 
-  /* Une couleur par année (mode "Toutes Filières") */
-  --a-2021: #3f51b5;          /* indigo */
-  --a-2022: #e0457b;          /* rose */
-  --a-2023: #14a3a8;          /* turquoise */
+  /* Couleur des barres en mode "Toutes Filières" */
+  --total: #3f51b5;           /* indigo */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,11 +29,8 @@
     --f-solaire: #e76624;
     --f-fossile: #9a9a9a;
     --f-renouvelable: #b07a45;
-    --f-autre: #b57edc;
 
-    --a-2021: #6c7ce0;
-    --a-2022: #f06a9a;
-    --a-2023: #2fc4c9;
+    --total: #6c7ce0;
   }
 }
 
@@ -111,15 +105,10 @@ figure {
   stroke-width: 1.5;
 }
 
-/* Hachures des barres 2022 */
-.hachure-ligne {
-  stroke: var(--surface);
-  stroke-width: 2;
-  stroke-opacity: .55;
-}
-
-.point {
-  fill: #000;
+/* Valeur au-dessus des barres */
+.bar-label {
+  fill: var(--text);
+  font-size: 12px;
 }
 
 
@@ -167,43 +156,6 @@ figure {
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
-
-/* Légende des années */
-.legend {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 8px;
-  font-size: .9rem;
-}
-
-.legend__an::before {
-  content: "";
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  margin-right: 6px;
-  vertical-align: -1px;
-}
-
-.legend__an--a::before {
-  background: var(--text-soft);
-}
-
-.legend__an--b::before {
-  background: repeating-linear-gradient(45deg, var(--text-soft) 0 2px, var(--surface) 2px 4px);
-}
-
-.legend__an--c::before {
-  background: radial-gradient(circle, var(--text-soft) 1px, transparent 1.2px);
-  background-size: 3px 3px;
-}
-
-
-/* Légende en mode total : couleurs unies par année */
-.legend--total .legend__an--a::before { background: var(--a-2021); }
-.legend--total .legend__an--b::before { background: var(--a-2022); }
-.legend--total .legend__an--c::before { background: var(--a-2023); }
 
 .tooltip {
   position: fixed;

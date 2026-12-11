@@ -60,3 +60,7 @@ En rédigeant le fichier de la [thèse 5](./these-5.md), on a décidé de suppri
 > 2026-12-11 16:12
 
 On change la mise en forme du graphique car comparer chaque mois sur 3 années rendait la lecture compliquée et illisible. On a décidé de mettre l'échelle sur l'abscisse en année de 2018 à 2025.
+
+> 2026-12-11 16:33
+
+Décision d'enlever les données de la filière autre car les valeurs sont trop petite pour êtres visible sur l'échelle du graphique, mais elles comptent tout de même dans les totaux.
