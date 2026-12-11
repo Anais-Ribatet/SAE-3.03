@@ -40,3 +40,15 @@ Languages des visualisations : javascript (D3.js)
 ## Thèse 4
 
 **Filtres :** 8 filtres. À chaque filtre est associée une couleur (ex : bleu = Hydraulique). Les filtres seront des boutons de sélections. Le filtre "Toutes Filières" sélectionne tout. Les filières sélectionnées seront empilées les unes sur les autres.
+
+> 2026-12-11 11:27
+
+Finalement, on a les données nécessaires concernant l'exportation de la thèse 1 dans la [source 4](../sources/source-4.md). On peut donc théoriquement toutes les réaliser donc pour l'instant, on ne sait pas qu'elle thèse écarter.
+
+# Reclassement des thèses :
+
+1. Thèse 4 : Informations comparatives 2021 et 2022
+2. Thèse 5 : Tableau d'évolution sur les 10 dernières années
+3. Thèse 2 : Informations + tableau et graphe clair et explicite
+4. Thèse 1 : Données d'exportations et importations
+5. Thèse 3 : Informations sur les températures
