@@ -171,9 +171,6 @@ function rafraichir() {
   boutonToutes.attr("aria-pressed", choisies.length === NOMS.length);
   boutons.attr("aria-pressed", d => actives.has(d.nom));
   dessinerBarplot("#chart", barres, choisies);
-  document.getElementById("chart-desc").textContent = choisies.length
-    ? `Barres empilées par filière (${choisies.join(", ")}). 2021 : barres pleines, 2022 : barres hachurées.`
-    : "Aucune filière sélectionnée.";
 }
 
 // Légende des années (la couleur désigne maintenant la filière)
