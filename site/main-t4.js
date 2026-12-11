@@ -20,6 +20,10 @@ const FILIERES = [
   { nom: "Autre",                              couleur: "var(--f-autre)" },
 ];
 const NOMS = FILIERES.map(f => f.nom);
+
+// Mode "Toutes Filières" : une seule barre (le total) par mois et par année, couleur unie par année.
+const COULEURS_ANNEES = { 2021: "var(--a-2021)", 2022: "var(--a-2022)", 2023: "var(--a-2023)" };
+const LIBELLE_TOTAL = "Total";
 const couleur = d3.scaleOrdinal().domain(NOMS).range(FILIERES.map(f => f.couleur));
 
 const format = v => v.toFixed(2).replace(".", ",");
@@ -54,21 +58,31 @@ const marge = { haut: 16, droite: 16, bas: 36, gauche: 56 };
 
 // `actives` = liste des filières à empiler (dans l'ordre de FILIERES).
 // Le graphique est entièrement redessiné à chaque changement de filtre.
-function dessinerBarplot(selecteur, barres, actives) {
+function dessinerBarplot(selecteur, barres, actives, modeTotal = false) {
   d3.select(selecteur).selectAll("svg").remove();
   const svg = d3.select(selecteur).append("svg").attr("viewBox", `0 0 ${L} ${H}`);
   const tooltip = d3.select("#tooltip");
 
-  // Empilement : une série par filière, chaque point = [y0, y1] pour une barre.
-  const series = d3.stack().keys(actives).value((d, k) => d[k] ?? 0)(barres);
-  const segments = series.flatMap(s => s.map(d => ({
-    filiere: s.key,
-    annee: d.data.annee,
-    mois: d.data.mois,
-    bas: d[0],
-    haut: d[1],
-    valeur: d[1] - d[0],
-  })));
+  // Mode total : une barre par (mois, année) = somme de toutes les filières, couleur unie par année.
+  // Sinon : empilement, une série par filière, chaque point = [y0, y1] pour une barre.
+  const segments = modeTotal
+    ? barres.map(d => ({
+        filiere: LIBELLE_TOTAL,
+        annee: d.annee,
+        mois: d.mois,
+        bas: 0,
+        haut: d3.sum(NOMS, k => d[k] ?? 0),
+        valeur: d3.sum(NOMS, k => d[k] ?? 0),
+      }))
+    : d3.stack().keys(actives).value((d, k) => d[k] ?? 0)(barres)
+        .flatMap(s => s.map(d => ({
+          filiere: s.key,
+          annee: d.data.annee,
+          mois: d.data.mois,
+          bas: d[0],
+          haut: d[1],
+          valeur: d[1] - d[0],
+        })));
 
   // Échelles : mois (groupes) > années (barres) ; l'axe Y part de 0 et s'adapte à la pile la plus haute.
   const x0 = d3.scaleBand().domain(d3.range(12)).range([marge.gauche, L - marge.droite]).paddingInner(0.2);
@@ -105,7 +119,7 @@ svg.append("defs").append("pattern")
   // Aucun filtre actif
   if (!segments.length) {
     svg.append("text").attr("class", "axis-title").attr("text-anchor", "middle")
-      .attr("x", L / 2).attr("y", H / 2).text("Sélectionne au moins une filière");
+      .attr("x", L / 2).attr("y", H / 2).text("Sélectionner une filière");
     return;
   }
 
@@ -120,7 +134,7 @@ svg.append("defs").append("pattern")
     .attr("y", posY)
     .attr("width", x1.bandwidth())
     .attr("height", hauteur)
-    .attr("fill", d => couleur(d.filiere))
+    .attr("fill", d => modeTotal ? COULEURS_ANNEES[d.annee] : couleur(d.filiere))
     .attr("tabindex", 0)
     .attr("aria-label", d => `${MOIS[d.mois]} ${d.annee}, ${d.filiere} : ${format(d.valeur)} TWh`)
     .on("mousemove focus", (event, d) => {
@@ -132,6 +146,9 @@ svg.append("defs").append("pattern")
         .attr("hidden", null);
     })
     .on("mouseleave blur", () => tooltip.attr("hidden", ""));
+
+  // Motifs (hachures 2022, points 2023) : seulement en mode filières, la couleur désigne alors la filière.
+  if (modeTotal) return;
 
   // Hachures par-dessus les segments de 2022 (ne bloquent pas la souris)
   svg.append("g").attr("pointer-events", "none")
@@ -168,7 +185,8 @@ const boutonToutes = conteneur.append("button")
   .attr("class", "filter filter--all")
   .text("Toutes Filières")
   .on("click", () => {
-    NOMS.forEach(n => actives.add(n));
+    if (actives.size === NOMS.length) actives.clear();      // tout est sélectionné → on désélectionne tout
+    else NOMS.forEach(n => actives.add(n));                 // sinon → on sélectionne tout
     rafraichir();
   });
 
@@ -188,13 +206,20 @@ function rafraichir() {
   const choisies = NOMS.filter(n => actives.has(n));
   boutonToutes.attr("aria-pressed", choisies.length === NOMS.length);
   boutons.attr("aria-pressed", d => actives.has(d.nom));
-  dessinerBarplot("#chart", barres, choisies);
+  const modeTotal = choisies.length === NOMS.length;
+  majLegende(modeTotal);
+  dessinerBarplot("#chart", barres, choisies, modeTotal);
 }
 
-// Légende des années (la couleur désigne maintenant la filière)
-document.getElementById("legend").innerHTML =
-  `<span class="legend__an legend__an--a">${ANNEES[0]} (plein)</span>` +
-  `<span class="legend__an legend__an--b">${ANNEES[1]} (hachuré)</span>` +
-  `<span class="legend__an legend__an--c">${ANNEES[2]} (pointillé)</span>`;
+// Légende des années : motifs en mode filières, couleurs unies en mode total
+function majLegende(modeTotal) {
+  const legende = document.getElementById("legend");
+  legende.classList.toggle("legend--total", modeTotal);
+  legende.innerHTML = modeTotal
+    ? ANNEES.map((a, i) => `<span class="legend__an legend__an--${"abc"[i]}">${a}</span>`).join("")
+    : `<span class="legend__an legend__an--a">${ANNEES[0]} (plein)</span>` +
+      `<span class="legend__an legend__an--b">${ANNEES[1]} (hachuré)</span>` +
+      `<span class="legend__an legend__an--c">${ANNEES[2]} (pointillé)</span>`;
+}
 
 rafraichir();

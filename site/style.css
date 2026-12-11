@@ -12,6 +12,11 @@
   --f-fossile: #5c5c5c;       /* gris foncé */
   --f-renouvelable: #8c5a2b;  /* brun */
   --f-autre: #9b59b6;         /* violet */
+
+  /* Une couleur par année (mode "Toutes Filières") */
+  --a-2021: #3f51b5;          /* indigo */
+  --a-2022: #e0457b;          /* rose */
+  --a-2023: #14a3a8;          /* turquoise */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,6 +33,10 @@
     --f-fossile: #9a9a9a;
     --f-renouvelable: #b07a45;
     --f-autre: #b57edc;
+
+    --a-2021: #6c7ce0;
+    --a-2022: #f06a9a;
+    --a-2023: #2fc4c9;
   }
 }
 
@@ -190,6 +199,11 @@ figure {
   background-size: 3px 3px;
 }
 
+
+/* Légende en mode total : couleurs unies par année */
+.legend--total .legend__an--a::before { background: var(--a-2021); }
+.legend--total .legend__an--b::before { background: var(--a-2022); }
+.legend--total .legend__an--c::before { background: var(--a-2023); }
 
 .tooltip {
   position: fixed;
