@@ -172,3 +172,17 @@ function rafraichir() {
 }
 
 rafraichir();
+
+// ─── Tableau de valeurs (alternative textuelle au graphique) ─────────────────
+
+const tableau = d3.select("#table-donnees");
+tableau.append("caption").text("Production annuelle d'électricité par filière, en TWh (source : RTE)");
+tableau.append("thead").append("tr").selectAll("th")
+  .data(["Année", ...NOMS, "Total"]).join("th").attr("scope", "col").text(d => d);
+tableau.append("tbody").selectAll("tr").data(barres).join("tr").each(function (d) {
+  const ligne = d3.select(this);
+  ligne.append("th").attr("scope", "row").text(d.annee);
+  [...NOMS.map(n => d[n] ?? 0), d3.sum(NOMS, n => d[n] ?? 0)]
+    .forEach(v => ligne.append("td").text(format(v)));
+});
+

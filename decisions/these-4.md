@@ -17,13 +17,23 @@ Les critère exploitable que l'on va utilisé seront la production d'électricit
 
 > 2026-12-11 11:17 - Modifications
 
-Pour répondre à cette thèse, la [base de données de production](../datas/raw/data-source-2-donnees-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années.
+Pour répondre à cette thèse, la [base de données de production](../datas/raw/data-source-2-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années.
 
-Pour comparer précisément la période de production 2022, nous utiliseront les données de 2020, 2021 et 2023 sur chaque filière.
+> 2026-12-11 17:00 - Modification de la période
+
+Pour situer 2022 dans une tendance, nous utilisons les **années complètes de 2018 à 2025** (12 mois chacune), sur chaque filière : quatre années de référence avant 2022 (2018-2021) et trois après (2023-2025). 2026 est écartée car incomplète (données jusqu'en août seulement), et 2014-2017 n'ont pas été retenues pour garder un graphique lisible. Cette période remplace l'ancien plan (2020, 2021 et 2023), trop court pour dire si 2022 est une rupture ou une variation habituelle.
 
 ## Arbitrer entre les différentes visualisations possibles
 
-Nous partirons sur un Barplot pour avoir une visualisation claire et précise des données car cela semble être la meilleure solution avec des deux couleurs différentes pour les années, en abscisse apparaitrons les mois et en ordonnées les taux de productions en TWh.
+> 2026-12-11 17:00 - Modification du plan initial
+
+Nous partons sur un **barplot empilé**, avec **une barre par année de 2018 à 2025** en abscisse et la production annuelle en TWh en ordonnée. Chaque barre est empilée par filière (nucléaire, hydraulique, éolien, solaire, thermique fossile, thermique renouvelable et déchets). Le bouton « Toutes Filières » affiche une barre unie par année avec son total.
+
+Ce choix remplace le plan initial (une barre par mois, comparant 2021, 2022 et 2023 avec deux ou trois couleurs et des motifs hachurés), jugé illisible : 36 groupes de barres rendaient la comparaison difficile. Avec une barre par année, la chute de 2022 se voit directement, sur une position (échelle commune) plutôt que sur des motifs.
+
+**Échelle verticale fixe :** l'axe va de 0 à 60 TWh, quel que soit le filtre. Alternative écartée : une échelle qui s'adapte à la pile affichée, car elle grossirait artificiellement une filière isolée et empêcherait de comparer les hauteurs d'un filtre à l'autre. Limite acceptée : les petites filières (thermique fossile, 0,5 à 1 TWh) donnent des barres très basses.
+
+**Filière « Autre » retirée :** valeur d'environ 0,0001 TWh par an, invisible sur le graphique (voir DECISIONS.md, 2026-12-11 16:33).
 
 Nous avons choisi le barplot plutôt que l'histogramme car ce dernier couvre généralement une seule donnée alors que nous devons en mettre plusieurs, et visuellement, le barplot est plus simple pour des comparaisons.
 
@@ -39,6 +49,10 @@ Pour les interactions, un survol de la souris pour voir les détails précis de 
 
 ## Confronter le pronostic aux résultats
 
-> 2026-12-11 13:05
+> 2026-12-11 17:00
 
-Après avoir constaté le résultat, nous avons pu remarquer que sur 2021, 2022, 2023, il y a une baisse de janvier 2022 à janvier 2023 dû principalement à l'énergie nucléaire, donc la thèse est bien confirmé.    
+Le pronostic est confirmé, avec une nuance. La production totale passe de 50,4 TWh en 2021 à 35,3 TWh en 2022, soit −15,1 TWh (−30 %). Par rapport à la moyenne 2018-2021 (54,3 TWh), la baisse est d'environ −35 %. Le nucléaire explique presque tout (36,7 → 21,9 TWh, −14,8 TWh), l'hydraulique ajoute −1,6 TWh (4,7 → 3,1 TWh), et le solaire (+1,0 TWh) ne compense qu'une très petite part.
+
+**Nuance :** la baisse n'est pas durable. La production remonte à 52,9 TWh dès 2023, puis 55,6 TWh en 2024 et 59,0 TWh en 2025. « S'est effondrée en 2022 » est exact pour cette année, mais il ne s'agit pas d'une tendance de fond. Verdict retenu : **confirmée pour 2022, nuancée sur la durée**.
+
+**Écart avec le pronostic :** nous avions annoncé 95 % de confiance sur la confirmation. Elle est confirmée, mais nous n'avions pas anticipé que le retour à la normale serait aussi rapide ; le graphique 2018-2025 permet de le montrer, ce que le plan initial (2020, 2021, 2023) ne permettait pas assez.

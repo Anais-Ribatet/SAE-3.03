@@ -63,4 +63,4 @@ On change la mise en forme du graphique car comparer chaque mois sur 3 années r
 
 > 2026-12-11 16:33
 
-Décision d'enlever les données de la filière autre car les valeurs sont trop petite pour êtres visible sur l'échelle du graphique, mais elles comptent tout de même dans les totaux.
+Décision d'enlever les données de la filière autre car les valeurs sont trop petite pour êtres visible sur l'échelle du graphique.
