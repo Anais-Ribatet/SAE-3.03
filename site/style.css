@@ -35,7 +35,7 @@
 }
 
 body {
-  margin: 0;
+  margin: 2rem;
   background: var(--surface);
   color: var(--text);
   font: 16px/1.5 system-ui, sans-serif;
@@ -48,8 +48,8 @@ main {
 }
 
 h1 {
-  font-size: 1.3rem;
-  margin: 0 0 4px;
+  font-size: 1.6rem;
+  margin: 0 0 8px;
 }
 
 .subtitle,
@@ -62,7 +62,7 @@ figure {
   margin: 16px 0;
 }
 
-#chart svg {
+.chart svg {
   width: 100%;
   height: auto;
   display: block;
@@ -182,7 +182,11 @@ table {
 /* ─── Récit de données ─── */
 header { margin-bottom: 8px; }
 .kicker { margin: 0; color: var(--text-soft); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
-h2 { font-size: 1.1rem; margin: 32px 0 8px; }
+h2 { font-size: 1.3rem; margin: 0 0 4px; }                 /* titre de thèse */
+h3 { font-size: 1.1rem; margin: 32px 0 8px; }              /* sections d'une thèse */
+.these { margin-top: 8px; }
+.ia { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--grid); }
+[tabindex="-1"]:focus { outline: none; }   /* titre focalisé par router.js : pas de cadre parasite */
 .verdict-chapeau { font-size: 1.05rem; }
 .verdict { padding: 12px 16px; border-left: 4px solid var(--total); background: color-mix(in srgb, var(--total) 10%, transparent); }
 code { font-size: .9em; }
@@ -201,8 +205,43 @@ th, td { padding: 4px 8px; border-bottom: 1px solid var(--grid); text-align: lef
 td { font-variant-numeric: tabular-nums; }
 caption { text-align: left; color: var(--text-soft); padding: 6px 0; }
 
+/* ─── Navigation : 2 vues pilotées par body[data-vue] (voir router.js) ─── */
+.site-entete { max-width: 900px; margin: 0 auto; padding: 24px 16px 0; }
+.navigation a { color: inherit; text-decoration: none; }
+.sommaire { list-style: none; padding: 0; margin: 0; }
+.num { color: var(--text-soft); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+.intitule { font-weight: 600; }
+.bouton-accueil { padding: 6px 14px; border: 1px solid var(--text-soft); border-radius: 999px; font-size: .9rem; white-space: nowrap; }
+.bouton-accueil:hover, .sommaire a:hover { border-color: var(--total); }
+.navigation a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* Vue ACCUEIL : grand titre, sommaire en cartes, pas de bouton Accueil */
+body[data-vue="accueil"] .site-entete { padding-top: 64px; }
+body[data-vue="accueil"] .bouton-accueil { display: none; }
+body[data-vue="accueil"] .sommaire { display: grid; gap: 12px; margin-top: 28px; }
+body[data-vue="accueil"] .sommaire a { display: block; padding: 14px 16px; border: 1px solid var(--grid); border-radius: 8px; }
+body[data-vue="accueil"] .num { display: block; }
+
+/* Vue THÈSE : la même <nav> devient une barre fixe en haut ; le titre général reste lisible par les lecteurs d'écran */
+body[data-vue="these"] .site-entete {
+  position: sticky; top: 0; z-index: 10; max-width: none; padding: 0;
+  background: var(--surface); border-bottom: 1px solid var(--grid);
+}
+body[data-vue="these"] .titre-general {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
+body[data-vue="these"] .navigation { display: flex; align-items: center; gap: 12px; max-width: 900px; margin: 0 auto; padding: 8px 16px; }
+body[data-vue="these"] .sommaire { display: flex; gap: 8px; flex: 1; min-width: 0; overflow-x: auto; }
+body[data-vue="these"] .sommaire a { display: block; padding: 6px 14px; border: 1px solid var(--grid); border-radius: 999px; white-space: nowrap; font-size: .9rem; }
+body[data-vue="these"] .intitule { display: none; }
+body[data-vue="these"] .num { color: inherit; font-size: inherit; text-transform: none; letter-spacing: 0; }
+.sommaire a[aria-current="page"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+.sommaire a[aria-current="page"] .num { color: var(--surface); }
+
 @media (max-width: 600px) {
   main { padding: 16px 12px; }
-  h1 { font-size: 1.15rem; }
+  body[data-vue="accueil"] .site-entete { padding-top: 32px; }
+  h1 { font-size: 1.3rem; }
+  h2 { font-size: 1.15rem; }
   .filter { font-size: .8rem; padding: 4px 8px; }
 }

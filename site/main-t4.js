@@ -3,6 +3,8 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
 // ─── Constantes ──────────────────────────────────────────────────────────────
 
+const THESE = "t4";                      // code de la thèse : doit correspondre aux id du HTML (chart-t4, filters-t4, table-t4)
+
 const TOTAL = "Énergie produite";        // total : sert uniquement au bouton "Toutes Filières", jamais empilé
 const ANNEES = d3.range(2018, 2026);     // axe des abscisses : 2018 à 2025
 
@@ -140,7 +142,7 @@ MAX_Y = d3.scaleLinear().domain([0, d3.max(barres, d => d3.sum(NOMS, k => d[k] ?
 
 const actives = new Set(NOMS);   // au départ : tout est sélectionné
 
-const conteneur = d3.select("#filters");
+const conteneur = d3.select(`#filters-${THESE}`);
 
 const boutonToutes = conteneur.append("button")
   .attr("type", "button")
@@ -168,14 +170,14 @@ function rafraichir() {
   const choisies = NOMS.filter(n => actives.has(n));
   boutonToutes.attr("aria-pressed", choisies.length === NOMS.length);
   boutons.attr("aria-pressed", d => actives.has(d.nom));
-  dessinerBarplot("#chart", barres, choisies, choisies.length === NOMS.length);
+  dessinerBarplot(`#chart-${THESE}`, barres, choisies, choisies.length === NOMS.length);
 }
 
 rafraichir();
 
 // ─── Tableau de valeurs (alternative textuelle au graphique) ─────────────────
 
-const tableau = d3.select("#table-donnees");
+const tableau = d3.select(`#table-${THESE}`);
 tableau.append("caption").text("Production annuelle d'électricité par filière, en TWh (source : RTE)");
 tableau.append("thead").append("tr").selectAll("th")
   .data(["Année", ...NOMS, "Total"]).join("th").attr("scope", "col").text(d => d);
@@ -185,4 +187,3 @@ tableau.append("tbody").selectAll("tr").data(barres).join("tr").each(function (d
   [...NOMS.map(n => d[n] ?? 0), d3.sum(NOMS, n => d[n] ?? 0)]
     .forEach(v => ligne.append("td").text(format(v)));
 });
-

@@ -3,93 +3,148 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thèse 4 – La production d'électricité de la Nouvelle-Aquitaine s'est-elle effondrée en 2022 ?</title>
+  <title>Énergie en Nouvelle-Aquitaine – Récit de données</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <!--
+    ═══════════════════════════════════════════════════════════════════════════
+    TEMPLATE DU RÉCIT DE DONNÉES
+    ───────────────────────────────────────────────────────────────────────────
+    La page est une mini-application à 2 vues, pilotée par router.js d'après l'adresse (#) :
+      • ACCUEIL (index.html)           : titre général + sommaire
+      • THÈSE   (index.html#these-t4)  : seulement l'article de cette thèse + IAgraphie ;
+                                         le sommaire devient une barre de navigation collée en haut
+
+    Fichier = 3 parties :
+      1. <header class="site-entete"> : titre + sommaire/navigation   → commun, écrit une seule fois
+      2. Un <article class="these"> PAR THÈSE                         → partie qui se répète
+      3. La section IAgraphie + le tooltip + les <script>             → commun, écrit une seule fois
+
+    Pour ajouter une thèse :
+      a. Copier le bloc du <template id="modele-these"> en bas de ce fichier
+         et le coller après le dernier <article class="these">.
+      b. Remplacer tous les {{...}} (voir la liste dans le modèle).
+      c. Ajouter une entrée au sommaire :
+           <li><a href="#these-{{CODE}}" title="{{TITRE}}"><span class="num">Thèse {{NUM}}</span><span class="intitule">{{TITRE COURT}}</span></a></li>
+      d. Ajouter la ligne <script type="module" src="./main-<code>.js"> en bas.
+      e. Créer main-<code>.js en copiant main-t4.js et en changeant la constante THESE.
+      (router.js n'a pas à être modifié.)
+
+    Règle d'or : chaque identifiant (id) est suffixé par le code de la thèse (t4, t5…),
+    car une page ne doit jamais contenir deux fois le même id.
+    ═══════════════════════════════════════════════════════════════════════════
+  -->
+  <!-- ─── 1. En-tête du site (commun) : sur l'accueil = titre + sommaire ; sur une thèse = barre de navigation fixe ─── -->
+  <header class="site-entete">
+    <div class="titre-general">
+      <p class="kicker">SAÉ 3.03 · BUT2 MMI · Paquet Énergie</p>
+      <h1>Énergie en Nouvelle-Aquitaine : des thèses à l'épreuve des données</h1>
+    </div>
+    <nav class="navigation" aria-label="Navigation du récit">
+      <a class="bouton-accueil" href="#accueil">Accueil</a>
+      <ul class="sommaire">
+        <li><a href="#these-t4" title="La production d'électricité s'est-elle effondrée en 2022 ?"><span class="num">Thèse 4</span><span class="intitule">La production d'électricité s'est-elle effondrée en 2022 ?</span></a></li>
+        <!-- <li><a href="#these-t5" title="…"><span class="num">Thèse 5</span><span class="intitule">…</span></a></li> -->
+      </ul>
+    </nav>
+  </header>
+
   <main>
-    <header>
-      <p class="kicker">Énergie · Nouvelle-Aquitaine · Thèse 4</p>
-      <h1>La production d'électricité de la Nouvelle-Aquitaine s'est-elle effondrée en 2022 ?</h1>
-      <p class="verdict-chapeau"><span class="gras">Verdict : confirmée pour 2022.</span>
-        La production chute d'environ 30 % cette année-là, mais elle remonte dès 2023.</p>
-    </header>
 
-    <section aria-labelledby="t-question">
-      <h2 id="t-question">1. La question</h2>
-      <p>La thèse affirme que la production d'électricité de la région s'est effondrée en 2022.
-        Pour la trancher, nous comparons la production annuelle de 2022 à celle des années qui l'entourent
-        (2018 à 2025), filière par filière. « Effondrée » suppose une baisse nette
-        <span class="gras">et</span> sortant de l'ordinaire : c'est pourquoi on regarde aussi les années voisines.</p>
-    </section>
+    <!-- ─── 2. Une thèse = un <article class="these"> (hidden : c'est router.js qui l'affiche) ─── -->
 
-    <section aria-labelledby="t-sources">
-      <h2 id="t-sources">2. Les sources</h2>
-      <ul>
-        <li><span class="gras">RTE, données régionales</span> (Nouvelle-Aquitaine) : production mensuelle par filière, en TWh. 
-          Licence : réutilisation permise en citant la source.
-          <a href="https://analysesetdonnees.rte-france.com/regions/donnees-regionales?region=75">Page d'accès</a>.</li>
-        <li><span class="gras">Traitement :</span> les 12 mois de chaque année sont additionnés par un script Python reproductible
-          (<code>scripts/script-t4.py</code>), qui refuse toute année incomplète.</li>
-        <li><span class="gras">Période :</span> 2018-2025, années complètes. 2026 est exclue (données jusqu'en août seulement).
-          Quatre années de référence précèdent 2022 et trois la suivent.</li>
-      </ul>
-    </section>
+    <!-- ══════════ THÈSE 4 (exemple rempli du modèle) ══════════ -->
+    <article class="these" id="these-t4" aria-labelledby="t4-titre" hidden>
+      <header>
+        <p class="kicker">Énergie · Nouvelle-Aquitaine · Thèse 4</p>
+        <h2 id="t4-titre">La production d'électricité de la Nouvelle-Aquitaine s'est-elle effondrée en 2022 ?</h2>
+        <p class="verdict-chapeau"><span class="gras">Verdict : confirmée pour 2022.</span>
+          La production chute d'environ 30 % cette année-là, mais elle remonte dès 2023.</p>
+      </header>
 
-    <section aria-labelledby="t-preuves">
-      <h2 id="t-preuves">3. Les preuves</h2>
-      <p>Chaque barre est la production d'une année, empilée par filière. Utilisez les boutons pour isoler une filière :
-        l'axe vertical reste le même (0 à 60 TWh), les hauteurs restent donc comparables d'un filtre à l'autre.</p>
+      <section aria-labelledby="t4-question">
+        <h3 id="t4-question">1. La question</h3>
+        <p>La thèse affirme que la production d'électricité de la région s'est effondrée en 2022.
+          Pour la trancher, nous comparons la production annuelle de 2022 à celle des années qui l'entourent
+          (2018 à 2025), filière par filière. « Effondrée » suppose une baisse nette
+          <span class="gras">et</span> sortant de l'ordinaire : c'est pourquoi on regarde aussi les années voisines.</p>
+      </section>
 
-      <figure>
-        <!-- Filtres : un bouton par filière + "Toutes Filières" (générés dans main-t4.js) -->
-        <div id="filters" class="filters" role="group" aria-label="Filtrer par filière"></div>
+      <section aria-labelledby="t4-sources">
+        <h3 id="t4-sources">2. Les sources</h3>
+        <ul>
+          <li><span class="gras">RTE, données régionales</span> (Nouvelle-Aquitaine) : production mensuelle par filière, en TWh.
+            Licence : réutilisation permise en citant la source.
+            <a href="https://analysesetdonnees.rte-france.com/regions/donnees-regionales?region=75">Page d'accès</a>.</li>
+          <li><span class="gras">Traitement :</span> les 12 mois de chaque année sont additionnés par un script Python reproductible
+            (<code>scripts/script-t4.py</code>), qui refuse toute année incomplète.</li>
+          <li><span class="gras">Période :</span> 2018-2025, années complètes. 2026 est exclue (données jusqu'en août seulement).
+            Quatre années de référence précèdent 2022 et trois la suivent.</li>
+        </ul>
+      </section>
 
-        <div id="chart" role="group" aria-label="Diagramme en barres de la production annuelle d'électricité, 2018 à 2025" aria-describedby="chart-desc"></div>
-        <p id="chart-desc" class="sr-only">Production annuelle d'électricité en Nouvelle-Aquitaine de 2018 à 2025, en TWh. Le total se situe entre 50 et 59 TWh,
-          sauf en 2022 où il tombe à 35,3 TWh, essentiellement à cause du nucléaire. Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
-        <figcaption>Source : RTE, données régionales (mensuelles, additionnées par année). Unité : TWh. Axe vertical à partir de 0, échelle fixe.</figcaption>
+      <section aria-labelledby="t4-preuves">
+        <h3 id="t4-preuves">3. Les preuves</h3>
+        <p>Chaque barre est la production d'une année, empilée par filière. Utilisez les boutons pour isoler une filière :
+          l'axe vertical reste le même (0 à 60 TWh), les hauteurs restent donc comparables d'un filtre à l'autre.</p>
 
-        <details class="donnees">
-          <summary>Voir les valeurs sous forme de tableau</summary>
-          <div class="table-scroll"><table id="table-donnees"></table></div>
-        </details>
-      </figure>
+        <figure>
+          <!-- Filtres : générés par main-t4.js dans #filters-t4 (supprimer ce bloc si la thèse n'a pas de filtre) -->
+          <div id="filters-t4" class="filters" role="group" aria-label="Filtrer par filière"></div>
 
-      <p>Ce que montrent les données :</p>
-      <ul>
-        <li>Le total passe de <span class="gras">50,4 TWh en 2021 à 35,3 TWh en 2022</span> : −15,1 TWh, soit −30 %.
-          Face à la moyenne 2018-2021 (54,3 TWh), la baisse est d'environ 35 %.</li>
-        <li>Le <span class="gras">nucléaire explique presque tout</span> : 36,7 → 21,9 TWh (−14,8 TWh). L'hydraulique perd 1,6 TWh (4,7 → 3,1).</li>
-        <li>Le <span class="gras">solaire progresse</span> (3,8 → 4,8 TWh, +1,0), mais ne compense qu'une très petite part de la chute.</li>
-        <li>Dès <span class="gras">2023</span>, le total revient à 52,9 TWh, puis 55,6 en 2024 et 59,0 en 2025.</li>
-      </ul>
-    </section>
+          <!-- Zone du graphique : main-t4.js y dessine le SVG -->
+          <div id="chart-t4" class="chart" role="group" aria-label="Diagramme en barres de la production annuelle d'électricité, 2018 à 2025" aria-describedby="t4-chart-desc"></div>
+          <p id="t4-chart-desc" class="sr-only">Production annuelle d'électricité en Nouvelle-Aquitaine de 2018 à 2025, en TWh. Le total se situe entre 50 et 59 TWh,
+            sauf en 2022 où il tombe à 35,3 TWh, essentiellement à cause du nucléaire. Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
+          <figcaption>Source : RTE, données régionales (mensuelles, additionnées par année). Unité : TWh. Axe vertical à partir de 0, échelle fixe.</figcaption>
 
-    <section aria-labelledby="t-limites">
-      <h2 id="t-limites">4. Objections et limites</h2>
-      <ul>
-        <li><span class="gras">Une seule année touchée.</span> Un effondrement durable aurait laissé la production basse les années suivantes : ce n'est pas le cas.
-          La chute est ponctuelle, pas structurelle.</li>
-        <li><span class="gras">Les données ne donnent pas la cause.</span> Elles montrent que le nucléaire a fortement baissé, pas pourquoi.
-          Les arrêts de réacteurs en 2022 et la sécheresse (pour l'hydraulique) sont des explications plausibles,
-          mais elles viennent de contextes extérieurs à cette source et ne sont pas démontrées ici.</li>
-        <li><span class="gras">Échelle fixe.</span> Elle garde les comparaisons honnêtes mais écrase les petites filières :
-          le thermique fossile (0,5 à 1 TWh par an) devient presque invisible quand on l'isole.</li>
-        <li><span class="gras">Périmètre.</span> Les données sont régionales et mensuelles, additionnées par année : une baisse ponctuelle de quelques semaines
-          n'apparaît pas à cette échelle. La filière « Autre » (environ 0,0001 TWh par an) n'est pas affichée.</li>
-      </ul>
-    </section>
+          <!-- Alternative textuelle du graphique : tableau rempli par main-t4.js -->
+          <details class="donnees">
+            <summary>Voir les valeurs sous forme de tableau</summary>
+            <div class="table-scroll"><table id="table-t4"></table></div>
+          </details>
+        </figure>
 
-    <section aria-labelledby="t-verdict">
-      <h2 id="t-verdict">5. Le verdict</h2>
-      <p class="verdict"><span class="gras">Confirmée pour 2022.</span> La production d'électricité de la Nouvelle-Aquitaine a bien chuté de 30 % en 2022,
-        presque entièrement à cause du nucléaire, et l'hydraulique y contribue un peu. Mais le mot « effondrée » laisserait croire à une tendance de fond :
-        la production revient à son niveau habituel dès 2023 et dépasse même 59 TWh en 2025. Il s'agit d'un creux d'une année, pas d'une rupture durable.</p>
-    </section>
+        <p>Ce que montrent les données :</p>
+        <ul>
+          <li>Le total passe de <span class="gras">50,4 TWh en 2021 à 35,3 TWh en 2022</span> : −15,1 TWh, soit −30 %.
+            Face à la moyenne 2018-2021 (54,3 TWh), la baisse est d'environ 35 %.</li>
+          <li>Le <span class="gras">nucléaire explique presque tout</span> : 36,7 → 21,9 TWh (−14,8 TWh). L'hydraulique perd 1,6 TWh (4,7 → 3,1).</li>
+          <li>Le <span class="gras">solaire progresse</span> (3,8 → 4,8 TWh, +1,0), mais ne compense qu'une très petite part de la chute.</li>
+          <li>Dès <span class="gras">2023</span>, le total revient à 52,9 TWh, puis 55,6 en 2024 et 59,0 en 2025.</li>
+        </ul>
+      </section>
 
-    <section aria-labelledby="t-ia">
-      <h2 id="t-ia">IAgraphie</h2>
+      <section aria-labelledby="t4-limites">
+        <h3 id="t4-limites">4. Objections et limites</h3>
+        <ul>
+          <li><span class="gras">Une seule année touchée.</span> Un effondrement durable aurait laissé la production basse les années suivantes : ce n'est pas le cas.
+            La chute est ponctuelle, pas structurelle.</li>
+          <li><span class="gras">Les données ne donnent pas la cause.</span> Elles montrent que le nucléaire a fortement baissé, pas pourquoi.
+            Les arrêts de réacteurs en 2022 et la sécheresse (pour l'hydraulique) sont des explications plausibles,
+            mais elles viennent de contextes extérieurs à cette source et ne sont pas démontrées ici.</li>
+          <li><span class="gras">Échelle fixe.</span> Elle garde les comparaisons honnêtes mais écrase les petites filières :
+            le thermique fossile (0,5 à 1 TWh par an) devient presque invisible quand on l'isole.</li>
+          <li><span class="gras">Périmètre.</span> Les données sont régionales et mensuelles, additionnées par année : une baisse ponctuelle de quelques semaines
+            n'apparaît pas à cette échelle. La filière « Autre » (environ 0,0001 TWh par an) n'est pas affichée.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t4-verdict">
+        <h3 id="t4-verdict">5. Le verdict</h3>
+        <p class="verdict"><span class="gras">Confirmée pour 2022.</span> La production d'électricité de la Nouvelle-Aquitaine a bien chuté de 30 % en 2022,
+          presque entièrement à cause du nucléaire, et l'hydraulique y contribue un peu. Mais le mot « effondrée » laisserait croire à une tendance de fond :
+          la production revient à son niveau habituel dès 2023 et dépasse même 59 TWh en 2025. Il s'agit d'un creux d'une année, pas d'une rupture durable.</p>
+      </section>
+    </article>
+    <!-- ══════════ FIN THÈSE 4 ══════════ -->
+
+    <!-- Les thèses suivantes (t2, t3, t5…) se collent ici, avant la section IAgraphie -->
+
+    <!-- ─── 3. IAgraphie (commune) : affichée sous chaque thèse, masquée sur l'accueil ─── -->
+    <section class="ia" id="ia" aria-labelledby="ia-titre" hidden>
+      <h2 id="ia-titre">IAgraphie</h2>
       <p>Pictogrammes : <span class="gras">NIA</span> non-recours à l'IA, <span class="gras">AIA</span> aidé par l'IA, <span class="gras">GIA</span> généré par l'IA.
         Détail complet dans <a href="../IAgraphie.md">IAgraphie.md</a>.</p>
       <div class="table-scroll">
@@ -106,8 +161,85 @@
     </section>
   </main>
 
-  <!-- Pop up des barres apparaissant -->
+  <!-- ─── Modèle vide d'une thèse : <template> = jamais affiché, sert uniquement de pense-bête à copier ─── -->
+  <template id="modele-these">
+    <!--
+      À REMPLACER dans tout le bloc :
+        {{CODE}}      code court de la thèse, en minuscules       ex. t5   (doit correspondre à main-{{CODE}}.js)
+        {{NUM}}       numéro de la thèse                          ex. 5
+        {{THEME}}     thème · territoire                          ex. Énergie · Nouvelle-Aquitaine
+        {{TITRE}}     énoncé de la thèse sous forme de question
+        {{VERDICT}}   confirmée / réfutée / nuancée (+ chiffre clé)
+        {{...}}       tous les autres : texte propre à la thèse
+    -->
+    <article class="these" id="these-{{CODE}}" aria-labelledby="{{CODE}}-titre" hidden>
+      <header>
+        <p class="kicker">{{THEME}} · Thèse {{NUM}}</p>
+        <h2 id="{{CODE}}-titre">{{TITRE}}</h2>
+        <p class="verdict-chapeau"><span class="gras">Verdict : {{VERDICT}}.</span> {{PHRASE_RESUME}}</p>
+      </header>
+
+      <section aria-labelledby="{{CODE}}-question">
+        <h3 id="{{CODE}}-question">1. La question</h3>
+        <p>{{CADRAGE : espace, temps, critères pour trancher}}</p>
+      </section>
+
+      <section aria-labelledby="{{CODE}}-sources">
+        <h3 id="{{CODE}}-sources">2. Les sources</h3>
+        <ul>
+          <li><span class="gras">{{SOURCE}}</span> : {{GRANULARITÉ, UNITÉ, LICENCE}} <a href="{{URL}}">Page d'accès</a>.</li>
+          <li><span class="gras">Traitement :</span> {{SCRIPT}} (<code>scripts/script-{{CODE}}.py</code>)</li>
+          <li><span class="gras">Période :</span> {{PÉRIODE ET JUSTIFICATION}}</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="{{CODE}}-preuves">
+        <h3 id="{{CODE}}-preuves">3. Les preuves</h3>
+        <p>{{COMMENT LIRE LE GRAPHIQUE ET UTILISER LES INTERACTIONS}}</p>
+
+        <figure>
+          <!-- Interactions (boutons, curseur…) générées par main-{{CODE}}.js ; supprimer si inutile -->
+          <div id="filters-{{CODE}}" class="filters" role="group" aria-label="{{LIBELLÉ DU FILTRE}}"></div>
+
+          <div id="chart-{{CODE}}" class="chart" role="group" aria-label="{{TYPE DE GRAPHIQUE ET SUJET}}" aria-describedby="{{CODE}}-chart-desc"></div>
+          <p id="{{CODE}}-chart-desc" class="sr-only">{{ALTERNATIVE TEXTUELLE : ce que le graphique montre, chiffres clés}}</p>
+          <figcaption>Source : {{SOURCE}}. Unité : {{UNITÉ}}. {{ÉCHELLE, AXE}}</figcaption>
+
+          <details class="donnees">
+            <summary>Voir les valeurs sous forme de tableau</summary>
+            <div class="table-scroll"><table id="table-{{CODE}}"></table></div>
+          </details>
+        </figure>
+
+        <p>Ce que montrent les données :</p>
+        <ul>
+          <li>{{CONSTAT 1, avec chiffres}}</li>
+          <li>{{CONSTAT 2}}</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="{{CODE}}-limites">
+        <h3 id="{{CODE}}-limites">4. Objections et limites</h3>
+        <ul>
+          <li><span class="gras">{{LIMITE 1}}.</span> {{EXPLICATION}}</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="{{CODE}}-verdict">
+        <h3 id="{{CODE}}-verdict">5. Le verdict</h3>
+        <p class="verdict"><span class="gras">{{VERDICT}}.</span> {{JUSTIFICATION}}</p>
+      </section>
+    </article>
+  </template>
+
+  <!-- Pop-up de survol : UN SEUL pour toute la page, partagé par tous les graphiques -->
   <div id="tooltip" class="tooltip" hidden></div>
+
+  <!-- Routeur : gère les vues accueil / thèse -->
+  <script type="module" src="./router.js"></script>
+
+  <!-- Un script par thèse : chacun ne touche que ses propres éléments (suffixe -t4, -t5…) -->
   <script type="module" src="./main-t4.js"></script>
+  <!-- <script type="module" src="./main-t5.js"></script> -->
 </body>
 </html>
