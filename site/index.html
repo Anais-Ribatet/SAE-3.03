@@ -45,7 +45,7 @@
       <a class="bouton-accueil" href="#accueil">Accueil</a>
       <ul class="sommaire">
         <li><a href="#these-t4" title="La production d'électricité s'est-elle effondrée en 2022 ?"><span class="num">Thèse 4</span><span class="intitule">La production d'électricité s'est-elle effondrée en 2022 ?</span></a></li>
-        <!-- <li><a href="#these-t5" title="…"><span class="num">Thèse 5</span><span class="intitule">…</span></a></li> -->
+        <li><a href="#these-t5" title="La production solaire a-t-elle explosé en Nouvelle-Aquitaine depuis dix ans ?"><span class="num">Thèse 5</span><span class="intitule">La production solaire a-t-elle explosé en Nouvelle-Aquitaine depuis dix ans ?</span></a></li>
       </ul>
     </nav>
   </header>
@@ -140,7 +140,81 @@
     </article>
     <!-- ══════════ FIN THÈSE 4 ══════════ -->
 
-    <!-- Les thèses suivantes (t2, t3, t5…) se collent ici, avant la section IAgraphie -->
+    <!-- ══════════ THÈSE 5 ══════════ -->
+    <article class="these" id="these-t5" aria-labelledby="t5-titre" hidden>
+      <header>
+        <p class="kicker">Énergie · Nouvelle-Aquitaine · Thèse 5</p>
+        <h2 id="t5-titre">La production solaire a-t-elle explosé en Nouvelle-Aquitaine depuis dix ans ?</h2>
+        <p class="verdict-chapeau"><span class="gras">Verdict : confirmée.</span>
+          La production solaire est multipliée par 4 entre 2015 et 2025, au rythme des installations de panneaux.</p>
+      </header>
+
+      <section aria-labelledby="t5-question">
+        <h3 id="t5-question">1. La question</h3>
+        <p>La thèse affirme que la production d'électricité solaire a explosé en Nouvelle-Aquitaine entre 2015 et 2025.
+          Pour la trancher, nous comparons la production solaire annuelle au nombre de panneaux photovoltaïques installés :
+          si la production a bondi, elle doit suivre la croissance du parc.</p>
+      </section>
+
+      <section aria-labelledby="t5-sources">
+        <h3 id="t5-sources">2. Les sources</h3>
+        <ul>
+          <li><span class="gras">RTE, données régionales</span> (Nouvelle-Aquitaine) : production solaire mensuelle (TWh) et puissance du parc solaire (GW).
+            <a href="https://analysesetdonnees.rte-france.com/regions/donnees-regionales?region=75">Page d'accès</a>.</li>
+          <li><span class="gras">SDES</span> : installations photovoltaïques raccordées au réseau, par trimestre. Licence ouverte.</li>
+          <li><span class="gras">Traitement :</span> un script Python reproductible (<code>scripts/script-t5.py</code>) rassemble les trois jeux de données
+            en un seul fichier mensuel. Les panneaux, publiés par trimestre, prennent la valeur de fin de trimestre.</li>
+          <li><span class="gras">Période :</span> 2015-2025, années complètes.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t5-preuves">
+        <h3 id="t5-preuves">3. Les preuves</h3>
+        <p>Deux aires sont superposées : les panneaux installés (axe de gauche, gradué de 10 000 en 10 000) et la production solaire (axe de droite, en TWh).
+          Les deux axes partent de 0. Les boutons du haut affichent l'une ou l'autre ; choisir une année détaille l'évolution mois par mois.</p>
+
+        <figure>
+          <div id="filters-t5" class="filters" role="group" aria-label="Filtrer les séries et la période"></div>
+
+          <div id="chart-t5" class="chart" role="group" aria-label="Aires superposées de la production solaire et du nombre de panneaux installés, 2015 à 2025" aria-describedby="t5-chart-desc"></div>
+          <p id="t5-chart-desc" class="sr-only">Entre 2015 et 2025, la production solaire annuelle passe de 1,8 à 7,5 TWh et le nombre de panneaux installés
+            de 51 313 à 203 573. Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
+          <figcaption>Sources : RTE (production, mensuelle additionnée par année) et SDES (panneaux au 31 décembre). Deux axes indépendants, tous deux à partir de 0.</figcaption>
+
+          <details class="donnees">
+            <summary>Voir les valeurs sous forme de tableau</summary>
+            <div class="table-scroll"><table id="table-t5"></table></div>
+          </details>
+        </figure>
+
+        <p>Ce que montrent les données :</p>
+        <ul>
+          <li>La production passe de <span class="gras">1,8 TWh en 2015 à 7,5 TWh en 2025</span> : environ ×4.</li>
+          <li>Les panneaux passent de <span class="gras">51 313 à 203 573</span> (fin d'année) : environ ×4 aussi. Le parc passe de 1,6 à 6,8 GW.</li>
+          <li>Les deux courbes montent ensemble, avec une accélération après 2022 : +31 000 panneaux en 2023, +41 000 en 2024.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t5-limites">
+        <h3 id="t5-limites">4. Objections et limites</h3>
+        <ul>
+          <li><span class="gras">Deux unités différentes.</span> Les aires ne s'additionnent pas : chacune se lit sur son axe, la comparaison porte sur la forme des courbes.</li>
+          <li><span class="gras">Panneaux trimestriels.</span> En vue mensuelle, la courbe des panneaux avance par paliers de trimestre.</li>
+          <li><span class="gras">Le nombre d'installations n'est pas le nombre de panneaux.</span> La source compte des installations raccordées ;
+            leur taille varie, d'où l'intérêt de la puissance du parc (tableau).</li>
+          <li><span class="gras">Production et météo.</span> La production dépend aussi de l'ensoleillement de l'année : la hausse n'est pas strictement proportionnelle aux panneaux.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t5-verdict">
+        <h3 id="t5-verdict">5. Le verdict</h3>
+        <p class="verdict"><span class="gras">Confirmée.</span> En dix ans, le parc solaire de Nouvelle-Aquitaine et sa production ont été multipliés par environ quatre,
+          avec une accélération récente. La hausse est forte, régulière et cohérente avec l'installation de panneaux.</p>
+      </section>
+    </article>
+    <!-- ══════════ FIN THÈSE 5 ══════════ -->
+
+    <!-- Les thèses suivantes (t2, t3…) se collent ici, avant la section IAgraphie -->
 
     <!-- ─── 3. IAgraphie (commune) : affichée sous chaque thèse, masquée sur l'accueil ─── -->
     <section class="ia" id="ia" aria-labelledby="ia-titre" hidden>
@@ -240,6 +314,6 @@
 
   <!-- Un script par thèse : chacun ne touche que ses propres éléments (suffixe -t4, -t5…) -->
   <script type="module" src="./main-t4.js"></script>
-  <!-- <script type="module" src="./main-t5.js"></script> -->
+  <script type="module" src="./main-t5.js"></script>
 </body>
 </html>

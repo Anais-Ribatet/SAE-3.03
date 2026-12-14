@@ -12,6 +12,10 @@
   --f-fossile: #5c5c5c;       /* gris foncé */
   --f-renouvelable: #8c5a2b;  /* brun */
 
+  /* Séries de la thèse 5 */
+  --s-production: #f47230;    /* orange (solaire) */
+  --s-panneaux: #257de0;      /* bleu */
+
   /* Couleur des barres en mode "Toutes Filières" */
   --total: #3f51b5;           /* indigo */
 }
@@ -29,6 +33,9 @@
     --f-solaire: #e76624;
     --f-fossile: #9a9a9a;
     --f-renouvelable: #b07a45;
+
+    --s-production: #e76624;
+    --s-panneaux: #338ced;
 
     --total: #6c7ce0;
   }
@@ -119,6 +126,13 @@ figure {
   font-size: 12px;
 }
 
+
+/* Thèse 5 : aires superposées */
+.area { opacity: .45; }
+.area-line { fill: none; stroke-width: 2; }
+.bande { fill: transparent; cursor: crosshair; }
+.bande:focus { outline: none; fill: color-mix(in srgb, var(--text) 8%, transparent); }
+.repere { stroke: var(--text-soft); stroke-dasharray: 3 3; pointer-events: none; }
 
 /* Boutons de filtres */
 .filters {
