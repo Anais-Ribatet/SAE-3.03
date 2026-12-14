@@ -29,13 +29,25 @@ Nous avons choisi le stacked area comparé au line plot car les deux zones seron
 
 > 2026-12-14 08:50 - Modification
 
-Cette thèse est confirmée avec un degré de confiance à 99%. L'installation de panneaux solaires en Nouvelle-Aquitaine est passée de presque 49 000 (48 932) en mars 2015, à plus de 200 000 (203 573) en décembre 2025, multipliant la puissance des parcs d'environ 5 fois.
+Cette thèse est confirmée avec un degré de confiance à 99%. L'installation de panneaux solaires en Nouvelle-Aquitaine est passée de presque 49 000 (48 932) en mars 2015, à plus de 200 000 (203 573) en décembre 2025, multipliant la puissance des parcs d'environ 4 fois.
 
 ## Décider des choix techniques
+
+> 2026-12-14 11:17 - Modification
 
 Pour réaliser le graphique, la librairie D3.js sera utilisée car elle est la plus polyvalente au regard de ce que l'on souhaite réaliser. Le script de traitement des données sera écrit en Python.
 
 Pour les interactions, un survol de la souris pour voir les détails précis de la production et période sélectionée, ainsi qu'un filtre pour pouvoir comparer l'évolution sur les mois à l'échelle d'une année pour voir plus en détails la comparaison.
 
-## Confronter le pronostic aux résultats
+Comme nous avions la [base de données de production](../datas/raw/data-source-2-prod.csv) et le [nombre exact de panneaux solaires photovoltaïques](../datas/raw/data-source-5.csv), nous avons décidées de prendre les [parcs solaires installés](../datas/raw/data-source-2-parcs.csv) pour servir de jointure aux de bases.
 
+
+## Confronter le pronostic aux résultats
+ 
+> 2026-12-14 11:12
+
+Le pronostic est confirmé. La production totale passe de 1,8 TWh en 2015 à 7,5 TWh en 2025 donc environ  ×4. Les panneaux passent de 51 313 à 203 573 en fin d'année 2025, ce qui donne environ ×4 aussi.
+
+**Confirmé :**En dix ans, le parc solaire de Nouvelle-Aquitaine et sa production ont été multipliés par environ quatre, avec une accélération récente. La hausse est forte, régulière et cohérente avec l'installation de panneaux. Verdict retenu : **confirmée**.
+
+**Écart avec le pronostic :** nous avions annoncé 99 % de confiance sur la confirmation. Elle est confirmée, le graphique 2015-2025 permet de le montrer.
