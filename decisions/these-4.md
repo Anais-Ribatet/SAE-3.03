@@ -39,7 +39,7 @@ Nous avons choisi le barplot plutôt que l'histogramme car ce dernier couvre gé
 
 ## Pronostiquer le verdict
 
-Cette thèse est confirmée avec un degré de confiance à 95%. Le taux de production d'énergie en 2022 a chuté de
+Cette thèse est confirmée avec un degré de confiance à 95%. Le taux de production d'énergie en 2022 a chuté **d'environ 30%**.
 
 ## Décider des choix techniques
 
