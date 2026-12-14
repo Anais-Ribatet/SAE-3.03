@@ -1,12 +1,11 @@
 // ─── Routeur : accueil ⇄ thèses ──────────────────────────────────────────────
 // Principe : l'adresse (la partie après le #) dit quelle "vue" afficher.
 //   index.html            → accueil (titre + sommaire)
-//   index.html#these-t4   → seulement l'article id="these-t4" (+ IAgraphie)
+//   index.html#these-t4   → seulement l'article id="these-t4" et son IAgraphie
 // Le routeur ne connaît aucune thèse en particulier : il cherche tous les <article class="these">.
 // Ajouter une thèse au HTML suffit, rien à modifier ici.
 
 const theses = [...document.querySelectorAll("article.these")];
-const iagraphie = document.querySelector("#ia");
 const liens = [...document.querySelectorAll(".sommaire a")];
 const tooltip = document.querySelector("#tooltip");
 const titreAccueil = document.title;
@@ -18,9 +17,8 @@ function afficher(deplacerFocus) {
   // 1. Quelle vue ? Le CSS s'appuie sur cet attribut pour transformer le sommaire en barre de navigation.
   document.body.dataset.vue = cible ? "these" : "accueil";
 
-  // 2. On montre uniquement la thèse demandée (et l'IAgraphie, qui clôt le récit).
+  // 2. On montre uniquement la thèse demandée.
   theses.forEach(a => { a.hidden = a !== cible; });
-  iagraphie.hidden = !cible;
 
   // 3. Lien actif dans la navigation.
   liens.forEach(l => {
