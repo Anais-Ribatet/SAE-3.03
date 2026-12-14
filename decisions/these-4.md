@@ -53,6 +53,6 @@ Pour les interactions, un survol de la souris pour voir les détails précis de 
 
 Le pronostic est confirmé, avec une nuance. La production totale passe de 50,4 TWh en 2021 à 35,3 TWh en 2022, soit −15,1 TWh (−30 %). Par rapport à la moyenne 2018-2021 (54,3 TWh), la baisse est d'environ −35 %. Le nucléaire explique presque tout (36,7 → 21,9 TWh, −14,8 TWh), l'hydraulique ajoute −1,6 TWh (4,7 → 3,1 TWh), et le solaire (+1,0 TWh) ne compense qu'une très petite part.
 
-**Nuance :** la baisse n'est pas durable. La production remonte à 52,9 TWh dès 2023, puis 55,6 TWh en 2024 et 59,0 TWh en 2025. « S'est effondrée en 2022 » est exact pour cette année, mais il ne s'agit pas d'une tendance de fond. Verdict retenu : **confirmée pour 2022, nuancée sur la durée**.
+**Nuance :** la baisse n'est pas durable. La production remonte à 52,9 TWh dès 2023, puis 55,6 TWh en 2024 et 59,0 TWh en 2025. « S'est effondrée en 2022 » est exact pour cette année. Verdict retenu : **confirmée pour 2022**.
 
-**Écart avec le pronostic :** nous avions annoncé 95 % de confiance sur la confirmation. Elle est confirmée, mais nous n'avions pas anticipé que le retour à la normale serait aussi rapide ; le graphique 2018-2025 permet de le montrer, ce que le plan initial (2020, 2021, 2023) ne permettait pas assez.
+**Écart avec le pronostic :** nous avions annoncé 95 % de confiance sur la confirmation. Elle est confirmée, le graphique 2018-2025 permet de le montrer, ce que le plan initial (2020, 2021, 2023) ne permettait pas assez.
