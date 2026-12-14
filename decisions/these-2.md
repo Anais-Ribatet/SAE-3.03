@@ -28,7 +28,7 @@ Cette thèse est confirmée avec un degré de confiance à 99%. En hiver 2025, l
 
 ## Décider des choix techniques
 
-Pour réaliser le graphique, la bibliothèque **Chart.js** sera utilisée car elle est une bibliothèque graphique prête à l'emploi : elle propose directement les courbes (line chart) ce qui est suffisant pour la visualisation que l'on souhaite réaliser et évite de tout dessiner à la main.
+Pour réaliser le graphique, la bibliothèque **D3.js** sera utilisée car elle est une bibliothèque graphique prête à l'emploi : elle propose directement les courbes (line chart) ce qui est suffisant pour la visualisation que l'on souhaite réaliser et évite de tout dessiner à la main.
 
 Pour les interactions, un survol de la souris pour voir la valeur précise de chaque saisons et de l'année survolée, ainsi qu'un filtre pour afficher l'hiver, l'été, ou les deux saisons, afin de comparer plus facilement chaque courbe.
 
