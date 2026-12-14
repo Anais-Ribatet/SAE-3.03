@@ -21,6 +21,7 @@ Pour répondre à cette thèse, la [base de données de production](../datas/raw
 ## Arbitrer entre les différentes visualisations possibles
 
 Nous partirons sur un **Stacked Area Graph** pour avoir une visualisation de la **production d'énergie solaire en TWh** et le **nombre de panneaux solaires installés** avec deux différentes couleurs. En abscisse on placera les années, et en ordonnées, les valeurs par sur une **échelle de 10 000 dont l'unité varira** selon la partie sélectionnée (TWh ou nombre de panneaux).
+Nous partirons sur un **Stacked Area Graph** pour avoir une visualisation de la **production d'énergie solaire en TWh** et le **nombre de panneaux solaires installés** avec deux différentes couleurs. En abscisse on placera les années, et en ordonnées, les valeurs par sur une **échelle de 10 000 dont l'unité varira** selon la partie sélectionnée (TWh ou nombre de panneaux).
 
 Nous avons choisi le stacked area comparé au line plot car les deux zones seront plus simple à comparer puisqu'elles seront directement superposées l'une à l'autre.
 
