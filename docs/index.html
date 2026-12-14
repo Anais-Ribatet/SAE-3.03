@@ -46,6 +46,7 @@
     <nav class="navigation" aria-label="Navigation du récit">
       <a class="bouton-accueil" href="#accueil">Accueil</a>
       <ul class="sommaire">
+        <li><a href="#these-t2" title="En Nouvelle-Aquitaine, consomme-t-on plus d'électricité en hiver qu'en été ?"><span class="num">Thèse 2</span><span class="intitule">En Nouvelle-Aquitaine, consomme-t-on plus d'électricité en hiver qu'en été ?</span></a></li>
         <li><a href="#these-t4" title="La production d'électricité s'est-elle effondrée en 2022 ?"><span class="num">Thèse 4</span><span class="intitule">La production d'électricité s'est-elle effondrée en 2022 ?</span></a></li>
         <li><a href="#these-t5" title="La production solaire a-t-elle explosé en Nouvelle-Aquitaine depuis dix ans ?"><span class="num">Thèse 5</span><span class="intitule">La production solaire a-t-elle explosé en Nouvelle-Aquitaine depuis dix ans ?</span></a></li>
       </ul>
@@ -55,6 +56,107 @@
   <main>
 
     <!-- ─── 2. Une thèse = un <article class="these"> (hidden : c'est router.js qui l'affiche) ─── -->
+
+    <!-- ══════════ THÈSE 2 ══════════ -->
+    <article class="these" id="these-t2" aria-labelledby="t2-titre" hidden>
+      <header>
+        <p class="kicker">Énergie · Nouvelle-Aquitaine · Thèse 2</p>
+        <h2 id="t2-titre">En Nouvelle-Aquitaine, consomme-t-on plus d'électricité en hiver qu'en été ?</h2>
+        <p class="verdict-chapeau"><span class="gras">Verdict : confirmée.</span>
+          Chaque année depuis 2020, la région consomme environ 40 à 50 % d'électricité de plus en hiver qu'en été.</p>
+      </header>
+
+      <section aria-labelledby="t2-question">
+        <h3 id="t2-question">1. La question</h3>
+        <p>La thèse affirme qu'on consomme plus d'électricité en hiver qu'en été en Nouvelle-Aquitaine. Pour comparer deux saisons de même durée,
+          l'<span class="gras">hiver</span> regroupe décembre, janvier et février (décembre étant celui de l'année précédente) et l'<span class="gras">été</span> regroupe juin, juillet et août.
+          Six hivers et six étés sont comparés, de l'hiver 2019-2020 à l'été 2025, pour vérifier que l'écart ne dépend pas d'une année particulière.</p>
+      </section>
+
+      <section aria-labelledby="t2-sources">
+        <h3 id="t2-sources">2. Les sources</h3>
+        <ul>
+          <li><span class="gras">éCO2mix</span> (Nouvelle-Aquitaine, données définitives) : consommation relevée toutes les demi-heures, en MW. Licence ouverte.</li>
+          <li><span class="gras">SDES</span> : consommation d'énergie mensuelle de la région, qui s'arrête en décembre 2022. Elle sert de contrôle sur les saisons 2020 à 2022.</li>
+          <li><span class="gras">Traitement :</span> un script Python reproductible (<code>scripts/script-t2.py</code>) additionne tous les relevés de chaque saison,
+            exprime le total en TW et refuse d'écrire une saison incomplète.</li>
+          <li><span class="gras">Période :</span> hiver 2019-2020 à été 2025. Les données définitives s'arrêtent fin 2025, l'hiver 2025-2026 est écarté.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t2-preuves">
+        <h3 id="t2-preuves">3. Les preuves</h3>
+        <p>Deux courbes montrent le total de chaque saison : l'hiver en bleu, l'été en orange. L'axe vertical part de 0 et ne change pas selon le filtre.
+          Les boutons du haut affichent l'hiver, l'été ou les deux ; le survol d'une année donne les valeurs exactes.</p>
+
+        <figure>
+          <div id="filters-t2" class="filters" role="group" aria-label="Filtrer les saisons"></div>
+
+          <div id="chart-t2" class="chart" role="group" aria-label="Courbes de la consommation d'électricité totale en hiver et en été, de 2020 à 2025" aria-describedby="t2-chart-desc"></div>
+          <p id="t2-chart-desc" class="sr-only">Entre 2020 et 2025, la consommation d'électricité totale en hiver reste entre 25,2 et 27,3 TW,
+            contre 17,7 à 18,4 TW en été. L'hiver est au-dessus de l'été chaque année. Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
+          <figcaption>Source : éCO2mix. Total = somme de tous les relevés d'une demi-heure de la saison (en MW), exprimée en TW. Axe vertical à partir de 0.</figcaption>
+
+          <details class="donnees">
+            <summary>Voir les valeurs sous forme de tableau</summary>
+            <div class="table-scroll"><table id="table-t2"></table></div>
+          </details>
+        </figure>
+
+        <p>Ce que montrent les données :</p>
+        <ul>
+          <li>En <span class="gras">2025</span>, l'hiver totalise <span class="gras">25,7 TW</span> contre <span class="gras">18,4 TW</span> pour l'été, soit une moyenne de 5 958 MW contre 4 165 MW.</li>
+          <li>L'hiver dépasse l'été <span class="gras">les six années</span> : le total d'hiver est de 1,4 à 1,5 fois celui d'été.</li>
+          <li>Le pic est atteint en 2021 et 2022 (27,3 TW l'hiver), puis la consommation retombe autour de 25 TW.</li>
+          <li>La source SDES, indépendante, donne le même sens sur 2020-2022 : l'hiver est toujours au-dessus de l'été.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t2-limites">
+        <h3 id="t2-limites">4. Objections et limites</h3>
+        <ul>
+          <li><span class="gras">Un total de relevés, pas une énergie.</span> Le TW additionne des puissances relevées toutes les 30 minutes ; il permet de comparer les saisons entre elles,
+            la moyenne en MW (tableau) donne l'ordre de grandeur de la puissance appelée.</li>
+          <li><span class="gras">Durées proches mais pas identiques.</span> Une saison compte 90 à 92 jours (les années bissextiles ajoutent un jour d'hiver), ce qui change peu le total.</li>
+          <li><span class="gras">Météo.</span> Un hiver doux ou rigoureux fait varier le total : d'où l'intérêt de comparer six années plutôt qu'une seule.</li>
+          <li><span class="gras">Deux sources, deux unités.</span> Les valeurs SDES n'ont pas la même unité qu'éCO2mix : elles confirment le sens de l'écart, pas son niveau.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t2-verdict">
+        <h3 id="t2-verdict">5. Le verdict</h3>
+        <p class="verdict"><span class="gras">Confirmée.</span> Sur six années, la Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été,
+          avec un écart stable de 40 à 50 %. Il s'explique en grande partie par le chauffage, la nuit qui tombe plus tôt et les usages de fin d'année.</p>
+      </section>
+
+      <!-- IAgraphie de la thèse : uniquement les usages de l'IA sur les fichiers de CETTE thèse -->
+      <section class="ia" aria-labelledby="t2-ia">
+        <h3 id="t2-ia">IAgraphie</h3>
+        <p>Pictogrammes : <span class="gras">NIA</span> non-recours à l'IA, <span class="gras">AIA</span> aidé par l'IA, <span class="gras">GIA</span> généré par l'IA.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Picto</th><th>Fichier</th><th>Usage</th><th>IA utilisée</th><th>Prompt principal</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>AIA</td>
+                <td>script-t2.py</td>
+                <td>Aide à la réalisation du script de nettoyage</td>
+                <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+                <td>« Réalise sous la même forme le script-t2.py adéquat avec les données que l'on va utiliser pour la thèse 2 »</td>
+              </tr>
+              <tr>
+                <td>AIA</td>
+                <td>main-t2.js</td>
+                <td>Aide à la réalisation du visuel D3.js</td>
+                <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+                <td>« Aide-moi à réaliser le main-t2.js, sous la même forme que les autres, avec les données collectées dans le dossier decisions »</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+    <!-- ══════════ FIN THÈSE 2 ══════════ -->
 
     <!-- ══════════ THÈSE 4 (exemple rempli du modèle) ══════════ -->
     <article class="these" id="these-t4" aria-labelledby="t4-titre" hidden>
@@ -441,6 +543,7 @@
   <script type="module" src="./router.js"></script>
 
   <!-- Un script par thèse : chacun ne touche que ses propres éléments (suffixe -t4, -t5…) -->
+  <script type="module" src="./main-t2.js"></script>
   <script type="module" src="./main-t4.js"></script>
   <script type="module" src="./main-t5.js"></script>
 </body>

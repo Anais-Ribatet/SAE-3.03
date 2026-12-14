@@ -16,6 +16,10 @@
   --s-production: #f47230;    /* orange (solaire) */
   --s-panneaux: #257de0;      /* bleu */
 
+  /* Saisons de la thèse 2 */
+  --s-hiver: #257de0;         /* bleu (froid) */
+  --s-ete: #f47230;           /* orange (chaud) */
+
   /* Couleur des barres en mode "Toutes Filières" */
   --total: #3f51b5;           /* indigo */
 }
@@ -36,6 +40,9 @@
 
     --s-production: #e76624;
     --s-panneaux: #338ced;
+
+    --s-hiver: #338ced;
+    --s-ete: #e76624;
 
     --total: #6c7ce0;
   }
@@ -133,6 +140,9 @@ figure {
 .bande { fill: transparent; cursor: crosshair; }
 .bande:focus { outline: none; fill: color-mix(in srgb, var(--text) 8%, transparent); }
 .repere { stroke: var(--text-soft); stroke-dasharray: 3 3; pointer-events: none; }
+
+/* Thèse 2 : courbes saisonnières (la ligne réutilise .area-line) */
+.point { stroke: var(--surface); stroke-width: 1.5; pointer-events: none; }
 
 /* Boutons de filtres */
 .filters {
