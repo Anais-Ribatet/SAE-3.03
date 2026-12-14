@@ -16,7 +16,7 @@ Les critères exploitables que l'on va utiliser seront la production d'électric
 
 > 2026-12-14 08:48 - Modification
 
-Pour répondre à cette thèse, la [base de données de production](../datas/raw/data-source-2-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données de production d'électricté nécessaires, par mois pour la région Nouvelle-Aquitaine sur la période de 2015 à 2025. Pour démontrer la raison de cette hausse, nous la comparerons au nombre de [parcs solaires installés](../datas/raw/data-source-2-parcs.csv) sur cette période de cette même source, couplée avec le [nombre exact de panneaux solaires photovoltaïques](../datas/raw/data-source-5.csv) installés pour plus de précisions.
+Pour répondre à cette thèse, la [base de données de production](../docs/datas/raw/data-source-2-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données de production d'électricté nécessaires, par mois pour la région Nouvelle-Aquitaine sur la période de 2015 à 2025. Pour démontrer la raison de cette hausse, nous la comparerons au nombre de [parcs solaires installés](../docs/datas/raw/data-source-2-parcs.csv) sur cette période de cette même source, couplée avec le [nombre exact de panneaux solaires photovoltaïques](../docs/datas/raw/data-source-5.csv) installés pour plus de précisions.
 
 ## Arbitrer entre les différentes visualisations possibles
 

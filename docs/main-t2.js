@@ -26,7 +26,7 @@ const periode = (cle, annee) => cle === "hiver" ? `${annee - 1}-${annee}` : `${a
 // ─── Données ─────────────────────────────────────────────────────────────────
 
 // Fichier propre : une ligne par saison { annee, saison, consommation_tw, consommation_moyenne_mw, sdes_consommation }
-const lignes = await d3.csv("../docs/datas/clean/t2-data-saisons_2020_2025.csv", d3.autoType);
+const lignes = await d3.csv("./datas/clean/t2-data-saisons_2020_2025.csv", d3.autoType);
 
 // Une ligne par année, une colonne par saison.
 // Ex. { annee: 2021, hiver: 27.3, ete: 18.0, hiver_mw: 6323, ete_mw: 4066 }

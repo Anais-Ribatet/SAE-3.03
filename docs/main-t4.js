@@ -136,7 +136,7 @@ function dessinerBarplot(selecteur, barres, actives, modeTotal = false) {
 
 // ─── Filtres ─────────────────────────────────────────────────────────────────
 
-const donnees = await chargerProduction("../docs/datas/clean/t4-data-production_2018_2025.csv", ANNEES);
+const donnees = await chargerProduction("./datas/clean/t4-data-production_2018_2025.csv", ANNEES);
 const barres = pivoter(donnees);
 MAX_Y = d3.scaleLinear().domain([0, d3.max(barres, d => d3.sum(NOMS, k => d[k] ?? 0))]).nice().domain()[1];
 

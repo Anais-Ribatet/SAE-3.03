@@ -58,11 +58,11 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 │   ├── these-1.md         Journal de décisions de la thèse 1
 │   ├── ...
 │   └── these-5.md         (une thèse écartée y consigne sa justification)
-├── data/
-│   ├── raw/               Fichiers bruts téléchargés (non modifiés)
-│   └── clean/             Données récupérées par les scripts, utilisées par les visualisations
 ├── scripts/               Scripts de préparation des données (reproductibles)
-└── site/                  Récit de données interactif (code du site)
+└── docs/                  Récit de données interactif (code du site)
+    └── datas/
+        ├── raw/           Fichiers bruts téléchargés (non modifiés)
+        └── clean/         Données récupérées par les scripts, utilisées par les visualisations
 ```
 
 ## 5. Livrables

@@ -26,7 +26,7 @@ const format = {
 // ─── Données ─────────────────────────────────────────────────────────────────
 
 // Fichier propre : une ligne par mois { annee, mois, production_twh, panneaux_installes, parc_solaire_gw }
-const lignes = await d3.csv("../docs/datas/clean/t5-data-solaire_2015_2025.csv", d3.autoType);
+const lignes = await d3.csv("./datas/clean/t5-data-solaire_2015_2025.csv", d3.autoType);
 
 // Vue annuelle : production = somme des 12 mois ; panneaux et parc = valeur de décembre.
 const annuel = ANNEES.map(annee => {
