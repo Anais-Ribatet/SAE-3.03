@@ -6,8 +6,6 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 const THESE = "t5";                      // code de la thèse : doit correspondre aux id du HTML (chart-t5, filters-t5, table-t5)
 
 const ANNEES = d3.range(2015, 2026);     // axe des abscisses (vue annuelle) : 2015 à 2025
-const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-const TOUTES = "toutes";                 // valeur du filtre "toutes les années"
 
 const PAS_PANNEAUX = 10000;              // graduation de l'échelle des panneaux (décision du 2026-12-09)
 
@@ -40,17 +38,6 @@ const annuel = ANNEES.map(annee => {
   };
 });
 
-// Vue mensuelle d'une année : 12 points.
-function mensuel(annee) {
-  return lignes.filter(d => d.annee === annee).map(d => ({
-    etiquette: MOIS[d.mois - 1],
-    production: d.production_twh,
-    panneaux: d.panneaux_installes,
-    parc: d.parc_solaire_gw,
-  }));
-}
-
-
 // ─── Dessin du graphique en aires superposées ────────────────────────────────
 
 // Les deux séries n'ont pas la même unité : on ne les additionne pas, on superpose deux aires,
@@ -58,7 +45,7 @@ function mensuel(annee) {
 const L = 800, H = 420;
 const marge = { haut: 24, droite: 64, bas: 36, gauche: 72 };
 
-function dessiner(selecteur, points, actives, titreVue) {
+function dessiner(selecteur, points, actives) {
   d3.select(selecteur).selectAll("svg").remove();
   const svg = d3.select(selecteur).append("svg").attr("viewBox", `0 0 ${L} ${H}`);
   const tooltip = d3.select("#tooltip");
@@ -123,7 +110,7 @@ function dessiner(selecteur, points, actives, titreVue) {
   // Repère vertical + pop-up : une bande invisible par point (souris et clavier).
   const repere = svg.append("line").attr("class", "repere").attr("y1", marge.haut).attr("y2", bas).attr("hidden", "");
   const pas = x.step();
-  const texte = d => `${titreVue === TOUTES ? "" : titreVue + " · "}${d.etiquette} : ` +
+  const texte = d => `${d.etiquette} : ` +
     SERIES.filter(s => actives.includes(s.cle)).map(s => `${s.nom.toLowerCase()} ${format[s.cle](d[s.cle])}`).join(" · ");
 
   svg.append("g").selectAll("rect").data(points).join("rect")
@@ -149,11 +136,9 @@ function dessiner(selecteur, points, actives, titreVue) {
 // ─── Filtres ─────────────────────────────────────────────────────────────────
 
 const actives = new Set(SERIES.map(s => s.cle));   // au départ : les deux séries
-let anneeChoisie = TOUTES;                         // au départ : vue 2015-2025
 
 const conteneur = d3.select(`#filters-${THESE}`);
 const groupeSeries = conteneur.append("div").attr("class", "filters").attr("role", "group").attr("aria-label", "Séries affichées");
-const groupeAnnees = conteneur.append("div").attr("class", "filters").attr("role", "group").attr("aria-label", "Période affichée");
 
 const boutonsSeries = groupeSeries.selectAll("button").data(SERIES).join("button")
   .attr("type", "button")
@@ -166,19 +151,9 @@ const boutonsSeries = groupeSeries.selectAll("button").data(SERIES).join("button
     rafraichir();
   });
 
-// Un bouton "Toutes les années" (vue annuelle) puis un bouton par année (vue mensuelle de cette année).
-const choixAnnees = [TOUTES, ...ANNEES];
-const boutonsAnnees = groupeAnnees.selectAll("button").data(choixAnnees).join("button")
-  .attr("type", "button")
-  .attr("class", "filter")
-  .text(d => d === TOUTES ? "2015-2025" : d)
-  .on("click", (event, d) => { anneeChoisie = d; rafraichir(); });
-
 function rafraichir() {
   boutonsSeries.attr("aria-pressed", d => actives.has(d.cle));
-  boutonsAnnees.attr("aria-pressed", d => d === anneeChoisie);
-  const points = anneeChoisie === TOUTES ? annuel : mensuel(anneeChoisie);
-  dessiner(`#chart-${THESE}`, points, SERIES.map(s => s.cle).filter(c => actives.has(c)), anneeChoisie);
+  dessiner(`#chart-${THESE}`, annuel, SERIES.map(s => s.cle).filter(c => actives.has(c)));
 }
 
 rafraichir();

@@ -5,7 +5,7 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
 const THESE = "t4";                      // code de la thèse : doit correspondre aux id du HTML (chart-t4, filters-t4, table-t4)
 
-const TOTAL = "Énergie produite";        // total : sert uniquement au bouton "Toutes Filières", jamais empilé
+const TOTAL = "Énergie produite";        // total officiel de la source : jamais empilé (le total affiché au-dessus des barres est recalculé)
 const ANNEES = d3.range(2018, 2026);     // axe des abscisses : 2018 à 2025
 
 // Ordre = ordre d'empilement (de bas en haut). Les couleurs sont définies dans style.css.
@@ -19,9 +19,6 @@ const FILIERES = [
 ];
 const NOMS = FILIERES.map(f => f.nom);
 
-// Mode "Toutes Filières" : une seule barre (le total) par année, couleur unie.
-const COULEUR_TOTAL = "var(--total)";
-const LIBELLE_TOTAL = "Total";
 const couleur = d3.scaleOrdinal().domain(NOMS).range(FILIERES.map(f => f.couleur));
 
 const format = v => v.toFixed(1).replace(".", ",");
@@ -59,26 +56,21 @@ const marge = { haut: 24, droite: 16, bas: 36, gauche: 56 };
 
 // `actives` = liste des filières à empiler (dans l'ordre de FILIERES).
 // Le graphique est entièrement redessiné à chaque changement de filtre.
-function dessinerBarplot(selecteur, barres, actives, modeTotal = false) {
+function dessinerBarplot(selecteur, barres, actives) {
   d3.select(selecteur).selectAll("svg").remove();
   const svg = d3.select(selecteur).append("svg").attr("viewBox", `0 0 ${L} ${H}`);
   const tooltip = d3.select("#tooltip");
 
-  // Mode total : une barre par année = somme de toutes les filières, couleur unie.
-  // Sinon : empilement, une série par filière, chaque point = [y0, y1] pour une barre.
-  const segments = modeTotal
-    ? barres.map(d => {
-        const total = d3.sum(NOMS, k => d[k] ?? 0);
-        return { filiere: LIBELLE_TOTAL, annee: d.annee, bas: 0, haut: total, valeur: total };
-      })
-    : d3.stack().keys(actives).value((d, k) => d[k] ?? 0)(barres)
-        .flatMap(s => s.map(d => ({
-          filiere: s.key,
-          annee: d.data.annee,
-          bas: d[0],
-          haut: d[1],
-          valeur: d[1] - d[0],
-        })));
+  // Empilement : une série par filière, chaque point = [y0, y1] pour une barre.
+  // Avec toutes les filières cochées, on garde les couleurs par filière ; le total apparaît au-dessus de chaque barre.
+  const segments = d3.stack().keys(actives).value((d, k) => d[k] ?? 0)(barres)
+    .flatMap(s => s.map(d => ({
+      filiere: s.key,
+      annee: d.data.annee,
+      bas: d[0],
+      haut: d[1],
+      valeur: d[1] - d[0],
+    })));
 
   // Échelles : une barre par année ; l'axe Y part de 0 et reste FIXE (calé sur l'année au total le plus haut), quel que soit le filtre : les hauteurs restent comparables d'un filtre à l'autre.
   const x = d3.scaleBand().domain(ANNEES).range([marge.gauche, L - marge.droite]).padding(0.25);
@@ -109,7 +101,7 @@ function dessinerBarplot(selecteur, barres, actives, modeTotal = false) {
     .attr("y", d => y(d.haut))
     .attr("width", x.bandwidth())
     .attr("height", d => y(d.bas) - y(d.haut))
-    .attr("fill", d => modeTotal ? COULEUR_TOTAL : couleur(d.filiere))
+    .attr("fill", d => couleur(d.filiere))
     .attr("tabindex", 0)
     .attr("aria-label", d => `${d.annee}, ${d.filiere} : ${format(d.valeur)} TWh`)
     .on("mousemove focus", (event, d) => {
@@ -170,7 +162,7 @@ function rafraichir() {
   const choisies = NOMS.filter(n => actives.has(n));
   boutonToutes.attr("aria-pressed", choisies.length === NOMS.length);
   boutons.attr("aria-pressed", d => actives.has(d.nom));
-  dessinerBarplot(`#chart-${THESE}`, barres, choisies, choisies.length === NOMS.length);
+  dessinerBarplot(`#chart-${THESE}`, barres, choisies);
 }
 
 rafraichir();
