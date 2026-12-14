@@ -68,3 +68,7 @@ Décision d'enlever les données de la filière autre car les valeurs sont trop 
 > 2026-12-14 10:03
 
 On a décidé de transformer le fichier html en template réutilisable pour éviter d'avoir à réécrire à chaque fois la même structure.
+
+> 2026-12-14 14:29
+
+Sur le plan initial de la thèse n°2, on faisait une moyenne de la consommation d'énergie sur les période d'hivers et d'étés. À la place, on a décidé d'additionner les données de consommation pour calculer le total exact sur les hivers et étés d'une période de 5-6ans.
