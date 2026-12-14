@@ -11,27 +11,27 @@
     <header>
       <p class="kicker">Énergie · Nouvelle-Aquitaine · Thèse 4</p>
       <h1>La production d'électricité de la Nouvelle-Aquitaine s'est-elle effondrée en 2022 ?</h1>
-      <p class="verdict-chapeau"><strong>Verdict : confirmée pour 2022, nuancée sur la durée.</strong>
+      <p class="verdict-chapeau"><span class="gras">Verdict : confirmée pour 2022.</span>
         La production chute d'environ 30 % cette année-là, mais elle remonte dès 2023.</p>
     </header>
 
     <section aria-labelledby="t-question">
       <h2 id="t-question">1. La question</h2>
-      <p>La thèse affirme que la production d'électricité de la région <em>s'est effondrée en 2022</em>.
+      <p>La thèse affirme que la production d'électricité de la région s'est effondrée en 2022.
         Pour la trancher, nous comparons la production annuelle de 2022 à celle des années qui l'entourent
         (2018 à 2025), filière par filière. « Effondrée » suppose une baisse nette
-        <strong>et</strong> sortant de l'ordinaire : c'est pourquoi on regarde aussi les années voisines.</p>
+        <span class="gras">et</span> sortant de l'ordinaire : c'est pourquoi on regarde aussi les années voisines.</p>
     </section>
 
     <section aria-labelledby="t-sources">
       <h2 id="t-sources">2. Les sources</h2>
       <ul>
-        <li><strong>RTE, données régionales</strong> (Nouvelle-Aquitaine) : production mensuelle par filière, en TWh. 
+        <li><span class="gras">RTE, données régionales</span> (Nouvelle-Aquitaine) : production mensuelle par filière, en TWh. 
           Licence : réutilisation permise en citant la source.
           <a href="https://analysesetdonnees.rte-france.com/regions/donnees-regionales?region=75">Page d'accès</a>.</li>
-        <li><strong>Traitement :</strong> les 12 mois de chaque année sont additionnés par un script Python reproductible
+        <li><span class="gras">Traitement :</span> les 12 mois de chaque année sont additionnés par un script Python reproductible
           (<code>scripts/script-t4.py</code>), qui refuse toute année incomplète.</li>
-        <li><strong>Période :</strong> 2018-2025, années complètes. 2026 est exclue (données jusqu'en août seulement).
+        <li><span class="gras">Période :</span> 2018-2025, années complètes. 2026 est exclue (données jusqu'en août seulement).
           Quatre années de référence précèdent 2022 et trois la suivent.</li>
       </ul>
     </section>
@@ -58,49 +58,48 @@
 
       <p>Ce que montrent les données :</p>
       <ul>
-        <li>Le total passe de <strong>50,4 TWh en 2021 à 35,3 TWh en 2022</strong> : −15,1 TWh, soit −30 %.
+        <li>Le total passe de <span class="gras">50,4 TWh en 2021 à 35,3 TWh en 2022</span> : −15,1 TWh, soit −30 %.
           Face à la moyenne 2018-2021 (54,3 TWh), la baisse est d'environ 35 %.</li>
-        <li>Le <strong>nucléaire explique presque tout</strong> : 36,7 → 21,9 TWh (−14,8 TWh). L'hydraulique perd 1,6 TWh (4,7 → 3,1).</li>
-        <li>Le <strong>solaire progresse</strong> (3,8 → 4,8 TWh, +1,0), mais ne compense qu'une très petite part de la chute.</li>
-        <li>Dès <strong>2023</strong>, le total revient à 52,9 TWh, puis 55,6 en 2024 et 59,0 en 2025.</li>
+        <li>Le <span class="gras">nucléaire explique presque tout</span> : 36,7 → 21,9 TWh (−14,8 TWh). L'hydraulique perd 1,6 TWh (4,7 → 3,1).</li>
+        <li>Le <span class="gras">solaire progresse</span> (3,8 → 4,8 TWh, +1,0), mais ne compense qu'une très petite part de la chute.</li>
+        <li>Dès <span class="gras">2023</span>, le total revient à 52,9 TWh, puis 55,6 en 2024 et 59,0 en 2025.</li>
       </ul>
     </section>
 
     <section aria-labelledby="t-limites">
       <h2 id="t-limites">4. Objections et limites</h2>
       <ul>
-        <li><strong>Une seule année touchée.</strong> Un effondrement durable aurait laissé la production basse les années suivantes : ce n'est pas le cas.
+        <li><span class="gras">Une seule année touchée.</span> Un effondrement durable aurait laissé la production basse les années suivantes : ce n'est pas le cas.
           La chute est ponctuelle, pas structurelle.</li>
-        <li><strong>Les données ne donnent pas la cause.</strong> Elles montrent que le nucléaire a fortement baissé, pas pourquoi.
+        <li><span class="gras">Les données ne donnent pas la cause.</span> Elles montrent que le nucléaire a fortement baissé, pas pourquoi.
           Les arrêts de réacteurs en 2022 et la sécheresse (pour l'hydraulique) sont des explications plausibles,
           mais elles viennent de contextes extérieurs à cette source et ne sont pas démontrées ici.</li>
-        <li><strong>Échelle fixe.</strong> Elle garde les comparaisons honnêtes mais écrase les petites filières :
+        <li><span class="gras">Échelle fixe.</span> Elle garde les comparaisons honnêtes mais écrase les petites filières :
           le thermique fossile (0,5 à 1 TWh par an) devient presque invisible quand on l'isole.</li>
-        <li><strong>Périmètre.</strong> Les données sont régionales et mensuelles, additionnées par année : une baisse ponctuelle de quelques semaines
+        <li><span class="gras">Périmètre.</span> Les données sont régionales et mensuelles, additionnées par année : une baisse ponctuelle de quelques semaines
           n'apparaît pas à cette échelle. La filière « Autre » (environ 0,0001 TWh par an) n'est pas affichée.</li>
       </ul>
     </section>
 
     <section aria-labelledby="t-verdict">
       <h2 id="t-verdict">5. Le verdict</h2>
-      <p class="verdict"><strong>Confirmée pour 2022, nuancée sur la durée.</strong> La production d'électricité de la Nouvelle-Aquitaine a bien chuté de 30 % en 2022,
+      <p class="verdict"><span class="gras">Confirmée pour 2022.</span> La production d'électricité de la Nouvelle-Aquitaine a bien chuté de 30 % en 2022,
         presque entièrement à cause du nucléaire, et l'hydraulique y contribue un peu. Mais le mot « effondrée » laisserait croire à une tendance de fond :
         la production revient à son niveau habituel dès 2023 et dépasse même 59 TWh en 2025. Il s'agit d'un creux d'une année, pas d'une rupture durable.</p>
     </section>
 
     <section aria-labelledby="t-ia">
       <h2 id="t-ia">IAgraphie</h2>
-      <p>Pictogrammes : <strong>NIA</strong> non-recours à l'IA, <strong>AIA</strong> aidé par l'IA, <strong>GIA</strong> généré par l'IA.
+      <p>Pictogrammes : <span class="gras">NIA</span> non-recours à l'IA, <span class="gras">AIA</span> aidé par l'IA, <span class="gras">GIA</span> généré par l'IA.
         Détail complet dans <a href="../IAgraphie.md">IAgraphie.md</a>.</p>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Picto</th><th>Fichier</th><th>Usage</th><th>IA utilisée</th><th>Prompt principal</th></tr></thead>
           <tbody>
-            <tr><td>GIA</td><td>README.md</td><td>Rédaction du fichier à partir du sujet</td><td>Anthropic. (2023). <em>Claude</em> (Sonnet 5.5) [Modèle de langage]. https://claude.ai</td><td>« À partir du sujet de la SAE, rédige le fichier README.md pour GitHub » + sujet PDF</td></tr>
-            <tr><td>AIA</td><td>SOURCES.md</td><td>Recherche de sources</td><td>Google. (2023). <em>Google Gemini</em> (Version 4) [Modèle de langage]. https://gemini.google.com ; Anthropic. (2023). <em>Claude</em> (Sonnet 5.5) [Modèle de langage]. https://claude.ai</td><td>« Recherche toutes les données concernant les thèses sur le paquet énergie uniquement en région Nouvelle-Aquitaine »</td></tr>
-            <tr><td>GIA</td><td>script-t4.py, main-t4.js</td><td>Script de nettoyage et visuel D3.js</td><td>Anthropic. (2023). <em>Claude</em> (Sonnet 5.5) [Modèle de langage]. https://claude.ai</td><td>« J'aimerais que tu fasses avec la librairie d3.js un barplot sur la thèse 4 du paquet énergie… » + sujet + CSV brut</td></tr>
-            <tr><td>AIA</td><td>main-t4.js</td><td>Filtres par filière et mode « Toutes Filières »</td><td>Anthropic. (2023). <em>Claude</em> (Sonnet 5.5) [Modèle de langage]. https://claude.ai</td><td>« Aide-moi à réaliser la décision de la thèse 4 pour l'affichage des filtres par filière… »</td></tr>
-            <tr><td>AIA</td><td>script-t4.py, main-t4.js, index.html, style.css, journaux</td><td>Passage à un axe annuel 2018-2025, échelle fixe, retrait de « Autre », rédaction du récit, correction de liens</td><td>Anthropic. (2023). <em>Claude</em> (Sonnet 5.5) [Modèle de langage]. https://claude.ai</td><td>« Change le code pour que l'axe soit par année de 2018 à 2025 » ; « mets l'échelle fixe en retirant la section autre » ; « fais tout du 3 du site »</td></tr>
+            <tr><td>AIA</td><td>SOURCES.md</td><td>Recherche de sources</td><td>Google. (2023). <span>Google Gemini</span> (Version 4). https://gemini.google.com ; Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td><td>« Recherche toutes les données concernant les thèses sur le paquet énergie uniquement en région Nouvelle-Aquitaine »</td></tr>
+            <tr><td>GIA</td><td>script-t4.py, main-t4.js</td><td>Script de nettoyage et visuel D3.js</td><td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td><td>« J'aimerais que tu fasses avec la librairie d3.js un barplot sur la thèse 4 du paquet énergie… » + sujet + CSV brut</td></tr>
+            <tr><td>AIA</td><td>main-t4.js</td><td>Filtres par filière et mode « Toutes Filières »</td><td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td><td>« Aide-moi à réaliser la décision de la thèse 4 pour l'affichage des filtres par filière… »</td></tr>
+            <tr><td>AIA</td><td>script-t4.py, main-t4.js, index.html, style.css, journaux</td><td>Passage à un axe annuel 2018-2025, échelle fixe, retrait de « Autre », rédaction du récit, correction de liens</td><td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td><td>« Change le code pour que l'axe soit par année de 2018 à 2025 » ; « mets l'échelle fixe en retirant la section autre » ; « fais tout du 3 du site »</td></tr>
           </tbody>
         </table>
       </div>

@@ -68,6 +68,14 @@ figure {
   display: block;
 }
 
+.gras {
+  font-weight: bold;
+}
+
+.nom-ia {
+  font-style: italic;
+}
+
 .axis text {
   fill: var(--text-soft);
   font-size: 12px;
