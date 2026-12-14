@@ -34,4 +34,6 @@ Pour les interactions, un survol de la souris pour voir la valeur précise de ch
 
 ## Confronter le pronostic aux résultats
 
+> 2026-12-14 16:27
 
+La thèse est confirmée. Le graphique démontre une constante. En hiver, la consommation d'électricité est **1.4 à 1.5 fois** plus élevée qu'en été. Le pic de 2021 est dù à la **reprise économique post-Covid 19**, avant de baisser en 2022 grâce à la **crise énergétique** et aux **efforts de sobriété**.
