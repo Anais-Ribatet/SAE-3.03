@@ -64,3 +64,7 @@ On change la mise en forme du graphique car comparer chaque mois sur 3 années r
 > 2026-12-11 16:33
 
 Décision d'enlever les données de la filière autre car les valeurs sont trop petite pour êtres visible sur l'échelle du graphique.
+
+> 2026-12-14 10:03
+
+On a décidé de transformer le fichier html en template réutilisable pour éviter d'avoir à réécrire à chaque fois la même structure.
