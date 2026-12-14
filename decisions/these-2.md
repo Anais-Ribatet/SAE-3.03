@@ -24,7 +24,7 @@ Nous avons choisi le line chart car il montre à la fois le niveau de chaque sai
 
 ## Pronostiquer le verdict
 
-Cette thèse est confirmée avec un degré de confiance à 99%. En hiver 2025, la consommation était en moyenne de 5958 MW environ, contre 4872 MW environ en été. Il est logique qu'en hiver on consomme plus d'électricité qu'en été, notamment à cause du chauffage des maisons, de la lumière puisque la nuit tombe plus-tôt, la cuisine à cause des fêtes, etc...
+Cette thèse est confirmée avec un degré de confiance à 99%. En hiver 2025, la consommation était en moyenne de 5958 MW environ, contre 4164 MW environ en été. Il est logique qu'en hiver on consomme plus d'électricité qu'en été, notamment à cause du chauffage des maisons, de la lumière puisque la nuit tombe plus-tôt, la cuisine à cause des fêtes, etc...
 
 ## Décider des choix techniques
 
