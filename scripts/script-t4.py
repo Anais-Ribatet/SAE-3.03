@@ -1,4 +1,4 @@
-# Préparation des données : datas/raw/ (brut, jamais modifié) -> datas/clean/ (utilisé par les graphiques).
+# Préparation des données : docs/datas/raw/ (brut, jamais modifié) -> docs/datas/clean/ (utilisé par les graphiques).
 # Usage : python scripts/script-t4.py     (Python 3.8+, aucune dépendance)
 # Ce script additionne les 12 mois de chaque année (2018 à 2025) pour obtenir la production annuelle
 # de chaque filière. Toutes les filières sont gardées (le filtre se fait dans le graphique).
@@ -9,8 +9,8 @@ ANNEES = range(2018, 2026)  # années à garder pour la thèse 4 : 2018 à 2025 
 
 # Chemins calculés depuis l'emplacement du script : on peut le lancer depuis n'importe quel dossier.
 racine = Path(__file__).resolve().parent
-BRUT = racine.parent / "datas" / "raw" / "data-source-2-prod.csv"
-PROPRE = racine.parent / "datas" / "clean" / "t4-data-production_2018_2025.csv"
+BRUT = racine.parent / "docs" / "datas" / "raw" / "data-source-2-prod.csv"
+PROPRE = racine.parent / "docs" / "datas" / "clean" / "t4-data-production_2018_2025.csv"
 
 texte = BRUT.read_text(encoding="utf-8-sig")  # utf-8-sig retire un éventuel BOM
 lignes = [l for l in texte.splitlines()[1:] if l.strip()]

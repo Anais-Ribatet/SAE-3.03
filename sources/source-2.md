@@ -17,6 +17,6 @@
 **Pourquoi celle-ci ? :**  RTE est une source officielle vérifiable et complète.
 
 Lien : 
-- [Énergie Produite](../datas/raw/data-source-2-prod.csv)
-- [Consommation](../datas/raw/data-source-2-conso.csv)
-- [Parc installés](../datas/raw/data-source-2-parcs.csv)
+- [Énergie Produite](../docs/datas/raw/data-source-2-prod.csv)
+- [Consommation](../docs/datas/raw/data-source-2-conso.csv)
+- [Parc installés](../docs/datas/raw/data-source-2-parcs.csv)

@@ -1,4 +1,4 @@
-# Préparation des données : datas/raw/ (brut, jamais modifié) -> datas/clean/ (utilisé par les graphiques).
+# Préparation des données : docs/datas/raw/ (brut, jamais modifié) -> docs/datas/clean/ (utilisé par les graphiques).
 # Usage : python scripts/script-t5.py     (Python 3.8+, aucune dépendance)
 # Thèse 5 : évolution du solaire en Nouvelle-Aquitaine de 2015 à 2025. Ce script produit UN SEUL fichier mensuel
 # qui fait correspondre les 3 sources sur la même clé (annee, mois) :
@@ -14,10 +14,10 @@ REGION = "Nouvelle-Aquitaine"
 
 # Chemins calculés depuis l'emplacement du script : on peut le lancer depuis n'importe quel dossier.
 racine = Path(__file__).resolve().parent
-BRUT_PROD = racine.parent / "datas" / "raw" / "data-source-2-prod.csv"
-BRUT_PARCS = racine.parent / "datas" / "raw" / "data-source-2-parcs.csv"
-BRUT_PANNEAUX = racine.parent / "datas" / "raw" / "data-source-5.csv"
-PROPRE = racine.parent / "datas" / "clean" / "t5-data-solaire_2015_2025.csv"
+BRUT_PROD = racine.parent / "docs" / "datas" / "raw" / "data-source-2-prod.csv"
+BRUT_PARCS = racine.parent / "docs" / "datas" / "raw" / "data-source-2-parcs.csv"
+BRUT_PANNEAUX = racine.parent / "docs" / "datas" / "raw" / "data-source-5.csv"
+PROPRE = racine.parent / "docs" / "datas" / "clean" / "t5-data-solaire_2015_2025.csv"
 
 
 def lire(chemin):

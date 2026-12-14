@@ -17,7 +17,7 @@ Les critère exploitable que l'on va utilisé seront la production d'électricit
 
 > 2026-12-11 11:17 - Modifications
 
-Pour répondre à cette thèse, la [base de données de production](../datas/raw/data-source-2-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années.
+Pour répondre à cette thèse, la [base de données de production](../docs/datas/raw/data-source-2-prod.csv) de la source [RTE](../sources/source-2.md) sera utilisée car elle nous transmet directement les données nécessaires par mois pour la région Nouvelle-Aquitaine sur les 12 dernières années.
 
 > 2026-12-11 17:00 - Modification de la période
 
