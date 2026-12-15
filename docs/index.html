@@ -48,6 +48,7 @@
       <ul class="sommaire">
         <li><a href="#these-t1" title="La Nouvelle-Aquitaine exporte-t-elle de l'électricité grâce à ses énergies renouvelables ?"><span class="num">Thèse 1</span><span class="intitule">La Nouvelle-Aquitaine exporte-t-elle de l'électricité grâce à ses énergies renouvelables ?</span></a></li>
         <li><a href="#these-t2" title="En Nouvelle-Aquitaine, consomme-t-on plus d'électricité en hiver qu'en été ?"><span class="num">Thèse 2</span><span class="intitule">En Nouvelle-Aquitaine, consomme-t-on plus d'électricité en hiver qu'en été ?</span></a></li>
+        <li><a href="#these-t3" title="Plus il fait froid, plus la consommation d'électricité de la région augmente-t-elle ?"><span class="num">Thèse 3</span><span class="intitule">Plus il fait froid, plus la consommation d'électricité de la région augmente-t-elle ?</span></a></li>
         <li><a href="#these-t4" title="La production d'électricité s'est-elle effondrée en 2022 ?"><span class="num">Thèse 4</span><span class="intitule">La production d'électricité s'est-elle effondrée en 2022 ?</span></a></li>
         <li><a href="#these-t5" title="La production solaire a-t-elle explosé en Nouvelle-Aquitaine depuis dix ans ?"><span class="num">Thèse 5</span><span class="intitule">La production solaire a-t-elle explosé en Nouvelle-Aquitaine depuis dix ans ?</span></a></li>
       </ul>
@@ -278,6 +279,118 @@
       </section>
     </article>
     <!-- ══════════ FIN THÈSE 2 ══════════ -->
+
+    <!-- ══════════ THÈSE 3 ══════════ -->
+    <article class="these" id="these-t3" aria-labelledby="t3-titre" hidden>
+      <header>
+        <p class="kicker">Énergie · Nouvelle-Aquitaine · Thèse 3</p>
+        <h2 id="t3-titre">Plus il fait froid, plus la consommation d'électricité de la région augmente-t-elle ?</h2>
+        <p class="verdict-chapeau"><span class="gras">Verdict : confirmée, avec une nuance.</span>
+          En 2025, la consommation grimpe nettement quand la température baisse, mais la température n'explique qu'environ la moitié des variations.</p>
+      </header>
+
+      <section aria-labelledby="t3-question">
+        <h3 id="t3-question">1. La question</h3>
+        <p>La thèse affirme que, quand la température baisse, la consommation d'électricité de la Nouvelle-Aquitaine augmente.
+          Pour la trancher, nous croisons <span class="gras">jour par jour</span> la température et la consommation de la région sur toute l'année 2025,
+          soit 365 points : assez pour voir une tendance sans qu'un seul jour exceptionnel puisse la fausser.</p>
+      </section>
+
+      <section aria-labelledby="t3-sources">
+        <h3 id="t3-sources">2. Les sources</h3>
+        <ul>
+          <li><span class="gras">Météo-France</span> : température moyenne quotidienne (<code>TM</code>, en °C) relevée dans 17 stations de la région.
+            Nous faisons la moyenne des stations pour chaque jour afin d'obtenir une seule température.</li>
+          <li><span class="gras">éCO2mix</span> (Nouvelle-Aquitaine, données définitives) : consommation relevée toutes les demi-heures, en MW. Licence ouverte.
+            La consommation d'un jour est la somme de ses 48 relevés, convertie en énergie (GWh).</li>
+          <li><span class="gras">Traitement :</span> un script Python reproductible (<code>scripts/script-t3.py</code>) croise les deux bases par la date
+            et refuse d'écrire un jour incomplet ou présent dans une seule base.</li>
+          <li><span class="gras">Période :</span> année 2025, la dernière année complète en données définitives. 2026 est écartée (données incomplètes).
+            La base SDES, mensuelle et arrêtée en 2022, ne permet pas un point par jour : elle n'est pas utilisée ici.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t3-preuves">
+        <h3 id="t3-preuves">3. Les preuves</h3>
+        <p>Chaque point est un jour de 2025 : la température moyenne en abscisse, la consommation en ordonnée (axe vertical à partir de 0).
+          La droite rose est la droite de tendance. Le survol d'un point donne la date et les valeurs exactes.</p>
+
+        <figure>
+          <div id="chart-t3" class="chart" role="group" aria-label="Nuage de points de la consommation d'électricité en fonction de la température, pour chaque jour de 2025" aria-describedby="t3-chart-desc"></div>
+          <p id="t3-chart-desc" class="sr-only">Pour chaque jour de 2025, la consommation d'électricité de la région diminue quand la température augmente :
+            environ 152 GWh par jour sous 5 °C, 103 GWh entre 10 et 15 °C. Le maximum est de 187 GWh le 15 janvier (1,3 °C).
+            Au-delà de 20 °C, la consommation ne baisse plus et remonte légèrement. Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
+          <figcaption>Sources : Météo-France (moyenne des 17 stations) et éCO2mix (48 relevés additionnés par jour). Unités : °C et GWh. Axe vertical à partir de 0.</figcaption>
+
+          <details class="donnees">
+            <summary>Voir les valeurs sous forme de tableau</summary>
+            <div class="table-scroll"><table id="table-t3"></table></div>
+          </details>
+        </figure>
+
+        <p>Ce que montrent les données :</p>
+        <ul>
+          <li>Le lien est <span class="gras">net et négatif</span> : le coefficient de corrélation est de <span class="gras">−0,72</span>.
+            Par degré gagné, la consommation baisse d'environ 2,4 GWh par jour.</li>
+          <li>Les jours les plus froids sont les plus gourmands : <span class="gras">152 GWh en moyenne sous 5 °C</span> (52 jours),
+            contre 103 GWh entre 10 et 15 °C et 95 GWh entre 15 et 20 °C.</li>
+          <li>Le <span class="gras">record de consommation</span> (187 GWh) a lieu le 15 janvier, à 1,3 °C, en pleine vague de froid
+            (−1,6 °C la veille, le jour le plus froid de l'année). Le jour le plus faible (79 GWh) est le 1ᵉʳ mai, à 17,8 °C.</li>
+          <li>La relation <span class="gras">s'arrête vers 17-20 °C</span> : au-delà, la consommation remonte légèrement
+            (102 GWh au-dessus de 20 °C contre 95 entre 15 et 20 °C), probablement à cause de la climatisation.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t3-limites">
+        <h3 id="t3-limites">4. Objections et limites</h3>
+        <ul>
+          <li><span class="gras">Corrélation n'est pas causalité.</span> Les données montrent que froid et forte consommation vont ensemble, pas pourquoi.
+            Le chauffage électrique est l'explication la plus plausible, mais elle ne vient pas de ces sources.</li>
+          <li><span class="gras">La température n'explique qu'environ la moitié des variations</span> (r² ≈ 0,51). Le jour de la semaine, les jours fériés,
+            les vacances ou l'activité économique jouent aussi : à température égale, les points sont dispersés.</li>
+          <li><span class="gras">Une droite simplifie.</span> La relation est en réalité en « V » : elle s'aplatit vers 17-20 °C et remonte par forte chaleur,
+            la droite de tendance ne le montre pas.</li>
+          <li><span class="gras">Une température moyenne régionale.</span> Elle moyenne 17 stations (littoral, montagne, plaine) et masque les écarts locaux.</li>
+          <li><span class="gras">Une seule année.</span> 2025 ne dit pas si le lien est identique les années plus douces ou plus froides.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t3-verdict">
+        <h3 id="t3-verdict">5. Le verdict</h3>
+        <p class="verdict"><span class="gras">Confirmée, avec une nuance.</span> En 2025, plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité :
+          la corrélation est forte (−0,72) et les jours sous 5 °C consomment environ 60 % de plus que ceux entre 15 et 20 °C.
+          Mais la température n'est pas le seul facteur, et la relation s'inverse légèrement par forte chaleur : « plus il fait froid, plus on consomme » est vrai
+          jusqu'à environ 20 °C, pas au-delà.</p>
+      </section>
+
+      <!-- IAgraphie de la thèse : uniquement les usages de l'IA sur les fichiers de CETTE thèse -->
+      <section class="ia" aria-labelledby="t3-ia">
+        <h3 id="t3-ia">IAgraphie</h3>
+        <p>Pictogrammes : <span class="gras">NIA</span> non-recours à l'IA, <span class="gras">AIA</span> aidé par l'IA, <span class="gras">GIA</span> généré par l'IA.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Picto</th><th>Fichier</th><th>Usage</th><th>IA utilisée</th><th>Prompt principal</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>AIA</td>
+                <td>script-t3.py</td>
+                <td>Aide à la réalisation du script de nettoyage</td>
+                <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+                <td>« Réalise sous la même forme le script-t3.py adéquat avec les données que l'on va utiliser voir these-3.md / DECISIONS.md »</td>
+              </tr>
+              <tr>
+                <td>AIA</td>
+                <td>main-t3.js, index.html</td>
+                <td>Aide à la réalisation du visuel D3.js (scatter plot) et rédaction de la thèse dans la page</td>
+                <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+                <td>« Aide-moi à réaliser le main-t3.js et index.html, qui doit être sous la même forme que la thèse 4 et les autres, avec les données collectées dans le dossier decisions »</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+    <!-- ══════════ FIN THÈSE 3 ══════════ -->
 
     <!-- ══════════ THÈSE 4 (exemple rempli du modèle) ══════════ -->
     <article class="these" id="these-t4" aria-labelledby="t4-titre" hidden>
@@ -666,6 +779,7 @@
   <!-- Un script par thèse : chacun ne touche que ses propres éléments (suffixe -t4, -t5…) -->
   <script type="module" src="./main-t1.js"></script>
   <script type="module" src="./main-t2.js"></script>
+  <script type="module" src="./main-t3.js"></script>
   <script type="module" src="./main-t4.js"></script>
   <script type="module" src="./main-t5.js"></script>
 </body>

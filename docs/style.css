@@ -157,6 +157,12 @@ figure {
 /* Thèse 2 : courbes saisonnières (la ligne réutilise .area-line) */
 .point { stroke: var(--surface); stroke-width: 1.5; pointer-events: none; }
 
+/* Thèse 3 : nuage de points + droite de tendance */
+.point-jour { fill: var(--s-hiver); fill-opacity: .55; stroke: var(--surface); stroke-width: .5; cursor: pointer; }
+.point-jour:hover { fill-opacity: 1; stroke: var(--text); stroke-width: 1.5; }
+.tendance { stroke: var(--s-echange); stroke-width: 3; }
+.table-scroll:has(#table-t3) { max-height: 360px; overflow-y: auto; }
+
 /* Boutons de filtres */
 .filters {
   display: flex;
