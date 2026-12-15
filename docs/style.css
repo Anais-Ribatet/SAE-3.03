@@ -12,6 +12,11 @@
   --f-fossile: #5c5c5c;       /* gris foncé */
   --f-renouvelable: #8c5a2b;  /* brun */
 
+  /* Production de la thèse 1 + ligne d'échange */
+  --p-renouvelable: #2fa36b;      /* vert */
+  --p-non-renouvelable: #e6b800;  /* jaune (surtout du nucléaire) */
+  --s-echange: #c2185b;           /* magenta : ligne d'échange */
+
   /* Séries de la thèse 5 */
   --s-production: #f47230;    /* orange (solaire) */
   --s-panneaux: #257de0;      /* bleu */
@@ -19,9 +24,6 @@
   /* Saisons de la thèse 2 */
   --s-hiver: #257de0;         /* bleu (froid) */
   --s-ete: #f47230;           /* orange (chaud) */
-
-  /* Couleur des barres en mode "Toutes Filières" */
-  --total: #3f51b5;           /* indigo */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,6 +39,10 @@
     --f-solaire: #e76624;
     --f-fossile: #9a9a9a;
     --f-renouvelable: #b07a45;
+
+    --p-renouvelable: #3dbb7e;
+    --p-non-renouvelable: #f2c919;
+    --s-echange: #ff6b9d;
 
     --s-production: #e76624;
     --s-panneaux: #338ced;
@@ -140,6 +146,13 @@ figure {
 .bande { fill: transparent; cursor: crosshair; }
 .bande:focus { outline: none; fill: color-mix(in srgb, var(--text) 8%, transparent); }
 .repere { stroke: var(--text-soft); stroke-dasharray: 3 3; pointer-events: none; }
+
+/* Thèse 1 : barres empilées + ligne d'échange */
+.zero { stroke: var(--text); stroke-width: 1.5; }
+.ligne-echange { fill: none; stroke: var(--s-echange); stroke-width: 3; }
+.ligne-contour { fill: none; stroke: var(--surface); stroke-width: 7; stroke-linejoin: round; }
+.point-echange { fill: var(--s-echange); stroke: var(--surface); stroke-width: 2; }
+.etiquette-ligne { fill: var(--s-echange); font-size: 12px; font-weight: bold; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 
 /* Thèse 2 : courbes saisonnières (la ligne réutilise .area-line) */
 .point { stroke: var(--surface); stroke-width: 1.5; pointer-events: none; }
