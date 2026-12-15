@@ -12,7 +12,7 @@ Les critères exploitables que l'on va utiliser seront la consommation brute d'�
 
 ## Sélectionner les données appropriées
 
-Pour répondre à cette thèse, la [base de données éCO2mix](../docs/datas/raw/data-source-4.csv) de la source [éCO2mix](../sources/source-4.md) sera utilisée car elle fournit la consommation de la région Nouvelle-Aquitaine toutes les demi-heures, de 2013 à 2025 en données définitives. Pour exploiter correctement cette base de donnée, on va additionner tous les relevés sur la saison concernée. Pour vérifier que le résultat ne dépend pas de cette source, nous le confronterons à la [base de données SDES](../docs/datas/raw/data-source-1.csv) de la source [SDES](../sources/source-1.md), une base de données officielle de l'État sur la consommation d'énergie mensuelle de la région qui s'arrête en décembre 2022, pour vérifier l'exactitude des résultats sur les saisins 2019-2022.
+Pour répondre à cette thèse, la [base de données éCO2mix](../docs/datas/raw/data-source-4.csv) de la source [éCO2mix](../sources/source-4.md) sera utilisée car elle fournit la consommation de la région Nouvelle-Aquitaine toutes les demi-heures, de 2013 à 2025 en données définitives. Pour exploiter correctement cette base de données, on va additionner tous les relevés sur la saison concernée. Pour vérifier que le résultat ne dépend pas de cette source, nous le confronterons à la [base de données SDES](../docs/datas/raw/data-source-1.csv) de la source [SDES](../sources/source-1.md), une base de données officielle de l'État sur la consommation d'énergie mensuelle de la région qui s'arrête en décembre 2022, pour vérifier l'exactitude des résultats sur les saisons 2019-2022.
 
 Nous utilisons les **saisons de l'hiver 2019-2020 à l'été 2025** : l'hiver correspondant à décembre 2019, janvier et février 2020. 2026 est écartée car les données définitives s'arrêtent fin 2025. Cette période de cinq ans permet de vérifier que l'écart n'est pas dû à une année particulière.
 
@@ -24,16 +24,16 @@ Nous avons choisi le line chart car il montre à la fois le niveau de chaque sai
 
 ## Pronostiquer le verdict
 
-Cette thèse est confirmée avec un degré de confiance à 99%. En hiver 2025, la consommation était en moyenne de 5958 MW environ, contre 4164 MW environ en été. Il est logique qu'en hiver on consomme plus d'électricité qu'en été, notamment à cause du chauffage des maisons, de la lumière puisque la nuit tombe plus-tôt, la cuisine à cause des fêtes, etc...
+Cette thèse est confirmée avec un degré de confiance à 99%. En hiver 2025, la consommation était en moyenne de 5958 MW environ, contre 4164 MW environ en été. Il est logique qu'en hiver on consomme plus d'électricité qu'en été, notamment à cause du chauffage des maisons, de la lumière puisque la nuit tombe plus tôt, de la cuisine à cause des fêtes, etc.
 
 ## Décider des choix techniques
 
 Pour réaliser le graphique, la bibliothèque **D3.js** sera utilisée car elle est une bibliothèque graphique prête à l'emploi : elle propose directement les courbes (line chart) ce qui est suffisant pour la visualisation que l'on souhaite réaliser et évite de tout dessiner à la main.
 
-Pour les interactions, un survol de la souris pour voir la valeur précise de chaque saisons et de l'année survolée, ainsi qu'un filtre pour afficher l'hiver, l'été, ou les deux saisons, afin de comparer plus facilement chaque courbe.
+Pour les interactions, un survol de la souris pour voir la valeur précise de chaque saison et de l'année survolée, ainsi qu'un filtre pour afficher l'hiver, l'été, ou les deux saisons, afin de comparer plus facilement chaque courbe.
 
 ## Confronter le pronostic aux résultats
 
 > 2026-12-14 16:27
 
-La thèse est confirmée. Le graphique démontre une constante. En hiver, la consommation d'électricité est **1.4 à 1.5 fois** plus élevée qu'en été. Le pic de 2021 est dù à la **reprise économique post-Covid 19**, avant de baisser en 2022 grâce à la **crise énergétique** et aux **efforts de sobriété**.
+La thèse est confirmée. Le graphique démontre une constante. En hiver, la consommation d'électricité est **1.4 à 1.5 fois** plus élevée qu'en été. Le pic de 2021 est dû à la **reprise économique post-Covid 19**, avant de baisser en 2022 grâce à la **crise énergétique** et aux **efforts de sobriété**.

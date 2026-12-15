@@ -8,10 +8,10 @@
 
 Cette thèse est consacrée à la baisse de production d'électricité de l'année 2022 en région Nouvelle-Aquitaine.
 
-Cette baisse de production est dû à une chute de la production hydraulique et nucléaire, passées respectivement de 4.7 TWh et 36.7 Twh en 2021, à 3.1 TWh et 21.9 TWh en 2022, puis 4.4 TWh et 37.2 TWh en 2023, bien que la production solaire, elle, est augmentée de 3.8 à 4.8 puis 5.5 TWh en 2023. La baisse de production nucléaire est ce qui impacte le plus la chute de 2022.
-L'énergie produite au total passe de 50.4 TWh en 2021, à 35.3 TWh en 2022 avant de remonter à 52.9 TWh en 2023, soit une chute de 15.1 TWh, soit une diminution d'environ 30% de la production habituelle.
+Cette baisse de production est due à une chute de la production hydraulique et nucléaire, passées respectivement de 4,7 TWh et 36,7 TWh en 2021, à 3,1 TWh et 21,9 TWh en 2022, puis 4,4 TWh et 37,2 TWh en 2023, bien que la production solaire, elle, ait augmenté de 3,8 à 4,8 puis 5,5 TWh en 2023. La baisse de production nucléaire est ce qui impacte le plus la chute de 2022.
+L'énergie produite au total passe de 50,4 TWh en 2021, à 35,3 TWh en 2022 avant de remonter à 52,9 TWh en 2023, soit une chute de 15,1 TWh, soit une diminution d'environ 30% de la production habituelle.
 
-Les critère exploitable que l'on va utilisé seront la production d'électricité (toutes les filières), les dates et la région.
+Les critères exploitables que l'on va utiliser seront la production d'électricité (toutes les filières), les dates et la région.
 
 ## Sélectionner les données appropriées
 
@@ -39,13 +39,13 @@ Nous avons choisi le barplot plutôt que l'histogramme car ce dernier couvre gé
 
 ## Pronostiquer le verdict
 
-Cette thèse est nuancée avec un degré de confiance à 95%. Le taux de production d'énergie en 2022 a chuté **d'environ 30%**, ce qui n'est pas assé pour parler "d'effondrement".
+Cette thèse est nuancée avec un degré de confiance à 95%. Le taux de production d'énergie en 2022 a chuté **d'environ 30%**, ce qui n'est pas assez pour parler «d'effondrement ».
 
 ## Décider des choix techniques
 
 Pour réaliser le graphique, la librairie D3.js sera utilisée car elle est la plus polyvalente au regard de ce que l'on souhaite réaliser.
 
-Pour les interactions, un survol de la souris pour voir les détails précis de la production et période sélectionée, ainsi qu'un filtre sur les filières afin de pouvoir comparer la production selon la filière sélectionnée (nucléaire, solaire, etc...).
+Pour les interactions, un survol de la souris pour voir les détails précis de la production et de la période sélectionnée, ainsi qu'un filtre sur les filières afin de pouvoir comparer la production selon la filière sélectionnée (nucléaire, solaire, etc.).
 
 ## Confronter le pronostic aux résultats
 

@@ -10,9 +10,9 @@
 | Granularité              | Mensuelle |
 | Format et accès          | Tableaux csv |
 | Licence                  | Open licence |
-| Limites repérées         | Trous à partir de 2022, à completer avec [éCO2mix](./source-4.md) |
-| Unité(s) | TWh + °C  |
-| Nombre de données | 264 = 132 données de consommation + 132 données de températures |
+| Limites repérées         | Trous à partir de 2022, à compléter avec [éCO2mix](./source-4.md) |
+| Unité(s)                 | TWh + °C  |
+| Nombre de données        | 264 = 132 données de consommation + 132 données de températures |
 
 **Pourquoi celle-ci ? :** Analyse officielle de l'État concernant la consommation d'énergie selon les températures, complète et vérifiable + sources + base de données
 

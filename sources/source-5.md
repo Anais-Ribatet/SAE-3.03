@@ -11,9 +11,9 @@
 | Format et accès          | Tableau csv | 
 | Licence                  | Open licence |
 | Limites repérées         | Aucune repérée |
-| Unité(s) | puissance en MW |
-| Nombre de données | Calculé par départements et régions de France et DROM |
+| Unité(s)                 | Puissance en MW |
+| Nombre de données        | Calculé par départements et régions de France et DROM |
 
-**Pourquoi celle-ci ? :** Source officielle publique qui permet de voir l'évolution de l'installation de panneau solaire photovoltaïques depuis 2025
+**Pourquoi celle-ci ? :** Source officielle publique qui permet de voir l'évolution de l'installation de panneaux solaires photovoltaïques depuis 2005
 
 Lien : [Base de données](../docs/datas/raw/data-source-5.csv)

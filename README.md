@@ -36,11 +36,11 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 
 | N° | Thèse | Statut | Verdict | Journal |
 | -- | ----- | ------ | ------- | ------- |
-| 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables. | Écartée |  | [`decisions/these-1.md`](decisions/these-1.md) |
-| 2 | En Nouvelle-Aquitaine, on consomme plus d'électricité en hiver qu'en été. | À faire | | [`decisions/these-2.md`](decisions/these-2.md) |
+| 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables. | En cours |  | [`decisions/these-1.md`](decisions/these-1.md) |
+| 2 | En Nouvelle-Aquitaine, on consomme plus d'électricité en hiver qu'en été. | Terminée | Confirmée | [`decisions/these-2.md`](decisions/these-2.md) |
 | 3 | Plus il fait froid, plus la consommation d'électricité de la région augmente. | À faire | | [`decisions/these-3.md`](decisions/these-3.md) |
-| 4 | La production d'électricité de la Nouvelle-Aquitaine s'est effondrée en 2022. | En cours | | [`decisions/these-4.md`](decisions/these-4.md) |
-| 5 | La production solaire a explosé en Nouvelle-Aquitaine depuis dix ans. | À faire | | [`decisions/these-5.md`](decisions/these-5.md) |
+| 4 | La production d'électricité de la Nouvelle-Aquitaine s'est effondrée en 2022. | Terminée | Nuancée | [`decisions/these-4.md`](decisions/these-4.md) |
+| 5 | La production solaire a explosé en Nouvelle-Aquitaine depuis dix ans. | Terminée | Confirmée | [`decisions/these-5.md`](decisions/these-5.md) |
 
 ## 4. Structure du dépôt
 
@@ -51,18 +51,23 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 ├── sources                Une fiche pour les sources de données retenues
 │   ├── SOURCES.md         Crédits utilisation IA + liens vers fichiers sources locaux
 │   ├── source-1.md        Fichier source + lien vers la base de données
-│   ├── ...
+│   └── ...
 ├── BILAN.md               Bilan de prédiction (une page)
 ├── decisions/
 │   ├── DECISIONS.md       Index + décisions communes (classement, choix transverses)
 │   ├── these-1.md         Journal de décisions de la thèse 1
 │   ├── ...
-│   └── these-5.md         (une thèse écartée y consigne sa justification)
+│   └── these-5.md         
 ├── scripts/               Scripts de préparation des données (reproductibles)
 └── docs/                  Récit de données interactif (code du site)
-    └── datas/
-        ├── raw/           Fichiers bruts téléchargés (non modifiés)
-        └── clean/         Données récupérées par les scripts, utilisées par les visualisations
+    ├── datas/
+    │   ├── raw/           Fichiers bruts téléchargés (non modifiés)
+    │   └── clean/         Données récupérées par les scripts, utilisées par les visualisations
+    ├── index.html         Structure HTML du site
+    ├── style.css          Stylisation du site
+    ├── main-t1.js         Fichier JS de chaque thèse
+    ├── ...
+    └── router.js          Fichier dynamique
 ```
 
 ## 5. Livrables
@@ -130,21 +135,6 @@ Pictogrammes utilisés pour signaler le degré d'intervention de l'IA :
 ## 9. Installation et reproduction
 
 `<à compléter une fois la stack choisie>`
-
-```bash
-# 1. Cloner le dépôt
-git clone https://github.com/Anais-Ribatet/SAE-3.03.git
-cd SAE-3.03
-
-# 2. Installer les dépendances
-# ...
-
-# 3. Reproduire la préparation des données (à partir de data/raw/)
-# ...
-
-# 4. Lancer le site en local
-# ...
-```
 
 ## 10. Stack technique
 
