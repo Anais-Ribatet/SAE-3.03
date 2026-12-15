@@ -127,7 +127,9 @@ function dessiner(selecteur, donnees, actives) {
     `${d.annee}`,
     ...actives.map(c => `${c.nom} : ${format(d[c.cle])} TWh`),
     `Consommation : ${format(d.consommation_twh)} TWh`,
-    `Échange : ${formatSigne(echange(d, actives))} TWh`,
+    `Échange (production − consommation) : ${formatSigne(echange(d, actives))} TWh`,
+    // Contrôle : avec les deux catégories, le calcul retrouve l'échange mesuré par éCO2mix (signe inversé : mesuré négatif = exporte)
+    ...(actives.length === CATEGORIES.length ? [`Échange mesuré (éCO2mix) : ${formatSigne(-d.echanges_physiques_twh)} TWh`] : []),
   ].join("\n");
 
   svg.append("g").selectAll("rect").data(donnees).join("rect")
@@ -144,7 +146,7 @@ function dessiner(selecteur, donnees, actives) {
         .text(texte(d))
         .style("white-space", "pre-line")
         .style("left", `${event.clientX ?? r.x + r.width / 2}px`)
-        .style("top", `${(event.clientY ?? r.y) - 96}px`)
+        .style("top", `${(event.clientY ?? r.y) - 20 * (actives.length + 3)}px`)
         .attr("hidden", null);
     })
     .on("mouseleave blur", () => { repere.style("display", "none"); tooltip.attr("hidden", ""); });
