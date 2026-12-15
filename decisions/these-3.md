@@ -44,3 +44,8 @@ Pour les interactions, un survol de la souris pour voir le détail précis (temp
 
 ## Confronter le pronostic aux résultats
 
+> 2026-12-15 15:11
+
+Le pronostic est confirmé. Les jours où la température est **inférieur à 5°C**, la consommation est **en moyenne à 150 GWh**, tandis que les jours où la température est **supérieure à 25°C**, la consommation est **en moyenne à 100GWh**.
+
+**Écart avec le pronostic :** Le fait que plus il fait froid, plus la consommation de l'électricté augmente est vrai. **Mais** la seule relation avec la température sans tenir compte d'autres facteurs ne peut expliquer le taux de consommation.
