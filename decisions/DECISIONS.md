@@ -20,7 +20,7 @@ Thèse écartée : Thèse 1 = Peu de données sur l'exportation d'électricité.
 
 **Thèse 4 :** Nous partirons sur un Barplot pour avoir une visualisation claire et précise des données car cela semble être la meilleure solution avec deux couleurs différentes pour les années, en abscisse apparaîtront les mois et en ordonnées les taux de production en TWh.
 
-**Thèse 5 :** Nous partirons sur un Stacked Area Graph pour avoir une visualisation de la production d'énergie solaire en MW et le nombre de panneaux solaires installés avec deux différentes couleurs. En abscisse on placera les années, et en ordonnées, les valeurs sur une échelle de 10 000 dont l'unité variera selon la partie sélectionnée (MW ou nombre de panneaux).
+**Thèse 5 :** Nous partirons sur un Stacked Area Graph pour avoir une visualisation de la production d'énergie solaire en TWh et le nombre de panneaux solaires installés avec deux différentes couleurs. En abscisse on placera les années, et en ordonnées, les valeurs sur une échelle de 10 000 dont l'unité variera selon la partie sélectionnée (TWh ou nombre de panneaux).
 
 **Thèse 2 :** Nous partirons sur un Line Chart. On sélectionnera la moyenne des données de consommation d'électricité des hivers (décembre, janvier, février) et étés (juin, juillet, août) chaque année. En abscisse on placera la période de consommation, et en ordonnée, le nombre de Watts consommés en TWh.
 

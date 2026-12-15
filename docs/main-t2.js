@@ -15,7 +15,7 @@ const SAISONS = [
 const CLES = SAISONS.map(s => s.cle);
 
 const format = {
-  tw: v => v.toFixed(1).replace(".", ",") + " TW",
+  twh: v => v.toFixed(1).replace(".", ",") + " TWh",
   mw: v => Math.round(v).toLocaleString("fr-FR") + " MW",
 };
 
@@ -25,7 +25,7 @@ const periode = (cle, annee) => cle === "hiver" ? `${annee - 1}-${annee}` : `${a
 
 // ─── Données ─────────────────────────────────────────────────────────────────
 
-// Fichier propre : une ligne par saison { annee, saison, consommation_tw, consommation_moyenne_mw, sdes_consommation }
+// Fichier propre : une ligne par saison { annee, saison, consommation_twh, consommation_moyenne_mw, sdes_consommation }
 const lignes = await d3.csv("./datas/clean/t2-data-saisons_2020_2025.csv", d3.autoType);
 
 // Une ligne par année, une colonne par saison.
@@ -33,7 +33,7 @@ const lignes = await d3.csv("./datas/clean/t2-data-saisons_2020_2025.csv", d3.au
 const points = ANNEES.map(annee => {
   const point = { annee };
   for (const d of lignes.filter(l => l.annee === annee)) {
-    point[d.saison] = d.consommation_tw;
+    point[d.saison] = d.consommation_twh;
     point[`${d.saison}_mw`] = d.consommation_moyenne_mw;
   }
   return point;
@@ -68,7 +68,7 @@ function dessiner(selecteur, actives) {
     .call(d3.axisLeft(y).ticks(6).tickFormat(v => v.toString().replace(".", ",")).tickSizeOuter(0));
   svg.append("text").attr("class", "axis-title")
     .attr("transform", "rotate(-90)").attr("x", -H / 2).attr("y", 14).attr("text-anchor", "middle")
-    .text("Consommation totale de la saison (TW)");
+    .text("Consommation totale de la saison (TWh)");
 
   // Aucune saison sélectionnée
   if (!actives.length) {
@@ -90,7 +90,7 @@ function dessiner(selecteur, actives) {
   const repere = svg.append("line").attr("class", "repere").attr("y1", marge.haut).attr("y2", bas).attr("hidden", "");
   const pas = x.step();
   const texte = d => `${d.annee} : ` + SAISONS.filter(s => actives.includes(s.cle))
-    .map(s => `${s.nom.toLowerCase()} ${periode(s.cle, d.annee)} ${format.tw(d[s.cle])} (moyenne ${format.mw(d[`${s.cle}_mw`])})`).join(" · ");
+    .map(s => `${s.nom.toLowerCase()} ${periode(s.cle, d.annee)} ${format.twh(d[s.cle])} (moyenne ${format.mw(d[`${s.cle}_mw`])})`).join(" · ");
 
   svg.append("g").selectAll("rect").data(points).join("rect")
     .attr("class", "bande")
@@ -153,9 +153,9 @@ rafraichir();
 // ─── Tableau de valeurs (alternative textuelle au graphique) ─────────────────
 
 const tableau = d3.select(`#table-${THESE}`);
-tableau.append("caption").text("Consommation d'électricité en Nouvelle-Aquitaine par saison : total des relevés en TW et moyenne en MW (sources : éCO2mix, SDES)");
+tableau.append("caption").text("Consommation d'électricité en Nouvelle-Aquitaine par saison : total des énergie en TWh et moyenne en MW (sources : éCO2mix, SDES)");
 tableau.append("thead").append("tr").selectAll("th")
-  .data(["Année", "Hiver (TW)", "Été (TW)", "Hiver (moyenne, MW)", "Été (moyenne, MW)"]).join("th").attr("scope", "col").text(d => d);
+  .data(["Année", "Hiver (TWh)", "Été (TWh)", "Hiver (moyenne, MW)", "Été (moyenne, MW)"]).join("th").attr("scope", "col").text(d => d);
 tableau.append("tbody").selectAll("tr").data(points).join("tr").each(function (d) {
   const ligne = d3.select(this);
   ligne.append("th").attr("scope", "row").text(d.annee);

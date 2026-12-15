@@ -18,7 +18,7 @@ Nous utilisons les **saisons de l'hiver 2019-2020 à l'été 2025** : l'hiver co
 
 ## Arbitrer entre les différentes visualisations possibles
 
-Nous partirons sur un **Line Chart**. On sélectionnera le **total des données de consommation d'électricité des hivers** (décembre, janvier, février) et **étés** (juin, juillet, août) chaque année. En abscisse on placera la période de consommation (les saisons), et en ordonnée, le nombre de Watts consommés en **TW**.
+Nous partirons sur un **Line Chart**. On sélectionnera le **total des données de consommation d'électricité des hivers** (décembre, janvier, février) et **étés** (juin, juillet, août) chaque année. En abscisse on placera la période de consommation (les saisons), et en ordonnée, l'énergie consommée en **TWh**.
 
 Nous avons choisi le line chart car il montre à la fois le niveau de chaque saison et son évolution année après année : l'écart entre les deux courbes se lit directement, sur une position (échelle commune), et on voit s'il se maintient ou non.
 
