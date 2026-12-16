@@ -2,11 +2,11 @@
 # Usage : python scripts/script-t2.py     (Python 3.8+, aucune dépendance)
 # Thèse 2 : en Nouvelle-Aquitaine, on consomme plus d'électricité en hiver qu'en été.
 # Ce script produit UN SEUL fichier saisonnier (12 lignes : 6 hivers + 6 étés) :
-#   - consommation_tw : total de la saison (TW) = somme de tous les relevés d'une demi-heure en MW, divisée par 1 000 000
+#   - consommation_twh : total de la saison (TWh) = somme de tous les relevés d'une demi-heure en MWh, divisée par 1 000 000
 #     (comme dans la thèse : on additionne les relevés)  <- data-source-4.csv (éCO2mix)
-#   - consommation_moyenne_mw : consommation moyenne de la saison (MW), pour comparer hiver et été directement
+#   - consommation_moyenne_mwh : consommation moyenne de la saison (MWh), pour comparer hiver et été directement
 #   - sdes_consommation : somme des 3 mois de la saison dans la source SDES, pour CONTRÔLER le résultat
-#     (colonne vide après 2022, la source SDES s'arrête en décembre 2022 ; unité d'origine de la source, jamais mélangée avec les TW)
+#     (colonne vide après 2022, la source SDES s'arrête en décembre 2022 ; unité d'origine de la source, jamais mélangée avec les TWh)
 # Saisons : hiver N = décembre N-1 + janvier N + février N (hiver 2020 = hiver 2019-2020) ; été N = juin + juillet + août N.
 # Période : hiver 2019-2020 à été 2025 (l'été 2019 est écarté : la période commence en décembre 2019).
 from datetime import date
@@ -16,6 +16,7 @@ ANNEES = range(2020, 2026)  # années à garder pour la thèse 2 : 2020 à 2025 
 REGION = "Nouvelle-Aquitaine"
 NATURE = "Données définitives"
 RELEVES_PAR_JOUR = 48  # un relevé toutes les 30 minutes
+HEURES_PAR_RELEVE = 0.5 # durée d'un relevé (30min = 0.5h)
 
 # Chemins calculés depuis l'emplacement du script : on peut le lancer depuis n'importe quel dossier.
 racine = Path(__file__).resolve().parent
@@ -50,7 +51,7 @@ def saison(annee, mois):
 
 # --- 1. Consommation éCO2mix : somme des relevés de chaque saison ---------------------------------------------------
 # Brut : "75;Nouvelle-Aquitaine;Données définitives;2025-12-31;23:30;2025-12-31T23:30:00+01:00;7205;101;..."
-somme_mw = {}  # (saison, année) -> somme des relevés en MW
+somme_mw = {}  # (saison, année) -> somme des relevés en MWh
 nb_releves = {}  # (saison, année) -> nombre de relevés trouvés (contrôle)
 for ligne in lire(BRUT_ECO2MIX):
     cols = [c.strip() for c in ligne.split(";")]
@@ -101,15 +102,15 @@ for ligne in lire(BRUT_SDES):
     nb_mois_sdes[cle] = nb_mois_sdes.get(cle, 0) + 1
 
 # --- 3. Écriture : une ligne par saison, dans l'ordre chronologique (hiver N-1/N puis été N) -----------------------
-sortie = ["annee,saison,consommation_tw,consommation_moyenne_mw,sdes_consommation"]
+sortie = ["annee,saison,consommation_twh,consommation_moyenne_mwh,sdes_consommation"]
 for annee in ANNEES:
     for nom in ("hiver", "ete"):
         cle = (nom, annee)
-        tw = somme_mw[cle] / 1_000_000  # somme des relevés en MW -> TW
-        moyenne = somme_mw[cle] / nb_releves[cle]
+        twh = somme_mw[cle] * HEURES_PAR_RELEVE / 1_000_000  # somme des relevés en MW -> TWh
+        moyenne = somme_mw[cle] * HEURES_PAR_RELEVE * RELEVES_PAR_JOUR / nb_releves[cle]
         # SDES seulement si les 3 mois de la saison sont présents (sinon cellule vide)
         controle = f"{sdes[cle]:.1f}" if nb_mois_sdes.get(cle) == 3 else ""
-        sortie.append(f"{annee},{nom},{tw:.6f},{moyenne:.1f},{controle}")
+        sortie.append(f"{annee},{nom},{twh:.6f},{moyenne:.1f},{controle}")
 
 PROPRE.parent.mkdir(parents=True, exist_ok=True)
 PROPRE.write_text("\n".join(sortie) + "\n", encoding="utf-8")
