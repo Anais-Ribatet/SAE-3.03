@@ -45,7 +45,7 @@ Pour les interactions, un survol de la souris permettra de voir la valeur préci
 
 > 2026-12-15 11:14
 
-Le pronostic est confirmé. Le graphique démontre que la Nouvelle-Aquitaine est bien exportatrice, sauf 2022 ou elle a **importé 6.3TW** à cause de la **crise énergétique** et de l'**effort de sobriété**. Mais cette capacité à exporter l'énergie est surtout due aux **énergies non-renouvelables**.
+Le pronostic est confirmé. Le graphique démontre que la Nouvelle-Aquitaine est bien exportatrice, sauf 2022 ou elle a **importé 6,3 TWh** à cause de la **crise énergétique** et de l'**effort de sobriété**. Mais cette capacité à exporter l'énergie est surtout due aux **énergies non-renouvelables**.
 
 **Réfutée :** l'exportation d'électricité n'est pas grâce aux énergies renouvelables. Elles contribuent à augmenter la capacité d'exportation mais **en plus** des énergies non-renouvelables.
 

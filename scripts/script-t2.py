@@ -7,6 +7,7 @@
 #   - consommation_moyenne_mwh : consommation moyenne de la saison (MWh), pour comparer hiver et été directement
 #   - sdes_consommation : somme des 3 mois de la saison dans la source SDES, pour CONTRÔLER le résultat
 #     (colonne vide après 2022, la source SDES s'arrête en décembre 2022 ; unité d'origine de la source, jamais mélangée avec les TWh)
+#     (colonne vide après 2022, la source SDES s'arrête en décembre 2022 ; unité d'origine de la source, jamais mélangée avec les TWh)
 # Saisons : hiver N = décembre N-1 + janvier N + février N (hiver 2020 = hiver 2019-2020) ; été N = juin + juillet + août N.
 # Période : hiver 2019-2020 à été 2025 (l'été 2019 est écarté : la période commence en décembre 2019).
 from datetime import date
@@ -110,6 +111,7 @@ for annee in ANNEES:
         moyenne = somme_mw[cle] * HEURES_PAR_RELEVE * RELEVES_PAR_JOUR / nb_releves[cle]
         # SDES seulement si les 3 mois de la saison sont présents (sinon cellule vide)
         controle = f"{sdes[cle]:.1f}" if nb_mois_sdes.get(cle) == 3 else ""
+        sortie.append(f"{annee},{nom},{twh:.6f},{moyenne:.1f},{controle}")
         sortie.append(f"{annee},{nom},{twh:.6f},{moyenne:.1f},{controle}")
 
 PROPRE.parent.mkdir(parents=True, exist_ok=True)

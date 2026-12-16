@@ -200,8 +200,8 @@
         <ul>
           <li><span class="gras">éCO2mix</span> (Nouvelle-Aquitaine, données définitives) : consommation relevée toutes les demi-heures, en MW. Licence ouverte.</li>
           <li><span class="gras">SDES</span> : consommation d'énergie mensuelle de la région, qui s'arrête en décembre 2022. Elle sert de contrôle sur les saisons 2020 à 2022.</li>
-          <li><span class="gras">Traitement :</span> un script Python reproductible (<code>scripts/script-t2.py</code>) additionne tous les relevés de chaque saison,
-            exprime le total en TW et refuse d'écrire une saison incomplète.</li>
+          <li><span class="gras">Traitement :</span> un script Python reproductible (<code>scripts/script-t2.py</code>) additionne tous les relevés de chaque saison (chaque relevé de puissance vaut une demi-heure),
+            convertit les MW en énergie (TWh) et refuse d'écrire une saison incomplète.</li>
           <li><span class="gras">Période :</span> hiver 2019-2020 à été 2025. Les données définitives s'arrêtent fin 2025, l'hiver 2025-2026 est écarté.</li>
         </ul>
       </section>
@@ -215,9 +215,9 @@
           <div id="filters-t2" class="filters" role="group" aria-label="Filtrer les saisons"></div>
 
           <div id="chart-t2" class="chart" role="group" aria-label="Courbes de la consommation d'électricité totale en hiver et en été, de 2020 à 2025" aria-describedby="t2-chart-desc"></div>
-          <p id="t2-chart-desc" class="sr-only">Entre 2020 et 2025, la consommation d'électricité totale en hiver reste entre 25,2 et 27,3 TW,
-            contre 17,7 à 18,4 TW en été. L'hiver est au-dessus de l'été chaque année. Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
-          <figcaption>Source : éCO2mix. Total = somme de tous les relevés d'une demi-heure de la saison (en MW), exprimée en TW. Axe vertical à partir de 0.</figcaption>
+          <p id="t2-chart-desc" class="sr-only">Entre 2020 et 2025, la consommation d'électricité totale en hiver reste entre 12,6 et 13,7 TWh,
+            contre 8,9 à 9,2 TWh en été. L'hiver est au-dessus de l'été chaque année. Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
+          <figcaption>Source : éCO2mix. Total = somme de tous les relevés d'une demi-heure de la saison (en MW), multipliée par 0,5 h et exprimée en TWh. Axe vertical à partir de 0.</figcaption>
 
           <details class="donnees">
             <summary>Voir les valeurs sous forme de tableau</summary>
@@ -227,9 +227,9 @@
 
         <p>Ce que montrent les données :</p>
         <ul>
-          <li>En <span class="gras">2025</span>, l'hiver totalise <span class="gras">25,7 TW</span> contre <span class="gras">18,4 TW</span> pour l'été, soit une moyenne de 5 958 MW contre 4 165 MW.</li>
+          <li>En <span class="gras">2025</span>, l'hiver totalise <span class="gras">12,9 TWh</span> contre <span class="gras">9,2 TWh</span> pour l'été, soit une moyenne de 5 958 MW contre 4 165 MW.</li>
           <li>L'hiver dépasse l'été <span class="gras">les six années</span> : le total d'hiver est de 1,4 à 1,5 fois celui d'été.</li>
-          <li>Le pic est atteint en 2021 et 2022 (27,3 TW l'hiver), puis la consommation retombe autour de 25 TW.</li>
+          <li>Le pic est atteint en 2021 et 2022 (13,7 TWh l'hiver), puis la consommation retombe autour de 12,6 TWh.</li>
           <li>La source SDES, indépendante, donne le même sens sur 2020-2022 : l'hiver est toujours au-dessus de l'été.</li>
         </ul>
       </section>
@@ -237,7 +237,7 @@
       <section aria-labelledby="t2-limites">
         <h3 id="t2-limites">4. Objections et limites</h3>
         <ul>
-          <li><span class="gras">Un total de relevés, pas une énergie.</span> Le TW additionne des puissances relevées toutes les 30 minutes ; il permet de comparer les saisons entre elles,
+          <li><span class="gras">Une énergie estimée à partir de relevés.</span> Chaque relevé de puissance est supposé constant pendant 30 minutes (MW x 0,5 h = MWh) ;
             la moyenne en MW (tableau) donne l'ordre de grandeur de la puissance appelée.</li>
           <li><span class="gras">Durées proches mais pas identiques.</span> Une saison compte 90 à 92 jours (les années bissextiles ajoutent un jour d'hiver), ce qui change peu le total.</li>
           <li><span class="gras">Météo.</span> Un hiver doux ou rigoureux fait varier le total : d'où l'intérêt de comparer six années plutôt qu'une seule.</li>
@@ -397,7 +397,7 @@
       <header>
         <p class="kicker">Énergie · Nouvelle-Aquitaine · Thèse 4</p>
         <h2 id="t4-titre">La production d'électricité de la Nouvelle-Aquitaine s'est-elle effondrée en 2022 ?</h2>
-        <p class="verdict-chapeau"><span class="gras">Verdict : confirmée pour 2022.</span>
+        <p class="verdict-chapeau"><span class="gras">Verdict : Nuancée</span>
           La production chute d'environ 30 % cette année-là, mais elle remonte dès 2023.</p>
       </header>
 
@@ -471,7 +471,7 @@
 
       <section aria-labelledby="t4-verdict">
         <h3 id="t4-verdict">5. Le verdict</h3>
-        <p class="verdict"><span class="gras">Confirmée pour 2022.</span> La production d'électricité de la Nouvelle-Aquitaine a bien chuté de 30 % en 2022,
+        <p class="verdict"><span class="gras">Nuancées :</span> La production d'électricité de la Nouvelle-Aquitaine a bien chuté de 30 % en 2022,
           presque entièrement à cause du nucléaire, et l'hydraulique y contribue un peu. Mais le mot « effondrée » laisserait croire à une tendance de fond :
           la production revient à son niveau habituel dès 2023 et dépasse même 59 TWh en 2025. Il s'agit d'un creux d'une année, pas d'une rupture durable.</p>
       </section>
