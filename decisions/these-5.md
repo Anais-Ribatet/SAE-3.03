@@ -42,10 +42,10 @@ Comme nous avions la [base de données de production](../docs/datas/raw/data-sou
 
 ## Confronter le pronostic aux résultats
  
-> 2026-12-16 11:12 - modification
+> 2026-12-16 14:42 - Modification
 
-Le pronostic est confirmé. La production totale passe de 1,8 TWh en 2015 à 7,5 TWh en 2025, donc environ ×4. Les panneaux passent de 51 313 à 203 573 en fin d'année 2025, ce qui donne environ ×4 aussi. Les panneaux ont augmenter drastiquement car en 2022, la guerre en Ukraine a fait flamber les prix de l'énergie, donc installer des panneaux est devenu très rentable. Les aides publiques et le rattrapage des chantiers reportés par le Covid ont encore accéléré les installations.
+Le pronostic est confirmé. La production totale passe de **1,8 TWh en 2015** à **7,5 TWh en 2025**, donc environ **×4**. Les panneaux passent de **51 313** à **203 573** en **fin d'année 2025**, ce qui donne environ **×4** aussi. Le nombre de panneaux installé a augmenté drastiquement à partir de 2022 : la guerre en Ukraine a fait flamber les prix de l'énergie, donc installer des panneaux solaire pour produire sa propre énergie est devenu plus rentable que l'acheter sur le réseau. De plus, les **aides publiques** et la **chute du prix** des panneaux ont encore accéléré les installations.
 
-**Confirmé :** En dix ans, le parc solaire de Nouvelle-Aquitaine et sa production ont été multipliés par environ quatre, avec une accélération récente. La hausse est forte, régulière et cohérente avec l'installation de panneaux.
+**Confirmé :** En dix ans, le parc solaire de Nouvelle-Aquitaine et sa production ont été multipliés par environ quatre, avec une accélération en 2022 grâce à la chute des prix de panneaux solaires et aux aides proposées par l'État. A partir de 2023, le nombre de panneaux installés dépasse la production solaire notamment à cause des délais de raccordement au réseau et de la variabilité de l'ensoleillement qui était plus faible en 2023.
 
 **Écart avec le pronostic :** nous avions annoncé 99 % de confiance sur la confirmation. Elle est confirmée, le graphique 2015-2025 permet de le montrer.
