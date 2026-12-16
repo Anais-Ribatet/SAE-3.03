@@ -1,13 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAÉ 3.03 - Énergie en Nouvelle-Aquitaine</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Énergie en Nouvelle-Aquitaine – Récit de données</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <header id="navigation"></header>
-    <main id="content"></main>
-    <script type="module" src=""></script>
+  <header id="navigation" class="site-entete"></header>
+  <main id="content"></main>
+
+  <!-- Pop-up de survol : un seul pour tous les graphiques -->
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script type="module">
+    import { NavView } from "./Nav/index.js";
+    import { BodyView } from "./Body/index.js";
+    import { DataThese } from "./data/dataThese.js";
+
+    // Modèle
+    let M = { theses: [], contenus: [] };
+
+    // Contrôleur
+    let C = {};
+
+    C.init = async function () {
+      M.theses = DataThese.requestTheses();
+      M.contenus = await Promise.all(M.theses.map(these => DataThese.requestContenu(these.code)));
+      V.renderNav();
+      V.renderTheses();
+      await C.lancerScripts();
+    };
+
+    // Ces scripts cherchent des éléments de la page dès leur chargement :
+    // on les importe donc seulement APRÈS l'affichage.
+    C.lancerScripts = async function () {
+      await import("./router.js");
+      for (let these of M.theses) {
+        import(`./main-${these.code}.js`);
+      }
+    };
+
+    // Vue
+    let V = {};
+
+    V.renderNav = function () {
+      document.querySelector("#navigation").replaceChildren(NavView.dom(M.theses));
+    };
+
+    V.renderTheses = function () {
+      let fragments = M.theses.map((these, i) => BodyView.dom(these, M.contenus[i]));
+      document.querySelector("#content").replaceChildren(...fragments);
+    };
+
+    C.init();
+  </script>
 </body>
 </html>

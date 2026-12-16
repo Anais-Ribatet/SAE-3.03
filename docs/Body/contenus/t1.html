@@ -1,0 +1,108 @@
+<section aria-labelledby="t1-question">
+  <h3 id="t1-question">1. La question</h3>
+  <p>La thèse contient deux affirmations. La région <span class="gras">exporte</span> de l'électricité (elle en envoie plus qu'elle n'en reçoit),
+    et cela est possible <span class="gras">grâce à ses énergies renouvelables</span> (éolien, solaire, hydraulique, bioénergies) et non grâce aux énergies non renouvelables
+    (nucléaire, thermique). Pour trancher, nous comparons la production de chaque catégorie à la consommation de la région, de 2018 à 2025,
+    pour que le résultat ne dépende pas d'une seule année.</p>
+</section>
+
+<section aria-labelledby="t1-sources">
+  <h3 id="t1-sources">2. Les sources</h3>
+  <ul>
+    <li><span class="gras">éCO2mix</span> (Nouvelle-Aquitaine, données définitives) : production par filière, consommation et échanges physiques,
+      relevés toutes les demi-heures en MW. Licence ouverte.</li>
+    <li><span class="gras">Traitement :</span> un script Python reproductible (<code>scripts/script-t1.py</code>) additionne les relevés de chaque année,
+      les convertit en TWh et regroupe les filières : <span class="gras">renouvelable</span> = éolien + solaire + hydraulique + bioénergies,
+      <span class="gras">non renouvelable</span> = nucléaire + thermique (la source ne sépare pas le thermique fossile du renouvelable).
+      Il refuse toute année incomplète.</li>
+    <li><span class="gras">Période :</span> 2018-2025, années complètes. 2026 est exclue (données définitives jusqu'à fin 2025).
+      Cette période inclut 2022, année où le nucléaire chute (voir la thèse 4).</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t1-preuves">
+  <h3 id="t1-preuves">3. Les preuves</h3>
+  <p>Les barres empilées montrent la production de l'année, renouvelable en vert et non renouvelable en jaune. La ligne rose est l'échange calculé :
+    production sélectionnée moins consommation. Au-dessus du 0 la région <span class="gras">exporte</span>, en dessous elle <span class="gras">importe</span>.
+    Les boutons permettent de ne garder qu'une catégorie : la ligne se recalcule, l'axe vertical reste le même. Le survol d'une année donne les valeurs exactes.</p>
+
+  <figure>
+    <div id="filters-t1" class="filters" role="group" aria-label="Filtrer par catégorie de production"></div>
+
+    <div id="chart-t1" class="chart" role="group" aria-label="Barres empilées de la production renouvelable et non renouvelable et ligne de l'échange d'électricité, de 2018 à 2025" aria-describedby="t1-chart-desc"></div>
+    <p id="t1-chart-desc" class="sr-only">Entre 2018 et 2025, la production totale se situe entre 50 et 59 TWh, sauf en 2022 où elle tombe à 35,2 TWh, pour une consommation d'environ 41 à 44 TWh.
+      La région exporte chaque année sauf en 2022 (−6,3 TWh). La production renouvelable passe de 10,2 à 17,1 TWh mais reste très inférieure à la consommation.
+      Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
+    <figcaption>Source : éCO2mix (relevés demi-horaires additionnés par année). Unité : TWh. Échange = production sélectionnée − consommation totale. Axe vertical à échelle fixe, ligne du 0 en noir.</figcaption>
+
+    <details class="donnees">
+      <summary>Voir les valeurs sous forme de tableau</summary>
+      <div class="table-scroll"><table id="table-t1"></table></div>
+    </details>
+  </figure>
+
+  <p>Ce que montrent les données :</p>
+  <ul>
+    <li>La région <span class="gras">exporte sept années sur huit</span> : de +6,5 TWh en 2021 à <span class="gras">+17,7 TWh en 2025</span>. Le calcul production − consommation
+      retrouve l'échange mesuré par la source (à 0,1 TWh près).</li>
+    <li>Le renouvelable seul <span class="gras">ne couvre jamais la consommation</span> : 10,2 TWh produits en 2018 pour 43,8 consommés, 17,1 pour 41,3 en 2025.
+      Seul, il laisserait un déficit de 24 à 34 TWh chaque année.</li>
+    <li>Le <span class="gras">non renouvelable</span> (surtout le nucléaire) produit près de 2,5 fois plus que le renouvelable en 2025 (41,9 contre 17,1 TWh).
+      Seul, il dépasse la consommation en 2018, 2019 et 2025 (2020 à 2024 : de −1,5 à −18,6 TWh).</li>
+    <li>Le renouvelable <span class="gras">progresse</span> (de 18 % de la production en 2018 à 29 % en 2025), et il pèse davantage en 2022 (35 %) parce que le nucléaire s'effondre :
+      cette année-là, la région devient importatrice (−6,3 TWh).</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t1-limites">
+  <h3 id="t1-limites">4. Objections et limites</h3>
+  <ul>
+    <li><span class="gras">Bilan annuel, pas instantané.</span> Un total sur l'année cache les moments où l'éolien ou le solaire exportent, ou ceux où la région importe.
+      Le sens de l'échange sur une année n'est pas celui de chaque heure.</li>
+    <li><span class="gras">Le thermique est classé « non renouvelable ».</span> La source ne distingue pas sa part fossile de sa part renouvelable : le renouvelable est donc légèrement sous-estimé.</li>
+    <li><span class="gras">Un solde, pas une origine.</span> Le calcul compare des totaux : il ne dit pas quel électron part vers l'extérieur. Il montre seulement
+      que sans le non renouvelable la production ne dépasserait jamais la consommation.</li>
+    <li><span class="gras">Échelle fixe.</span> Elle garde les filtres comparables mais rend les petits écarts d'échange moins lisibles.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t1-verdict">
+  <h3 id="t1-verdict">5. Le verdict</h3>
+  <p class="verdict"><span class="gras">Réfutée.</span> La première affirmation est exacte : la Nouvelle-Aquitaine exporte de l'électricité sept années sur huit.
+    Mais la seconde est fausse : le renouvelable ne représente que 17 à 29 % de la production (hors 2022) et ne couvre jamais la consommation de la région.
+    L'excédent exporté vient du nucléaire. Le renouvelable y contribue de plus en plus, sans en être la cause.</p>
+</section>
+
+<!-- IAgraphie de la thèse : uniquement les usages de l'IA sur les fichiers de CETTE thèse -->
+<section class="ia" aria-labelledby="t1-ia">
+  <h3 id="t1-ia">IAgraphie</h3>
+  <p>Pictogrammes : <span class="gras">NIA</span> non-recours à l'IA, <span class="gras">AIA</span> aidé par l'IA, <span class="gras">GIA</span> généré par l'IA.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Picto</th><th>Fichier</th><th>Usage</th><th>IA utilisée</th><th>Prompt principal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>GIA</td>
+          <td>script-t1.py</td>
+          <td>Réalisation du script de nettoyage</td>
+          <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+          <td>« Réalise le fichier script-t1.py pour relever les données nécessaires à la thèse 1 »</td>
+        </tr>
+        <tr>
+          <td>GIA</td>
+          <td>main-t1.js</td>
+          <td>Réalisation du visuel D3.js (barres empilées et ligne d'échange)</td>
+          <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+          <td>« Fais-moi cette visualisation : l'échange physique est une ligne qui dépend de l'énergie produite totale moins la consommation totale, avec deux catégories en barplot, renouvelable et non renouvelable… »</td>
+        </tr>
+        <tr>
+          <td>AIA</td>
+          <td>main-t1.js, index.html</td>
+          <td>Ajustement du visuel (tooltip de contrôle avec l'échange mesuré) et rédaction de la thèse dans la page</td>
+          <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+          <td>« Ajuste le main.js pour que tout fonctionne correctement et remplis le index.html avec les informations de la thèse 1 de la même manière que pour les autres thèses »</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

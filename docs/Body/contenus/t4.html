@@ -1,0 +1,133 @@
+<section aria-labelledby="t4-question">
+  <h3 id="t4-question">1. La question</h3>
+  <p>La thèse affirme que la production d'électricité de la région s'est effondrée en 2022.
+    Pour la trancher, nous comparons la production annuelle de 2022 à celle des années qui l'entourent
+    (2018 à 2025), filière par filière. « Effondrée » suppose une baisse nette
+    <span class="gras">et</span> sortant de l'ordinaire : c'est pourquoi on regarde aussi les années voisines.</p>
+</section>
+
+<section aria-labelledby="t4-sources">
+  <h3 id="t4-sources">2. Les sources</h3>
+  <ul>
+    <li><span class="gras">RTE, données régionales</span> (Nouvelle-Aquitaine) : production mensuelle par filière, en TWh.
+      Licence : réutilisation permise en citant la source.
+      <a href="https://analysesetdonnees.rte-france.com/regions/donnees-regionales?region=75">Page d'accès</a>.</li>
+    <li><span class="gras">Traitement :</span> les 12 mois de chaque année sont additionnés par un script Python reproductible
+      (<code>scripts/script-t4.py</code>), qui refuse toute année incomplète.</li>
+    <li><span class="gras">Période :</span> 2018-2025, années complètes. 2026 est exclue (données jusqu'en août seulement).
+      Quatre années de référence précèdent 2022 et trois la suivent.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t4-preuves">
+  <h3 id="t4-preuves">3. Les preuves</h3>
+  <p>Chaque barre est la production d'une année, empilée par filière. Utilisez les boutons pour isoler une filière :
+    l'axe vertical reste le même (0 à 60 TWh), les hauteurs restent donc comparables d'un filtre à l'autre.</p>
+
+  <figure>
+    <!-- Filtres : générés par main-t4.js dans #filters-t4 (supprimer ce bloc si la thèse n'a pas de filtre) -->
+    <div id="filters-t4" class="filters" role="group" aria-label="Filtrer par filière"></div>
+
+    <!-- Zone du graphique : main-t4.js y dessine le SVG -->
+    <div id="chart-t4" class="chart" role="group" aria-label="Diagramme en barres de la production annuelle d'électricité, 2018 à 2025" aria-describedby="t4-chart-desc"></div>
+    <p id="t4-chart-desc" class="sr-only">Production annuelle d'électricité en Nouvelle-Aquitaine de 2018 à 2025, en TWh. Le total se situe entre 50 et 59 TWh,
+      sauf en 2022 où il tombe à 35,3 TWh, essentiellement à cause du nucléaire. Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
+    <figcaption>Source : RTE, données régionales (mensuelles, additionnées par année). Unité : TWh. Axe vertical à partir de 0, échelle fixe.</figcaption>
+
+    <!-- Alternative textuelle du graphique : tableau rempli par main-t4.js -->
+    <details class="donnees">
+      <summary>Voir les valeurs sous forme de tableau</summary>
+      <div class="table-scroll"><table id="table-t4"></table></div>
+    </details>
+  </figure>
+
+  <p>Ce que montrent les données :</p>
+  <ul>
+    <li>Le total passe de <span class="gras">50,4 TWh en 2021 à 35,3 TWh en 2022</span> : −15,1 TWh, soit −30 %.
+      Face à la moyenne 2018-2021 (54,3 TWh), la baisse est d'environ 35 %.</li>
+    <li>Le <span class="gras">nucléaire explique presque tout</span> : 36,7 → 21,9 TWh (−14,8 TWh). L'hydraulique perd 1,6 TWh (4,7 → 3,1).</li>
+    <li>Le <span class="gras">solaire progresse</span> (3,8 → 4,8 TWh, +1,0), mais ne compense qu'une très petite part de la chute.</li>
+    <li>Dès <span class="gras">2023</span>, le total revient à 52,9 TWh, puis 55,6 en 2024 et 59,0 en 2025.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t4-limites">
+  <h3 id="t4-limites">4. Objections et limites</h3>
+  <ul>
+    <li><span class="gras">Une seule année touchée.</span> Un effondrement durable aurait laissé la production basse les années suivantes : ce n'est pas le cas.
+      La chute est ponctuelle, pas structurelle.</li>
+    <li><span class="gras">Les données ne donnent pas la cause.</span> Elles montrent que le nucléaire a fortement baissé, pas pourquoi.
+      Les arrêts de réacteurs en 2022 et la sécheresse (pour l'hydraulique) sont des explications plausibles,
+      mais elles viennent de contextes extérieurs à cette source et ne sont pas démontrées ici.</li>
+    <li><span class="gras">Échelle fixe.</span> Elle garde les comparaisons honnêtes mais écrase les petites filières :
+      le thermique fossile (0,5 à 1 TWh par an) devient presque invisible quand on l'isole.</li>
+    <li><span class="gras">Périmètre.</span> Les données sont régionales et mensuelles, additionnées par année : une baisse ponctuelle de quelques semaines
+      n'apparaît pas à cette échelle. La filière « Autre » (environ 0,0001 TWh par an) n'est pas affichée.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t4-verdict">
+  <h3 id="t4-verdict">5. Le verdict</h3>
+  <p class="verdict"><span class="gras">Nuancées :</span> La production d'électricité de la Nouvelle-Aquitaine a bien chuté de 30 % en 2022,
+    presque entièrement à cause du nucléaire, et l'hydraulique y contribue un peu. Mais le mot « effondrée » laisserait croire à une tendance de fond :
+    la production revient à son niveau habituel dès 2023 et dépasse même 59 TWh en 2025. Il s'agit d'un creux d'une année, pas d'une rupture durable.</p>
+</section>
+
+<!-- IAgraphie de la thèse : uniquement les usages de l'IA sur les fichiers de CETTE thèse -->
+<section class="ia" aria-labelledby="t4-ia">
+  <h3 id="t4-ia">IAgraphie</h3>
+  <p>Pictogrammes : <span class="gras">NIA</span> non-recours à l'IA, <span class="gras">AIA</span> aidé par l'IA, <span class="gras">GIA</span> généré par l'IA.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Picto</th><th>Fichier</th><th>Usage</th><th>IA utilisée</th><th>Prompt principal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td> AIA </td>
+          <td> SOURCES.md </td>
+          <td> Recherche de multiples sources </td>
+          <td>
+            <ul>
+              <li>Google. (2023). Google Gemini (Version 4) [Modèle Auto - Deep Research]. https://gemini.google.com</li>
+              <li>Anthropic. (2023). Claude (sonnet 5.5). https://claude.ai</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>"Recherche toutes les données concernant les thèses sur le paquet énergie uniquement en région Nouvelle-Aquitaine" + [Fichier pdf](../SAE3.03%202026.pdf)</li>
+              <li>"Donne moi des sources en rapport avec ces thèses, mais attention elle doivent être tous en rapport avec la nouvelle-aquitaine et correspondre à la période cité dans la thèse +  [thèses] "</li>
+            </ul>
+          </td>
+          <td>
+        </tr>
+        <tr>
+          <td>GIA</td>
+          <td>script-t4.py, main-t4.js</td>
+          <td>Script de nettoyage et visuel D3.js (barplot)</td>
+          <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+          <td>« J'aimerais que tu fasses avec la librairie d3.js un barplot sur la thèse 4 du paquet énergie… » + sujet + CSV brut</td>
+        </tr>
+        <tr>
+          <td>AIA</td>
+          <td>main-t4.js</td>
+          <td>Filtres par filière et mode « Toutes Filières »</td>
+          <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+          <td>« Aide-moi à réaliser la décision de la thèse 4 pour l'affichage des filtres par filière… »</td>
+        </tr>
+        <tr>
+          <td>AIA</td>
+          <td>main-t4.js</td>
+          <td>Barres de couleur unie et total de production quand toutes les filières sont sélectionnées</td>
+          <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+          <td>« Fais en sorte que, lorsque toutes les filières sont sélectionnées, les barres deviennent de couleur unie et que l'on voie le total de production »</td>
+        </tr>
+        <tr>
+          <td>AIA</td>
+          <td>script-t4.py, main-t4.js</td>
+          <td>Passage à un axe annuel 2018-2025, échelle fixe, retrait de « Autre »</td>
+          <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+          <td>« Change le code pour que l'axe soit par année de 2018 à 2025 » ; « mets l'échelle fixe en retirant la section autre »</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

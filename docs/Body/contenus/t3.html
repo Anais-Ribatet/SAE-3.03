@@ -1,0 +1,101 @@
+<section aria-labelledby="t3-question">
+  <h3 id="t3-question">1. La question</h3>
+  <p>La thèse affirme que, quand la température baisse, la consommation d'électricité de la Nouvelle-Aquitaine augmente.
+    Pour la trancher, nous croisons <span class="gras">jour par jour</span> la température et la consommation de la région sur trois années complètes (2023, 2024 et 2025),
+    soit 1 096 points : assez pour voir une tendance sans qu'un seul jour exceptionnel puisse la fausser.</p>
+</section>
+
+<section aria-labelledby="t3-sources">
+  <h3 id="t3-sources">2. Les sources</h3>
+  <ul>
+    <li><span class="gras">Météo-France</span> : température moyenne quotidienne (<code>TM</code>, en °C) relevée dans 17 stations de la région.
+      Nous faisons la moyenne des stations pour chaque jour afin d'obtenir une seule température.</li>
+    <li><span class="gras">éCO2mix</span> (Nouvelle-Aquitaine, données définitives) : consommation relevée toutes les demi-heures, en MW. Licence ouverte.
+      La consommation d'un jour est la somme de ses 48 relevés, convertie en énergie (GWh).</li>
+    <li><span class="gras">Traitement :</span> un script Python reproductible (<code>scripts/script-t3.py</code>) croise les deux bases par la date
+      et refuse d'écrire un jour incomplet ou présent dans une seule base.</li>
+    <li><span class="gras">Période :</span> années 2023, 2024 et 2025, complètes en données définitives. 2026 est écartée (données incomplètes).
+      La base SDES, mensuelle et arrêtée en 2022, ne permet pas un point par jour : elle n'est pas utilisée ici.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t3-preuves">
+  <h3 id="t3-preuves">3. Les preuves</h3>
+  <p>Chaque point est un jour : la température moyenne en abscisse, la consommation en ordonnée (axe vertical à partir de 0).
+    La couleur indique l'année : vert pour 2023, orange pour 2024, bleu pour 2025. Le survol d'un point donne la date et les valeurs exactes.</p>
+
+  <figure>
+    <div id="chart-t3" class="chart" role="group" aria-label="Nuage de points de la consommation d'électricité en fonction de la température, pour chaque jour de 2023, 2024 et 2025, une couleur par année" aria-describedby="t3-chart-desc"></div>
+    <p id="t3-chart-desc" class="sr-only">Pour chaque jour de 2023, 2024 et 2025, la consommation d'électricité de la région diminue quand la température augmente :
+      environ 152 GWh par jour sous 5 °C, 102 GWh entre 10 et 15 °C. Les trois années suivent le même nuage. Le maximum est de 190 GWh le 10 janvier 2024 (−2,2 °C).
+      Au-delà de 20 °C, la consommation ne baisse plus et remonte légèrement. Les valeurs détaillées figurent dans le tableau ci-dessous.</p>
+    <figcaption>Sources : Météo-France (moyenne des 17 stations) et éCO2mix (48 relevés additionnés par jour). Unités : °C et GWh. Axe vertical à partir de 0. Couleurs : 2023 vert, 2024 orange, 2025 bleu.</figcaption>
+
+    <details class="donnees">
+      <summary>Voir les valeurs sous forme de tableau</summary>
+      <div class="table-scroll"><table id="table-t3"></table></div>
+    </details>
+  </figure>
+
+  <p>Ce que montrent les données :</p>
+  <ul>
+    <li>Le lien est <span class="gras">net et négatif</span> : le coefficient de corrélation est de <span class="gras">−0,75</span> sur les trois années
+      (−0,79 en 2023, −0,76 en 2024, −0,72 en 2025). Par degré gagné, la consommation baisse d'environ 2,6 GWh par jour.</li>
+    <li>Les jours les plus froids sont les plus gourmands : <span class="gras">152 GWh en moyenne sous 5 °C</span> (149 jours),
+      contre 102 GWh entre 10 et 15 °C et 95 GWh entre 15 et 20 °C.</li>
+    <li>Les trois années se superposent : le nuage de 2023, 2024 et 2025 a la même forme, ce qui montre que le lien ne dépend pas d'une année particulière.</li>
+    <li>Le <span class="gras">record de consommation</span> (190 GWh) a lieu le 10 janvier 2024, à −2,2 °C, en pleine vague de froid.
+      Le jour le plus faible (79 GWh) est le 1ᵉʳ mai 2025, à 17,8 °C.</li>
+    <li>La relation <span class="gras">s'arrête vers 17-20 °C</span> : au-delà, la consommation remonte légèrement
+      (101 GWh au-dessus de 20 °C contre 95 entre 15 et 20 °C), probablement à cause de la climatisation.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t3-limites">
+  <h3 id="t3-limites">4. Objections et limites</h3>
+  <ul>
+    <li><span class="gras">Corrélation n'est pas causalité.</span> Les données montrent que froid et forte consommation vont ensemble, pas pourquoi.
+      Le chauffage électrique est l'explication la plus plausible, mais elle ne vient pas de ces sources.</li>
+    <li><span class="gras">La température n'explique qu'environ la moitié des variations</span> (r² ≈ 0,56). Le jour de la semaine, les jours fériés,
+      les vacances ou l'activité économique jouent aussi : à température égale, les points sont dispersés.</li>
+    <li><span class="gras">Une relation en « V ».</span> La relation s'aplatit vers 17-20 °C et remonte par forte chaleur :
+      un simple « plus il fait froid, plus on consomme » ne vaut donc pas sur toute l'échelle des températures.</li>
+    <li><span class="gras">Une température moyenne régionale.</span> Elle moyenne 17 stations (littoral, montagne, plaine) et masque les écarts locaux.</li>
+    <li><span class="gras">Trois années seulement.</span> Elles montrent un lien stable, mais ne couvrent pas toutes les situations climatiques possibles.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t3-verdict">
+  <h3 id="t3-verdict">5. Le verdict</h3>
+  <p class="verdict"><span class="gras">Confirmée, avec une nuance.</span> De 2023 à 2025, plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité :
+    la corrélation est forte (−0,75) et les jours sous 5 °C consomment environ 60 % de plus que ceux entre 15 et 20 °C.
+    Mais la température n'est pas le seul facteur, et la relation s'inverse légèrement par forte chaleur : « plus il fait froid, plus on consomme » est vrai
+    jusqu'à environ 20 °C, pas au-delà.</p>
+</section>
+
+<!-- IAgraphie de la thèse : uniquement les usages de l'IA sur les fichiers de CETTE thèse -->
+<section class="ia" aria-labelledby="t3-ia">
+  <h3 id="t3-ia">IAgraphie</h3>
+  <p>Pictogrammes : <span class="gras">NIA</span> non-recours à l'IA, <span class="gras">AIA</span> aidé par l'IA, <span class="gras">GIA</span> généré par l'IA.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Picto</th><th>Fichier</th><th>Usage</th><th>IA utilisée</th><th>Prompt principal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>AIA</td>
+          <td>script-t3.py</td>
+          <td>Aide à la réalisation du script de nettoyage</td>
+          <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+          <td>« Réalise sous la même forme le script-t3.py adéquat avec les données que l'on va utiliser voir these-3.md / DECISIONS.md »</td>
+        </tr>
+        <tr>
+          <td>AIA</td>
+          <td>main-t3.js, index.html</td>
+          <td>Aide à la réalisation du visuel D3.js (scatter plot) et rédaction de la thèse dans la page</td>
+          <td>Anthropic. (2023). <span class="nom-ia">Claude</span> (Sonnet 5.5). https://claude.ai</td>
+          <td>« Aide-moi à réaliser le main-t3.js et index.html, qui doit être sous la même forme que la thèse 4 et les autres, avec les données collectées dans le dossier decisions »</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
