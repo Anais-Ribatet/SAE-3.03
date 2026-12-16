@@ -3,7 +3,7 @@
 > BUT2 MMI · parcours Développement Web et Dispositifs Interactifs (DWDI) · 2026-2027
 > Durée : 10 jours ouvrés · Équipe de 2
 
-**Récit de données en ligne :**
+**Lien du site :** https://anais-ribatet.github.io/SAE-3.03/
 
 ---
 
