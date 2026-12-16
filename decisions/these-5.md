@@ -42,9 +42,9 @@ Comme nous avions la [base de données de production](../docs/datas/raw/data-sou
 
 ## Confronter le pronostic aux résultats
  
-> 2026-12-14 11:12
+> 2026-12-16 11:12 - modification
 
-Le pronostic est confirmé. La production totale passe de 1,8 TWh en 2015 à 7,5 TWh en 2025, donc environ ×4. Les panneaux passent de 51 313 à 203 573 en fin d'année 2025, ce qui donne environ ×4 aussi.
+Le pronostic est confirmé. La production totale passe de 1,8 TWh en 2015 à 7,5 TWh en 2025, donc environ ×4. Les panneaux passent de 51 313 à 203 573 en fin d'année 2025, ce qui donne environ ×4 aussi. Les panneaux ont augmenter drastiquement car en 2022, la guerre en Ukraine a fait flamber les prix de l'énergie, donc installer des panneaux est devenu très rentable. Les aides publiques et le rattrapage des chantiers reportés par le Covid ont encore accéléré les installations.
 
 **Confirmé :** En dix ans, le parc solaire de Nouvelle-Aquitaine et sa production ont été multipliés par environ quatre, avec une accélération récente. La hausse est forte, régulière et cohérente avec l'installation de panneaux.
 

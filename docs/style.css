@@ -24,6 +24,11 @@
   /* Saisons de la thèse 2 */
   --s-hiver: #257de0;         /* bleu (froid) */
   --s-ete: #f47230;           /* orange (chaud) */
+
+  /* Années de la thèse 3 */
+  --a-2023: #1fa855;          /* vert vif */
+  --a-2024: #f47230;          /* orange */
+  --a-2025: #257de0;          /* bleu */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -49,6 +54,10 @@
 
     --s-hiver: #338ced;
     --s-ete: #e76624;
+
+    --a-2023: #3ddc84;
+    --a-2024: #e76624;
+    --a-2025: #338ced;
 
     --total: #6c7ce0;
   }
@@ -157,10 +166,13 @@ figure {
 /* Thèse 2 : courbes saisonnières (la ligne réutilise .area-line) */
 .point { stroke: var(--surface); stroke-width: 1.5; pointer-events: none; }
 
-/* Thèse 3 : nuage de points + droite de tendance */
+/* Thèse 3 : nuage de points, une couleur par année */
 .point-jour { fill: var(--s-hiver); fill-opacity: .55; stroke: var(--surface); stroke-width: .5; cursor: pointer; }
 .point-jour:hover { fill-opacity: 1; stroke: var(--text); stroke-width: 1.5; }
-.tendance { stroke: var(--s-echange); stroke-width: 3; }
+.point-jour.a2023 { fill: var(--a-2023); }
+.point-jour.a2024 { fill: var(--a-2024); }
+.point-jour.a2025 { fill: var(--a-2025); }
+.etiquette-legende { fill: var(--text); font-size: 13px; }
 .table-scroll:has(#table-t3) { max-height: 360px; overflow-y: auto; }
 
 /* Boutons de filtres */

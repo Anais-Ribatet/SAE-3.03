@@ -16,15 +16,12 @@ const formatDate = d3.utcFormat("%d/%m/%Y");
 
 // ─── Données ─────────────────────────────────────────────────────────────────
 
-// Fichier propre : une ligne par jour de 2025 { date, temperature_c, consommation_gwh }
-const lignes = await d3.csv("./datas/clean/t3-data-temperature-consommation_2025.csv", d3.autoType);
-const jours = lignes.map(d => ({ date: d.date, temperature: d.temperature_c, conso: d.consommation_gwh }));
+// Fichier propre : une ligne par jour de 2023 à 2025 { date, annee, temperature_c, consommation_gwh }
+const lignes = await d3.csv("./datas/clean/t3-data-temperature-consommation_2023_2025.csv", d3.autoType);
+const jours = lignes.map(d => ({ date: d.date, annee: d.annee, temperature: d.temperature_c, conso: d.consommation_gwh }));
 
-// Droite de tendance (moindres carrés) : conso = pente × température + origine.
-const mx = d3.mean(jours, d => d.temperature);
-const my = d3.mean(jours, d => d.conso);
-const pente = d3.sum(jours, d => (d.temperature - mx) * (d.conso - my)) / d3.sum(jours, d => (d.temperature - mx) ** 2);
-const origine = my - pente * mx;
+// Une couleur par année (définies dans style.css). 2025, l'année de référence, est dessinée en dernier : elle reste au premier plan.
+const ANNEES = [2023, 2024, 2025];
 
 
 // ─── Dessin du scatter plot ──────────────────────────────────────────────────
@@ -55,12 +52,20 @@ function dessiner(selecteur) {
     .attr("transform", "rotate(-90)").attr("x", -H / 2).attr("y", 14).attr("text-anchor", "middle")
     .text("Consommation du jour (GWh)");
 
+  // Légende : une pastille par année.
+  const legende = svg.append("g").attr("class", "legende").attr("transform", `translate(${L - marge.droite - 190},${marge.haut + 6})`);
+  ANNEES.forEach((a, i) => {
+    const g = legende.append("g").attr("transform", `translate(${i * 64},0)`);
+    g.append("circle").attr("class", `point-jour a${a}`).attr("r", 5).attr("pointer-events", "none");
+    g.append("text").attr("class", "etiquette-legende").attr("x", 10).attr("y", 4).text(a);
+  });
+
   // Un point par jour.
-  svg.append("g").selectAll("circle").data(jours).join("circle")
-    .attr("class", "point-jour")
+  svg.append("g").selectAll("circle").data([...jours].sort((a, b) => a.annee - b.annee)).join("circle")
+    .attr("class", d => `point-jour a${d.annee}`)
     .attr("cx", d => x(d.temperature))
     .attr("cy", d => y(d.conso))
-    .attr("r", 4)
+    .attr("r", 3.5)
     .on("mousemove", (event, d) => {
       tooltip
         .text(`${formatDate(new Date(d.date))} · ${format.temp(d.temperature)} · ${format.gwh(d.conso)}`)
@@ -69,15 +74,6 @@ function dessiner(selecteur) {
         .attr("hidden", null);
     })
     .on("mouseleave", () => tooltip.attr("hidden", ""));
-
-  // Droite de tendance, tracée sur l'étendue des températures observées.
-  const [x0, x1] = d3.extent(jours, d => d.temperature);
-  svg.append("line").attr("class", "tendance").attr("pointer-events", "none")
-    .attr("x1", x(x0)).attr("y1", y(pente * x0 + origine))
-    .attr("x2", x(x1)).attr("y2", y(pente * x1 + origine));
-  svg.append("text").attr("class", "etiquette-ligne")
-    .attr("x", x(x1) - 4).attr("y", y(pente * x1 + origine) - 10).attr("text-anchor", "end")
-    .text("Droite de tendance");
 }
 
 dessiner(`#chart-${THESE}`);
@@ -86,7 +82,7 @@ dessiner(`#chart-${THESE}`);
 // ─── Tableau de valeurs (alternative textuelle au graphique) ─────────────────
 
 const tableau = d3.select(`#table-${THESE}`);
-tableau.append("caption").text("Température moyenne et consommation d'électricité de chaque jour de 2025 (sources : Météo-France, éCO2mix)");
+tableau.append("caption").text("Température moyenne et consommation d'électricité de chaque jour de 2023, 2024 et 2025 (sources : Météo-France, éCO2mix)");
 tableau.append("thead").append("tr").selectAll("th")
   .data(["Date", "Température (°C)", "Consommation (GWh)"]).join("th").attr("scope", "col").text(d => d);
 tableau.append("tbody").selectAll("tr").data(jours).join("tr").each(function (d) {
