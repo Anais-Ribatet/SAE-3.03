@@ -36,9 +36,9 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 
 | N° | Thèse | Statut | Verdict | Journal |
 | -- | ----- | ------ | ------- | ------- |
-| 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables. | En cours |  | [`decisions/these-1.md`](decisions/these-1.md) |
+| 1 | La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables. | Terminée | Réfutée | [`decisions/these-1.md`](decisions/these-1.md) |
 | 2 | En Nouvelle-Aquitaine, on consomme plus d'électricité en hiver qu'en été. | Terminée | Confirmée | [`decisions/these-2.md`](decisions/these-2.md) |
-| 3 | Plus il fait froid, plus la consommation d'électricité de la région augmente. | À faire | | [`decisions/these-3.md`](decisions/these-3.md) |
+| 3 | Plus il fait froid, plus la consommation d'électricité de la région augmente. | Terminée | Confirmée (avec nuance) | [`decisions/these-3.md`](decisions/these-3.md) |
 | 4 | La production d'électricité de la Nouvelle-Aquitaine s'est effondrée en 2022. | Terminée | Nuancée | [`decisions/these-4.md`](decisions/these-4.md) |
 | 5 | La production solaire a explosé en Nouvelle-Aquitaine depuis dix ans. | Terminée | Confirmée | [`decisions/these-5.md`](decisions/these-5.md) |
 
@@ -136,11 +136,44 @@ Pictogrammes utilisés pour signaler le degré d'intervention de l'IA :
 
 ## 9. Installation et reproduction
 
-`<à compléter une fois la stack choisie>`
+### Prérequis
+
+- Python 3.8+ (scripts de préparation, aucune dépendance externe)
+- Un navigateur récent et une connexion internet (D3.js est chargé via CDN)
+- Un petit serveur HTTP local (les modules ES et le chargement des CSV ne fonctionnent pas en ouvrant `index.html` directement)
+
+### Regénérer les données propres
+
+Les scripts lisent `docs/datas/raw/` (jamais modifié) et écrivent dans `docs/datas/clean/`. Ils se lancent depuis n'importe quel dossier :
+
+```bash
+python scripts/script-t1.py
+python scripts/script-t2.py
+python scripts/script-t3.py
+python scripts/script-t4.py
+python scripts/script-t5.py
+```
+
+### Lancer le site en local
+
+```bash
+cd docs
+python -m http.server 8000
+```
+
+Puis ouvrir <http://localhost:8000>.
 
 ## 10. Stack technique
 
-`<à compléter : langages, librairies de visualisation, outils de traitement des données, hébergement — chaque choix est justifié dans les journaux de décisions>`
+| Domaine | Choix | Justification |
+| ------- | ----- | ------------- |
+| Traitement des données | Python 3 (bibliothèque standard uniquement) | Scripts reproductibles, sans installation ; voir [`decisions/DECISIONS.md`](decisions/DECISIONS.md) |
+| Visualisations | JavaScript + [D3.js](https://d3js.org/) v7 (SVG sur mesure) | Contrôle total des axes, échelles et interactions |
+| Site | HTML / CSS / JavaScript natif (modules ES), composants (`NavBar`, `These`, `Chart`) et routeur | Pas de build, hébergement statique |
+| Styles | CSS en layers (`reset`, `variables`, `utilities`, `base`) | Styles maintenables et cohérents |
+| Hébergement | GitHub Pages (dossier `docs/`) | Hébergement statique gratuit |
+
+Le bilan des pronostics est dans [`BILAN.md`](BILAN.md) et les usages de l'IA dans [`IAgraphie.md`](IAgraphie.md).
 
 ## 11. Sources de données et licences
 
