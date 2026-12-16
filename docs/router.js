@@ -6,7 +6,7 @@
 // Ajouter une thèse au HTML suffit, rien à modifier ici.
 
 const theses = [...document.querySelectorAll("article.these")];
-const liens = [...document.querySelectorAll(".sommaire a")];
+const liens = [...document.querySelectorAll(".navbar__link")];
 const tooltip = document.querySelector("#tooltip");
 const titreAccueil = document.title;
 

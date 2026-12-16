@@ -1,0 +1,213 @@
+/* Styles communs aux graphiques D3 (dessinés par main-t1.js … main-t5.js) */
+
+.chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--ff-sans);
+}
+
+/* ── Axes et grille ── */
+.axis text,
+.axis-title {
+    fill: var(--text-soft);
+    font-size: 12px;
+}
+
+.axis path,
+.axis line,
+.grid line {
+    stroke: var(--grid);
+}
+
+.grid path {
+    display: none;
+}
+
+/* ── Barres ── */
+.bar {
+    cursor: pointer;
+    stroke: var(--surface);
+    stroke-width: 0.5;
+    &:hover,
+    &:focus {
+        opacity: 0.8;
+        outline: none;
+        stroke: var(--text);
+        stroke-width: 1.5;
+    }
+}
+
+/* Valeur au-dessus des barres */
+.bar-label {
+    fill: var(--text);
+    font-size: 12px;
+}
+
+/* ── Repère de survol (une bande invisible par abscisse) ── */
+.bande {
+    fill: transparent;
+    cursor: crosshair;
+    &:focus {
+        outline: none;
+        fill: color-mix(in srgb, var(--text) 8%, transparent);
+    }
+}
+
+.repere {
+    stroke: var(--text-soft);
+    stroke-dasharray: 3 3;
+    pointer-events: none;
+}
+
+/* ── Thèse 1 : barres empilées + ligne d'échange ── */
+.zero {
+    stroke: var(--text);
+    stroke-width: 1.5;
+}
+
+.ligne-echange {
+    fill: none;
+    stroke: var(--s-echange);
+    stroke-width: 3;
+}
+
+.ligne-contour {
+    fill: none;
+    stroke: var(--surface);
+    stroke-width: 7;
+    stroke-linejoin: round;
+}
+
+.point-echange {
+    fill: var(--s-echange);
+    stroke: var(--surface);
+    stroke-width: 2;
+}
+
+.etiquette-ligne {
+    fill: var(--s-echange);
+    font-size: 12px;
+    font-weight: bold;
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+/* ── Thèse 2 : courbes saisonnières (la ligne réutilise .area-line) ── */
+.point {
+    stroke: var(--surface);
+    stroke-width: 1.5;
+    pointer-events: none;
+}
+
+/* ── Thèse 3 : nuage de points, une couleur par année ── */
+.point-jour {
+    fill: var(--s-hiver);
+    fill-opacity: 0.55;
+    stroke: var(--surface);
+    stroke-width: 0.5;
+    cursor: pointer;
+    &:hover {
+        fill-opacity: 1;
+        stroke: var(--text);
+        stroke-width: 1.5;
+    }
+    &.a2023 {
+        fill: var(--a-2023);
+    }
+    &.a2024 {
+        fill: var(--a-2024);
+    }
+    &.a2025 {
+        fill: var(--a-2025);
+    }
+}
+
+.etiquette-legende {
+    fill: var(--text);
+    font-size: 13px;
+}
+
+.table-scroll:has(#table-t3) {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+/* ── Thèse 5 : aires superposées ── */
+.area {
+    opacity: 0.45;
+}
+
+.area-line {
+    fill: none;
+    stroke-width: 2;
+}
+
+/* ── Boutons de filtres ── */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--grid);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-soft);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    cursor: pointer;
+    &[aria-pressed="true"] {
+        color: var(--text);
+        border-color: var(--text);
+    }
+    &:focus-visible {
+        outline: 2px solid var(--total);
+        outline-offset: 2px;
+    }
+}
+
+.filter--filiere::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--c);
+}
+
+.filter--filiere[aria-pressed="true"] {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 15%, transparent);
+}
+
+/* ── Pop-up de survol (un seul pour tous les graphiques) ── */
+.tooltip {
+    position: fixed;
+    z-index: 20;
+    max-width: min(30rem, 90vw);
+    pointer-events: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: var(--text);
+    color: var(--surface);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px -6px rgb(0 0 0 / 0.35);
+}
+
+@media (max-width: 600px) {
+    .filter {
+        padding: 4px 8px;
+        font-size: 0.8rem;
+    }
+}

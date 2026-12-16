@@ -1,59 +1,90 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Énergie en Nouvelle-Aquitaine – Récit de données</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <header id="navigation" class="site-entete"></header>
-  <main id="content"></main>
+  <head>
+    <title>Énergie en Nouvelle-Aquitaine – Récit de données</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/base.css" />
+  </head>
 
-  <!-- Pop-up de survol : un seul pour tous les graphiques -->
-  <div id="tooltip" class="tooltip" hidden></div>
+  <body>
 
-  <script type="module">
-    import { NavView } from "./Nav/index.js";
-    import { BodyView } from "./Body/index.js";
-    import { DataThese } from "./data/dataThese.js";
+    <!-- Page -->
+    <header id="navigation" class="site-entete"></header>
+    <main id="content"></main>
 
-    // Modèle
-    let M = { theses: [], contenus: [] };
+    <!-- Pop-up de survol : un seul pour tous les graphiques -->
+    <div id="tooltip" class="tooltip" hidden></div>
 
-    // Contrôleur
-    let C = {};
+    <!-- Implémentation dynamique -->
+    <script type="module">
+      // Imports
+      import {NavBar} from "./component/NavBar/script.js";
+      import {These} from "./component/These/script.js";
 
-    C.init = async function () {
-      M.theses = DataThese.requestTheses();
-      M.contenus = await Promise.all(M.theses.map(these => DataThese.requestContenu(these.code)));
-      V.renderNav();
-      V.renderTheses();
-      await C.lancerScripts();
-    };
+      import {DataThese} from "./data/dataThese.js";
 
-    // Ces scripts cherchent des éléments de la page dès leur chargement :
-    // on les importe donc seulement APRÈS l'affichage.
-    C.lancerScripts = async function () {
-      await import("./router.js");
-      for (let these of M.theses) {
-        import(`./main-${these.code}.js`);
-      }
-    };
+      // Modèle : les thèses et leur contenu
+      window.M = {theses: [], contenus: []};
 
-    // Vue
-    let V = {};
+      // Controleur
+      // Rappel, écrire window.C plutôt que let C est nécessaire pour tester depuis la console du navigateur
+      // Une fois l'application terminée, on pourrait remettre let C.
+      window.C = {};
 
-    V.renderNav = function () {
-      document.querySelector("#navigation").replaceChildren(NavView.dom(M.theses));
-    };
+      /* Thèses */
 
-    V.renderTheses = function () {
-      let fragments = M.theses.map((these, i) => BodyView.dom(these, M.contenus[i]));
-      document.querySelector("#content").replaceChildren(...fragments);
-    };
+      // Lire les thèses et leur contenu, puis les afficher
+      C.handlerTheses = async function() {
+        M.theses = DataThese.requestTheses();
+        M.contenus = await Promise.all(M.theses.map(these => DataThese.requestContenu(these.code)));
+        V.renderNavBar(M.theses);
+        V.renderTheses(M.theses, M.contenus);
+        await C.handlerScripts();
+      };
 
-    C.init();
-  </script>
-</body>
+      // Ces scripts cherchent des éléments de la page dès leur chargement :
+      // on les importe donc seulement APRÈS l'affichage.
+      C.handlerScripts = async function() {
+        await import("./router.js");
+        for (let these of M.theses) {
+          import(`./main-${these.code}.js`);
+        }
+      };
+
+      /* Start */
+
+      C.start = function() {
+        C.handlerTheses();
+      };
+
+      // Vue (contient tout ce qui est relatif à l'affichage)
+      window.V = {};
+
+      /**
+       * V.renderNavBar
+       *
+       * Cette fonction est responsable de l'affichage de la barre de navigation (NavBar).
+       * Elle sélectionne l'élément HTML avec l'ID "navigation" et y insère le contenu
+       * formaté par le composant NavBar.
+       */
+      V.renderNavBar = function(theses) {
+        let header = document.querySelector("#navigation");
+        header.innerHTML = NavBar.format(theses);
+      };
+
+      // Afficher les thèses
+      V.renderTheses = function(theses, contenus) {
+        let content = document.querySelector("#content");
+        let html = "";
+        for (let i = 0; i < theses.length; i++) {
+          html += These.format(theses[i], contenus[i]);
+        }
+        content.innerHTML = html;
+      };
+
+      C.start(); // Démarre l'application
+    </script>
+
+  </body>
 </html>

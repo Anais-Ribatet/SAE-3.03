@@ -1,0 +1,253 @@
+/* ── Page ── */
+body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--ff-sans);
+    font-size: var(--fs-base);
+    line-height: var(--lh-base);
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md) var(--space-xl);
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--total);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--total) 28%, transparent);
+}
+
+code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    font-size: 0.88em;
+}
+
+/* ── Titres : Fraunces pour la voix, Instrument Sans pour le reste ── */
+h1,
+h2,
+h3 {
+    font-family: var(--ff-display);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    margin: 0;
+    font-size: var(--fs-h1);
+}
+
+/* Titre de thèse */
+h2 {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--fs-h2);
+}
+
+/* Sections d'une thèse : filet au-dessus, plus d'air avant qu'après */
+h3 {
+    margin: var(--space-xl) 0 var(--space-sm);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--grid);
+    font-size: var(--fs-h3);
+    font-weight: 500;
+}
+
+/* Titre focalisé par router.js : pas de cadre parasite */
+[tabindex="-1"]:focus {
+    outline: none;
+}
+
+p,
+ul {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-sm);
+}
+
+ul {
+    padding-left: 1.2em;
+}
+
+li {
+    margin-bottom: var(--space-xs);
+    &::marker {
+        color: var(--total);
+    }
+}
+
+/* L'« étiquette » au-dessus des titres de thèse est redondante avec la barre de navigation :
+   on la garde pour les lecteurs d'écran seulement. */
+.kicker {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: var(--fs-sm);
+}
+
+.these__header .kicker {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* ── Thèse ── */
+.these {
+    padding-top: var(--space-md);
+    animation: these-enter 0.6s var(--ease-out) both;
+}
+
+@keyframes these-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+.these__header {
+    margin-bottom: var(--space-md);
+}
+
+.these__chapeau {
+    max-width: 52ch;
+    font-family: var(--ff-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text);
+}
+
+.these__chapeau .gras {
+    color: var(--total);
+    font-weight: 700;
+}
+
+/* Verdict : encadré complet teinté, sans filet latéral */
+.verdict {
+    max-width: var(--measure);
+    margin: var(--space-md) 0;
+    padding: var(--space-md) var(--space-md);
+    border: 1px solid color-mix(in srgb, var(--total) 45%, transparent);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--total) 9%, var(--surface));
+    font-family: var(--ff-display);
+    font-size: 1.15rem;
+    line-height: 1.5;
+    .gras {
+        color: var(--total);
+        font-weight: 700;
+    }
+}
+
+/* IAgraphie : section de fin, plus discrète */
+.ia {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--grid);
+    color: var(--text-soft);
+    font-size: var(--fs-sm);
+    h3 {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+        font-size: 1.1rem;
+    }
+}
+
+/* ── Graphiques : un seul panneau par figure ── */
+figure {
+    margin: var(--space-md) 0 var(--space-lg);
+    padding: var(--space-md);
+    border: 1px solid var(--grid);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+}
+
+figcaption {
+    margin-top: var(--space-sm);
+    color: var(--text-soft);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+}
+
+/* ── Tableaux de valeurs ── */
+.donnees {
+    margin-top: var(--space-sm);
+    font-size: var(--fs-sm);
+    summary {
+        width: fit-content;
+        cursor: pointer;
+        color: var(--total);
+        font-weight: 600;
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm);
+}
+
+th,
+td {
+    padding: 0.4rem 0.7rem;
+    border-bottom: 1px solid var(--grid);
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    color: var(--text);
+    font-weight: 600;
+    border-bottom: 2px solid var(--text-soft);
+}
+
+td {
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:hover {
+    background: color-mix(in srgb, var(--total) 6%, transparent);
+}
+
+caption {
+    padding: 0.4rem 0;
+    color: var(--text-soft);
+    text-align: left;
+}
+
+/* ── Smartphone ── */
+@media (max-width: 600px) {
+    main {
+        padding: var(--space-md) var(--space-sm) var(--space-lg);
+    }
+    figure {
+        padding: var(--space-sm);
+    }
+    .these__chapeau {
+        font-size: 1.15rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .these {
+        animation: none;
+    }
+}

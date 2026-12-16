@@ -1,0 +1,181 @@
+/* ── Navigation : 2 vues pilotées par body[data-vue] (voir router.js) ── */
+
+/* Conteneur : le <header> de la page */
+.site-entete {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md) 0;
+}
+
+.navbar a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.navbar a:focus-visible {
+    outline: 2px solid var(--total);
+    outline-offset: 3px;
+}
+
+.navbar__list {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    list-style: none;
+}
+
+.navbar__item {
+    margin: 0;
+}
+
+.navbar__num {
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.navbar__label {
+    font-family: var(--ff-display);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.navbar__home {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--grid);
+    border-radius: 999px;
+    background: var(--surface-raised);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    &:hover {
+        border-color: var(--total);
+        color: var(--total);
+    }
+}
+
+.navbar__link {
+    transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.3s var(--ease-out);
+    &:hover {
+        border-color: var(--total);
+    }
+    &[aria-current="page"] {
+        background: var(--text);
+        color: var(--surface);
+        border-color: var(--text);
+        .navbar__num {
+            color: inherit;
+        }
+    }
+}
+
+/* ── Vue ACCUEIL : grand titre, sommaire en cartes, pas de bouton Accueil ── */
+body[data-vue="accueil"] {
+    .site-entete {
+        padding-top: var(--space-xl);
+    }
+    /* Titre en premier, mention du cadre (SAÉ, parcours) en pied de titre */
+    .navbar__title {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        .kicker {
+            order: 2;
+        }
+    }
+    .navbar__home {
+        display: none;
+    }
+    .navbar__list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+        gap: var(--space-sm);
+        margin-top: var(--space-lg);
+    }
+    .navbar__link {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        height: 100%;
+        padding: var(--space-md);
+        border: 1px solid var(--grid);
+        border-radius: var(--radius-md);
+        background: var(--surface-raised);
+        &:hover {
+            transform: translateY(-3px);
+        }
+    }
+    .navbar__num {
+        color: var(--total);
+    }
+    .navbar__label {
+        font-size: 1.15rem;
+    }
+}
+
+/* ── Vue THÈSE : la même <nav> devient une barre fixe en haut ──
+   Le titre général reste lisible par les lecteurs d'écran. */
+body[data-vue="these"] {
+    .site-entete {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        max-width: none;
+        padding: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--grid);
+    }
+    .navbar__title {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+    .navbar {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        max-width: 56rem;
+        margin: 0 auto;
+        padding: var(--space-sm) var(--space-md);
+    }
+    .navbar__list {
+        display: flex;
+        gap: var(--space-xs);
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .navbar__link {
+        display: block;
+        padding: 0.4rem 1rem;
+        border: 1px solid var(--grid);
+        border-radius: 999px;
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .navbar__label {
+        display: none;
+    }
+    .navbar__num {
+        color: inherit;
+        font-size: inherit;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+}
+
+/* ── Smartphone ── */
+@media (max-width: 600px) {
+    body[data-vue="accueil"] .site-entete {
+        padding-top: var(--space-lg);
+    }
+}

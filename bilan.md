@@ -40,7 +40,7 @@ Aucune thèse n'a été abandonnée, les 5 sont traitées.
 - T4 : graphique (barres mensuelles sur 3 ans → barres annuelles 2018-2025) et période (2020, 2021, 2023 → 2018-2025).
 - T2 : moyenne des saisons → somme sur la saison.
 - T1 : thèse écartée puis réintégrée ; camembert → mix ligne et barplot.
-- Général : le HTML est devenu un template réutilisable (2026-12-14), et les sources Enedis et Odré ont été retirées au profit de RTE (2026-12-11).
+- Général : le HTML est devenu un template réutilisable (2026-12-14) puis remplacer par le système de composants appris en cours, et les sources Enedis et Odré ont été retirées au profit de RTE (2026-12-11).
 
 ## 4. Ce que nous retenons
 

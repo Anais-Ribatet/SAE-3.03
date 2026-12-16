@@ -63,8 +63,10 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
     ├── datas/
     │   ├── raw/           Fichiers bruts téléchargés (non modifiés)
     │   └── clean/         Données récupérées par les scripts, utilisées par les visualisations
+    ├── component/         Composants (NavBar, These, Chart) : script.js, template.html, style.css
+    ├── css/               reset, variables, utilities, base (assemble les styles en layers)
+    ├── data/              dataThese.js : thèses et chargement de leur contenu
     ├── index.html         Structure HTML du site
-    ├── style.css          Stylisation du site
     ├── main-t1.js         Fichier JS de chaque thèse
     ├── ...
     └── router.js          Fichier dynamique
