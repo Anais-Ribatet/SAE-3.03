@@ -11,7 +11,7 @@ const theses = [
         "titreNav": "La Nouvelle-Aquitaine exporte-t-elle de l'électricité grâce à ses énergies renouvelables ?",
         "titre": "La Nouvelle-Aquitaine exporte-t-elle de l'électricité grâce à ses énergies renouvelables ?",
         "verdict": "Verdict : réfutée.",
-        "resume": "La région exporte bien presque chaque année, mais grâce au nucléaire : le renouvelable seul couvre 23 à 41 % de sa consommation."
+        "resume": "La région exporte bien presque chaque année, mais grâce à la combinaison des énergies renouvelables ET non-renouvelables : le renouvelable seul couvre 23 à 41 % de sa consommation."
     },
     {
         "code": "t2",
