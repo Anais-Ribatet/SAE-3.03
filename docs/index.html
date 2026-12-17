@@ -22,7 +22,7 @@
       import {NavBar} from "./component/NavBar/script.js";
       import {These} from "./component/These/script.js";
 
-      import {DataThese} from "./data/dataThese.js";
+      import {DataThese} from "./datas/dataThese.js";
 
       // Modèle : les thèses et leur contenu
       window.M = {theses: [], contenus: []};
@@ -48,7 +48,7 @@
       C.handlerScripts = async function() {
         await import("./router.js");
         for (let these of M.theses) {
-          import(`./main-${these.code}.js`);
+          import(`./graphics/main-${these.code}.js`);
         }
       };
 

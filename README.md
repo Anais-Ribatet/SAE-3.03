@@ -56,19 +56,19 @@ Au moins 4 thèses sur 5 doivent être traitées. Renoncer à une thèse est pos
 ├── decisions/
 │   ├── DECISIONS.md       Index + décisions communes (classement, choix transverses)
 │   ├── these-1.md         Journal de décisions de la thèse 1
-│   ├── ...
-│   └── these-5.md         
+│   └── ...      
 ├── scripts/               Scripts de préparation des données (reproductibles)
 └── docs/                  Récit de données interactif (code du site)
     ├── datas/
     │   ├── raw/           Fichiers bruts téléchargés (non modifiés)
-    │   └── clean/         Données récupérées par les scripts, utilisées par les visualisations
+    │   ├── clean/         Données récupérées par les scripts, utilisées par les visualisations
+    │   └── dataThese.js   Thèses et chargement de leur contenu
     ├── component/         Composants (NavBar, These, Chart) : script.js, template.html, style.css
     ├── css/               reset, variables, utilities, base (assemble les styles en layers)
-    ├── data/              dataThese.js : thèses et chargement de leur contenu
+    ├── graphics/
+    │   ├── main-t1.js     Fichier JS de chaque thèse
+    │   └── ...
     ├── index.html         Structure HTML du site
-    ├── main-t1.js         Fichier JS de chaque thèse
-    ├── ...
     └── router.js          Fichier dynamique
 ```
 

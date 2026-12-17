@@ -46,4 +46,4 @@ Aucune thèse n'a été abandonnée, les 5 sont traitées.
 
 1. Prendre le temps de lire les données avant de pronostiquer : plusieurs écarts viennent d'un ordre de grandeur supposé et non vérifié.
 2. Un verdict « confirmé » ne dit pas tout : T3 est vraie au sens de la thèse, mais la relation n'est pas simple.
-3. Choisir la période et l'échelle dès le début (T4) évite de refaire le graphique.
+3. Choisir la période et l'échelle dès le début (ex : T4) évite de refaire le graphique.
